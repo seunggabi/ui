@@ -250,6 +250,47 @@ test("a popup whose code fails to load gives focus a field in it took back to th
   vi.doUnmock("../src/foundation/popups/popup-shown")
 })
 
+test("a popup whose code fails to load leaves focus where the user moved it since", async () => {
+  vi.doMock("../src/foundation/popups/popup-shown", () => {
+    throw new Error("offline")
+  })
+  const { el, field, store, popup } = await popover()
+  const other = document.body.appendChild(document.createElement("input"))
+  popup.opening("pointer")
+  store.set({ open: true })
+  field.focus()
+  unbinds.push(popup.bind(el, { inline: true }))
+  other.focus()
+  await vi.waitFor(() => expect(store.get().open).toBe(false))
+  expect(document.activeElement).toBe(other)
+})
+
+test("a controlled popup whose code fails to load gives focus back before its parent closes it", async () => {
+  vi.doMock("../src/foundation/popups/popup-shown", () => {
+    throw new Error("offline")
+  })
+  const { createStore, createPopupLayer, modalTriple } = await page()
+  const trigger = document.body.appendChild(document.createElement("button"))
+  const el = document.body.appendChild(document.createElement("div"))
+  const field = el.appendChild(document.createElement("input"))
+  const store = createStore({ open: false, mounted: false }, [])
+  let asked = false
+  const popup = createPopupLayer({
+    preset: "popover",
+    store,
+    trigger: () => trigger,
+    close: () => (asked = true),
+    modal: () => modalTriple(false),
+  })
+  popup.opening("pointer")
+  store.set({ open: true })
+  field.focus()
+  unbinds.push(popup.bind(el, { inline: true }))
+  await vi.waitFor(() => expect(asked).toBe(true))
+  expect(store.get().open).toBe(true)
+  expect(document.activeElement).toBe(trigger)
+})
+
 // A popover that isn't modal at first, with the page freeze's code not loaded.
 async function turnsModal() {
   const { createStore, createPopupLayer, modalTriple, ...codes } = await page()
@@ -261,7 +302,10 @@ async function turnsModal() {
     preset: "dialog",
     store,
     trigger: () => trigger,
-    close: () => store.set({ open: false }),
+    close: (_reason, { focus }) => {
+      popup.returnFocus(focus)
+      store.set({ open: false })
+    },
     modal: () => modalTriple(mode.modal),
   })
   const open = () => {
@@ -269,7 +313,7 @@ async function turnsModal() {
     store.set({ open: true })
     unbinds.push(popup.bind(el, { inline: true }))
   }
-  return { ...codes, el, store, popup, mode, open }
+  return { ...codes, trigger, el, store, popup, mode, open }
 }
 
 test("a backdrop that binds while content shown before waits for code stays hidden", async () => {
@@ -292,12 +336,16 @@ test("a popup that turns modal while shown closes when the page freeze fails to 
   vi.doMock("../src/foundation/popups/modal", () => {
     throw new Error("offline")
   })
-  const { store, popup, mode, open, shownCode } = await turnsModal()
+  const { trigger, el, store, popup, mode, open, shownCode } =
+    await turnsModal()
+  const field = el.appendChild(document.createElement("input"))
   open()
   await shownCode.load()
   await settle()
+  field.focus()
   mode.modal = true
   popup.updateModal()
   await vi.waitFor(() => expect(store.get().open).toBe(false))
+  expect(document.activeElement).toBe(trigger)
   vi.doUnmock("../src/foundation/popups/modal")
 })

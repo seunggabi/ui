@@ -824,8 +824,15 @@ function createPopupLayer<
             if (store.get().open) {
               options.close("imperative", { focus: false })
             }
-            // Hidden with the content, the field it focused leaves focus on the body.
-            if (field && !store.get().open) {
+            // Hidden with the content, the field it focused leaves focus on
+            // the body, unless the user has put it somewhere else since.
+            const active = activeElement()
+            if (
+              field &&
+              (!active ||
+                active === active.ownerDocument.body ||
+                composedContains(el, active))
+            ) {
               options.trigger?.()?.focus({ preventScroll: true })
             }
           }

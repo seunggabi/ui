@@ -98,7 +98,7 @@ Core holds every behavior; the adapter renders. Read `packages/solid/src/use-pri
 
 Tests that show where the project stands: `packages/solid/test/diagnostics.test.tsx` (fails on any diagnostic code but the allowed ones), `expert-review.test.tsx`, `collapsible.test.tsx`; the playground runs Solid's checker on every Solid spec (`tests/fixtures.ts`, `allowSolidDiagnostic`). Browser specs: `--project solid` and `solid-ssr`.
 
-- **Popup code loads late.** Core loads what shows a popup (`popup-shown.ts`, `position.ts`, `modal.ts`) with `import()` once a trigger binds. Content that binds before it's in stays `hidden`, with its backdrop, until it arrives. The unit tests here start with it loaded (`../core/test/setup.ts` in the vitest config), so that wait shows only in `tests/specs/popup.loading.spec.ts` and on `?lazy` pages.
+- **Popup code loads late.** Core loads what shows a popup (`popup-shown.ts`, `position.ts`, `modal.ts`) with `import()` once a trigger binds. Content that binds before it's in stays `hidden`, with its backdrop and a dialog's viewport, until it arrives. If the code fails to load the popup closes and focus goes back to the trigger when a field in the content had it; the next open loads it again in Safari, and Chrome keeps the failed module until a reload. The unit tests here start with it loaded (`../core/test/setup.ts` in the vitest config), so that wait shows only in `tests/specs/popup.loading.spec.ts` and on `?lazy` pages.
 
 ## 3. Review checklist
 

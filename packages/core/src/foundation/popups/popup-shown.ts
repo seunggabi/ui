@@ -677,10 +677,11 @@ function showPopup<
               freezePage(frozen)
             }
           },
-          // A modal popup over a page it can't freeze closes, like one whose code can't load.
+          // A modal popup over a page it can't freeze closes, and focus that
+          // went into it returns, as it had shown.
           () => {
             if (wantsFreeze && store.get().open) {
-              options.close("imperative", { focus: false })
+              options.close("imperative", { focus: true })
             }
           }
         )
