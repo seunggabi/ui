@@ -219,7 +219,7 @@ const virtual = createVirtualizer({
 })
 ```
 
-Each row goes in the lane that ends first, and each item of `items()` carries its `lane`. Place it in its column, like `left: calc(${lane} * 100% / 3)` with a width of a third, and measure rows whose size you don't know. `size()` is the length of the longest lane. `lanes` is read on every update, so a getter can follow the width of the scroller; call `refresh()` after it changes.
+Each row goes in the lane that ends first and stays there, by its key, as rows measure, so the columns on screen don't shuffle. Each item of `items()` carries its `lane`. Place it in its column, like `inset-inline-start: calc(${lane} * 100% / 3)` with a width of a third, and measure rows whose size you don't know. `size()` is the length of the longest lane. `lanes` is read on every update, so a getter can follow the width of the scroller; a value that isn't a finite number, like a width divided before mount, counts as one lane. Call `refresh()` after it changes, which lays every row out again.
 
 ## Find in Page
 

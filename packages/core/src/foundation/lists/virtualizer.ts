@@ -50,7 +50,8 @@ type VirtualizerOptions = {
   horizontal?: boolean
   /**
    * How many columns the rows fill side by side, or rows when horizontal.
-   * Each row goes in the lane that ends first, like a masonry grid. @defaultValue 1
+   * Each row goes in the lane that ends first and keeps it by key, like a
+   * masonry grid. Not a finite number counts as 1. @defaultValue 1
    */
   lanes?: number
   /** Pixels in the scroller before the first row, like a sticky header. @defaultValue 0 */
@@ -105,9 +106,17 @@ function createVirtualizer(options: VirtualizerOptions) {
   let viewport = 0
   // Where each row starts, rebuilt when a count or size changes.
   let starts: number[] = []
-  // With lanes, each row's lane, and the furthest any row up to it reaches.
+  // With lanes: each row's lane, kept by key so a measurement never moves a
+  // row to another lane; the row before it in its lane; its size; the
+  // furthest any row up to it reaches; and the lowest start from it on.
   let lanesOf: number[] | undefined
+  let laneByKey = new Map<string, number>()
+  let previous: number[] = []
+  let sizesAt: number[] = []
   let reach: number[] = []
+  let lowest: number[] = []
+  // The first row a measurement moved since the lanes were last settled.
+  let unsettled = Infinity
   let laidOutLanes = 1
   let dirty = true
   let snapshot: VirtualItem[] = []
@@ -142,7 +151,10 @@ function createVirtualizer(options: VirtualizerOptions) {
   const sizeOf = (index: number) =>
     sizes.get(keyOf(index)) ?? options.estimate(index)
 
-  const lanes = () => Math.max(1, Math.floor(options.lanes ?? 1))
+  const lanes = () => {
+    const lanes = options.lanes ?? 1
+    return Number.isFinite(lanes) ? Math.max(1, Math.floor(lanes)) : 1
+  }
 
   function layout() {
     if (
@@ -150,10 +162,15 @@ function createVirtualizer(options: VirtualizerOptions) {
       starts.length === options.count() &&
       laidOutLanes === lanes()
     ) {
+      settle()
       return
     }
     dirty = false
+    if (laidOutLanes !== lanes()) {
+      laneByKey.clear()
+    }
     laidOutLanes = lanes()
+    unsettled = Infinity
     const count = options.count()
     starts = new Array(count)
     if (laidOutLanes === 1) {
@@ -167,18 +184,53 @@ function createVirtualizer(options: VirtualizerOptions) {
       return
     }
     lanesOf = new Array(count)
+    previous = new Array(count)
+    sizesAt = new Array(count)
     reach = new Array(count)
+    lowest = new Array(count)
     const ends = new Array<number>(laidOutLanes).fill(0)
+    const last = new Array<number>(laidOutLanes).fill(-1)
+    // Only the rows the list still has keep their lane.
+    const kept = new Map<string, number>()
     let furthest = 0
     for (let i = 0; i < count; i++) {
-      const lane = ends.indexOf(Math.min(...ends))
+      const key = keyOf(i)
+      const lane = laneByKey.get(key) ?? ends.indexOf(Math.min(...ends))
+      kept.set(key, lane)
       starts[i] = ends[lane]
       lanesOf[i] = lane
-      ends[lane] += sizeOf(i)
+      previous[i] = last[lane]
+      last[lane] = i
+      sizesAt[i] = sizeOf(i)
+      ends[lane] += sizesAt[i]
       furthest = Math.max(furthest, ends[lane])
       reach[i] = furthest
     }
+    laneByKey = kept
     total = furthest
+    lowestFrom(count - 1)
+  }
+
+  // Lays the rows from the first one a measurement moved out again, in their
+  // lanes, once for all the measurements since. Reads no keys.
+  function settle() {
+    if (!lanesOf || unsettled >= starts.length) {
+      return
+    }
+    for (let i = unsettled; i < starts.length; i++) {
+      const before = previous[i]
+      starts[i] = before === -1 ? 0 : starts[before] + sizesAt[before]
+      reach[i] = Math.max(i ? reach[i - 1] : 0, starts[i] + sizesAt[i])
+    }
+    unsettled = Infinity
+    total = reach[starts.length - 1] ?? 0
+    lowestFrom(starts.length - 1)
+  }
+
+  function lowestFrom(index: number) {
+    for (let i = index; i >= 0; i--) {
+      lowest[i] = Math.min(starts[i], lowest[i + 1] ?? Infinity)
+    }
   }
 
   // The first row whose end is past `at`, by binary search. With lanes, the
@@ -207,11 +259,10 @@ function createVirtualizer(options: VirtualizerOptions) {
       const from = rowAt(Math.max(0, offset - margin()))
       let to = from
       const end = offset - margin() + viewport
-      // Each row starts where a lane ends first, so with lanes the starts
-      // still only grow.
+      // With lanes, the rows go on while any row after starts before the end.
       while (
         to < count - 1 &&
-        (lanesOf ? starts[to + 1] : starts[to] + sizeOf(to)) < end
+        (lanesOf ? lowest[to + 1] : starts[to] + sizeOf(to)) < end
       ) {
         to++
       }
@@ -365,6 +416,18 @@ function createVirtualizer(options: VirtualizerOptions) {
     },
   }
 
+  // With lanes, the rendered row that starts nearest below the top of the view.
+  function topRow() {
+    const top = offset - margin()
+    let found = -1
+    for (let i = Math.max(0, windowFrom); i <= windowTo; i++) {
+      if (starts[i] >= top && (found === -1 || starts[i] < starts[found])) {
+        found = i
+      }
+    }
+    return found
+  }
+
   function record(el: HTMLElement) {
     const index = measured.get(el)
     if (index === undefined) {
@@ -383,20 +446,29 @@ function createVirtualizer(options: VirtualizerOptions) {
       !!scroller &&
       (starts[index] ?? 0) + margin() < offset &&
       !(landed && !sizes.has(key))
-    const change = size - sizeOf(index)
+    let change = size - sizeOf(index)
     sizes.set(key, size)
-    // Only the rows after this one move, so a measurement reads no keys. With
-    // lanes, the rows after it can change lanes, so they're laid out again.
-    if (lanesOf) {
-      dirty = true
-      layout()
+    // Only the rows after this one move, so a measurement reads no keys.
+    if (lanesOf && index < starts.length) {
+      // Only the rows after it in its lane move, so the top row in view
+      // measures how far what's in view moved.
+      sizesAt[index] = size
+      unsettled = Math.min(unsettled, index + 1)
+      const top = above ? topRow() : -1
+      if (top === -1) {
+        change = 0
+      } else {
+        const was = starts[top]
+        settle()
+        change = starts[top] - was
+      }
     } else if (index < starts.length) {
       for (let i = index + 1; i < starts.length; i++) {
         starts[i] += change
       }
       total += change
     }
-    if (above && scroller) {
+    if (above && scroller && change) {
       if (options.horizontal) {
         scroller.scrollLeft += change
       } else {
