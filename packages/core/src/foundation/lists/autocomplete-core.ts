@@ -133,6 +133,8 @@ function createAutocompleteCore<
   let mountsQueued = false
   // What changes the text next, so the highlight that follows reports it.
   let cause: HighlightCause<Reason> | null = null
+  // Text set from code, not typed, highlights nothing of its own in "typing" mode.
+  let queryTyped = false
   // Text that was asked for and hasn't arrived, while `settleFor` reads the list.
   let asked: string | undefined
   const query = () => asked ?? config.query()
@@ -193,7 +195,8 @@ function createAutocompleteCore<
       return highlighted
     }
     const mode = config.autoHighlight()
-    const auto = mode === "always" || (mode === "typing" && query() !== "")
+    const auto =
+      mode === "always" || (mode === "typing" && queryTyped && query() !== "")
     const kept =
       highlighted !== null &&
       listbox.entries().some((entry) => entry.key === highlighted)
@@ -252,6 +255,7 @@ function createAutocompleteCore<
       previousQuery = query
       const why = cause ?? { reason: "imperative" }
       cause = null
+      queryTyped = why.reason === "input-change"
       settle(true, why)
     } else if (
       (state.mounts !== before.mounts && !config.settlesMount?.()) ||

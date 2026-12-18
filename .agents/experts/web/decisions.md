@@ -55,7 +55,7 @@ Last reviewed: PRs 86 to 92 (2026-10-30, the audit fixes), 158 and 159 (2026-11-
 - **A popup stays shown when its anchor is clipped by a scroll container.** A marker like `data-anchor-hidden` is a public API and waits on discussion.
 - **An anchor moved by the Web Animations API** is followed by positioning's 500ms slow check, not on the next frame.
 - **A trigger slotted into a closed shadow root's scroller** waits for the slow check: `assignedSlot` is `null` there, so positioning can't find that root.
-- **`el.autoHighlight` reads `true` without the attribute** on `<ui-combobox>` and `<ui-autocomplete>`, from their `defaults`, like `<ui-command>`. Combobox's schema also parses `"always"` and `"selected"`.
+- **`el.autoHighlight` reads `true` without the attribute** on `<ui-combobox>` and `<ui-autocomplete>`, from their `defaults`, like `<ui-command>`. On `<ui-combobox allow-custom-value>` it reads `false`. Combobox's schema also parses `"always"` and `"selected"`.
 - **A popup mounted open and bound again later**, like by a late menubar's `rebind()`, still has `opener` `"initial"` and would take whatever has focus then as its opener (suspected, PR 87).
 - **An owner whose `id` is set or changed after it connects** isn't found by `for` parts, and renaming it away leaves them bound. A native label's `for` and `popovertarget` resolve at use time.
 - **Tabs with panels before the list** (a bottom tab bar) render the first tab selected and no panel on the server. A panel renders before its tab has props, so it can't tell it's the one shown. It appears once the tabs bind.

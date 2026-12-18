@@ -145,7 +145,7 @@ A disabled combobox cannot be focused or changed and submits nothing. A read-onl
 
 ## Auto Highlight
 
-The first match is highlighted while typing, so Enter chooses it. With `auto-highlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `auto-highlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there. Set `:auto-highlight="false"` to highlight nothing until an arrow key or the pointer moves.
+The first match is highlighted while typing, so Enter chooses it. With `auto-highlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `auto-highlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there. Set `:auto-highlight="false"` to highlight nothing until an arrow key or the pointer moves. With `allow-custom-value` it starts off, so Enter keeps the typed text.
 
 <ComponentExample
   name="combobox/auto-highlight"
@@ -302,7 +302,7 @@ While saving, the option reports `data-pending`, `aria-busy` and `aria-disabled`
 
 ## Custom Value
 
-Use `allow-custom-value` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection. Text that matches part of a suggestion highlights it, and Enter chooses it, so this example sets `:auto-highlight="false"`.
+Use `allow-custom-value` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection. Typing highlights nothing by default here, so Enter keeps the text as typed.
 
 <ComponentExample
   name="combobox/custom-value"

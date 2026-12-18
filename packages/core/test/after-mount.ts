@@ -359,8 +359,8 @@ async function idle() {
 const callbackRelays: Record<string, string[]> = {
   'command > query: "" to "a"': ["highlighted", "value"],
   'command > query: "a" to ""': ["highlighted", "value"],
-  'autocomplete > value: "" to "Ap"': ["highlighted", "listing"],
-  'autocomplete > value: "Ap" to ""': ["highlighted", "listing"],
+  'autocomplete > value: "" to "Ap"': ["listing"],
+  'autocomplete > value: "Ap" to ""': ["listing"],
 }
 
 /** The keys core's development build recorded writing while options were handed over, since the last call. */

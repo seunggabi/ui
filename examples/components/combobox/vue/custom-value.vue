@@ -29,7 +29,6 @@ const value = ref<string | null>(null)
   <Combobox
     v-model:value="value"
     allow-custom-value
-    :auto-highlight="false"
     @value-change="
       (next: string | null, details: { reason: string }) =>
         log(`${next ? `“${next}”` : 'No title'} (${details.reason})`)

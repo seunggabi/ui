@@ -28,7 +28,6 @@ import {
     <ng-container
       uiCombobox
       allowCustomValue
-      [autoHighlight]="false"
       [(value)]="value"
       (beforeValueChange)="
         log(

@@ -52,6 +52,19 @@ function setup() {
   return { view, input, heard, listed }
 }
 
+test("a composition that opens the list highlights nothing until it ends", async () => {
+  const { view, input } = setup()
+  compose(input, "とうk")
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(view.state.open).toBe(true)
+  expect(view.state.highlighted).toBe(null)
+  compose(input, "東京")
+  endComposition(input)
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(view.state.highlighted).toBe("東京")
+  view.unmount()
+})
+
 test("composing text follows the input but doesn't filter until it ends", () => {
   const { view, input, heard, listed } = setup()
   compose(input, "とうk")

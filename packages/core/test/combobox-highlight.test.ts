@@ -49,6 +49,47 @@ test("emptying the text drops the highlight typing placed, so Enter chooses noth
   expect(combo.api.getValue()).toBe(null)
 })
 
+test("an item whose label is the text wins over an earlier partial match", async () => {
+  const combo = view({ items: ["JavaScript", "Java"] })
+  await combo.type("java")
+  await settle()
+  expect(combo.state.highlighted).toBe("Java")
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe("Java")
+})
+
+test("clearing drops the highlight typing placed, so Enter chooses nothing", async () => {
+  const combo = view({ items: ["Backlog", "Todo", "Done"] })
+  await combo.type("o")
+  await settle()
+  expect(combo.state.highlighted).toBe("Backlog")
+  combo.api.clear({ reason: "clear-press" })
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe(null)
+})
+
+test("with allowCustomValue, typing highlights nothing unless autoHighlight is set", async () => {
+  const combo = view({
+    items: ["Engineering manager", "Designer"],
+    allowCustomValue: true,
+  })
+  await combo.type("Engineer")
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe("Engineer")
+  const auto = view({
+    items: ["Engineering manager", "Designer"],
+    allowCustomValue: true,
+    autoHighlight: true,
+  })
+  await auto.type("Engineer")
+  await settle()
+  expect(auto.state.highlighted).toBe("Engineering manager")
+})
+
 test("autoHighlight: false highlights nothing while typing", async () => {
   const combo = view({
     items: ["Backlog", "Todo", "Done"],

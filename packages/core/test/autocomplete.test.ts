@@ -154,6 +154,26 @@ describe("autocomplete headless", () => {
     expect(onSubmit).toHaveBeenCalledWith("", expect.anything())
   })
 
+  test("a suggestion that is the text wins over an earlier partial match", () => {
+    const instance = autocomplete({ id: "a", items: ["JavaScript", "Java"] })
+    type(instance, "java")
+    expect(instance.get().highlighted).toBe("Java")
+  })
+
+  test("text set from code highlights nothing", () => {
+    const onSubmit = vi.fn()
+    const instance = autocomplete({
+      id: "a",
+      items: fruits,
+      defaultOpen: true,
+      onSubmit,
+    })
+    instance.api.setValue("ap")
+    expect(instance.get().highlighted).toBe(null)
+    instance.api.internal.onInputKeyDown(key("Enter"))
+    expect(onSubmit).toHaveBeenCalledWith("ap", expect.anything())
+  })
+
   test("autoHighlight: false highlights nothing while typing", () => {
     const instance = autocomplete({
       id: "a",

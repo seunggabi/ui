@@ -252,7 +252,9 @@ function comboboxApiBody(
   const contentElement = () => popup.element() ?? element("content")
   const touchPress = createTouchPress()
   context.onDestroy(touchPress.cancel)
-  const autoHighlight = () => options().autoHighlight ?? true
+  // Off by default with `allowCustomValue`, so Enter keeps typed text as blur does.
+  const autoHighlight = () =>
+    options().autoHighlight ?? !options().allowCustomValue
   const editable = () => {
     const state = store.get()
     return !isDisabled(state) && !state.readOnly
@@ -514,8 +516,11 @@ function comboboxApiBody(
       .entries()
       .filter((entry) => !isSelectAll(entry.key) && !entry.disabled)
     const items = list.filter((entry) => !entry.pinned)
-    if (filterQuery()) {
-      return mode ? ((items[0] ?? list[0])?.key ?? null) : undefined
+    const text = filterQuery()
+    if (text) {
+      return mode
+        ? ((itemLabelled(text, items) ?? items[0] ?? list[0])?.key ?? null)
+        : undefined
     }
     if (mode !== "always" && mode !== "selected") {
       return undefined
@@ -541,7 +546,7 @@ function comboboxApiBody(
     const follows =
       target !== undefined && (fresh || !kept || current === placed)
     // Emptied text drops the highlight typing placed, so Enter doesn't choose it.
-    const dropped = fresh && target === undefined && current === placed
+    const dropped = target === undefined && current === placed && !filterQuery()
     const next = follows ? target : kept && !dropped ? current : null
     settling = true
     try {
@@ -672,7 +677,7 @@ function comboboxApiBody(
       revertQuery("focus-out")
     } else if (!store.get().open) {
       // Items that mount with the list get the first highlight once they have.
-      if (autoHighlight() && text) {
+      if (autoHighlight() && filterQuery()) {
         pendingHighlight = "first"
       }
       show({ event, by: "keyboard", reason: "input-change" })
@@ -934,10 +939,11 @@ function comboboxApiBody(
   // the options are handed over.
   let autoMode = autoHighlight()
   context.onOptions((next) => {
-    if ((next.autoHighlight ?? true) === autoMode) {
+    const mode = next.autoHighlight ?? !next.allowCustomValue
+    if (mode === autoMode) {
       return
     }
-    autoMode = next.autoHighlight ?? true
+    autoMode = mode
     queueMicrotask(() => {
       if (store.get().open) {
         settleHighlight(false)

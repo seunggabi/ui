@@ -242,13 +242,14 @@ const web: Record<string, Check> = {
     await expect(fields.nth(1)).toBeFocused()
     await page.keyboard.type("x")
     await expect(fields.nth(1)).toHaveValue("Cherry")
-    // The arrow keys skip a disabled suggestion, and a press doesn't choose it.
+    // The first match and the arrow keys skip a disabled suggestion, and a press doesn't choose it.
     const field = fields.nth(2)
     await type(field, "b")
     const banana = page.getByRole("option", { name: "Banana" })
     await expect(banana).toHaveAttribute("aria-disabled", "true")
-    await field.press("ArrowDown")
     await expect(highlightedIn(page)).toHaveText("Blackberry")
+    await field.press("ArrowUp")
+    await expect(highlightedIn(page)).not.toHaveText("Banana")
     await banana.click({ force: true })
     await expect(field).toHaveValue("b")
     await close(field, page)

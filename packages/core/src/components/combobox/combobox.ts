@@ -357,7 +357,7 @@ type ComboboxSharedOptions<T = string> = PortalProps & {
   isItemEqualToValue?: (itemValue: T, value: T) => boolean
   /**
    * Whether the first matching item is highlighted while typing, so Enter chooses it. `"always"` also highlights the selected item, or the first, when the list opens, so arrows move from there. `"selected"` highlights only the selected item when the list opens, and nothing when none is.
-   * @defaultValue true
+   * @defaultValue true, or false with `allowCustomValue`
    */
   autoHighlight?: boolean | "always" | "selected"
   /**

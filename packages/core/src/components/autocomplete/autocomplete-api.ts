@@ -160,6 +160,16 @@ function autocompleteApiBody(
       )
   }
 
+  // The suggestion whose label is the text, which typing prefers over an earlier partial match.
+  function labelled(text: string, listbox: Listbox) {
+    const needle = normalize(text)
+    return listbox
+      .entries()
+      .find(
+        (entry) => !listbox.disabled(entry) && normalize(entry.label) === needle
+      )
+  }
+
   const core = createAutocompleteCore(context, {
     query: () => store.get().composingFrom ?? store.get().query,
     items: () => store.get().items,
@@ -169,7 +179,9 @@ function autocompleteApiBody(
     autoHighlight: () =>
       (options().autoHighlight ?? true) || completes() ? "typing" : false,
     preferred: (listbox) =>
-      completes() ? completionFor(store.get().query, listbox)?.key : undefined,
+      completes()
+        ? completionFor(store.get().query, listbox)?.key
+        : labelled(store.get().query, listbox)?.key,
     highlight(key: string | null, why: HighlightCause | null) {
       core.listbox.highlight(key, { event: why?.event })
       // Arrow keys fill in what they highlight, with inline completion.
