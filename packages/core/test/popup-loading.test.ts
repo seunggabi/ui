@@ -13,6 +13,17 @@ async function page() {
 // jsdom has no layout, so nothing scrolls.
 Element.prototype.scrollTo ??= () => {}
 
+// Browsers reflect `inert` to the attribute, which an agent reads. jsdom doesn't.
+Object.defineProperty(HTMLElement.prototype, "inert", {
+  configurable: true,
+  get(this: HTMLElement) {
+    return this.hasAttribute("inert")
+  },
+  set(this: HTMLElement, value: boolean) {
+    this.toggleAttribute("inert", value)
+  },
+})
+
 const unbinds: (() => void)[] = []
 const settle = () => new Promise((done) => setTimeout(done))
 
@@ -292,7 +303,7 @@ test("a controlled popup whose code fails to load gives focus back before its pa
 })
 
 // A popover that isn't modal at first, with the page freeze's code not loaded.
-async function turnsModal() {
+async function turnsModal(stays = false) {
   const { createStore, createPopupLayer, modalTriple, ...codes } = await page()
   const trigger = document.body.appendChild(document.createElement("button"))
   const el = document.body.appendChild(document.createElement("div"))
@@ -303,8 +314,10 @@ async function turnsModal() {
     store,
     trigger: () => trigger,
     close: (_reason, { focus }) => {
-      popup.returnFocus(focus)
-      store.set({ open: false })
+      if (!stays) {
+        popup.returnFocus(focus)
+        store.set({ open: false })
+      }
     },
     modal: () => modalTriple(mode.modal),
   })
@@ -348,4 +361,78 @@ test("a popup that turns modal while shown closes when the page freeze fails to 
   await vi.waitFor(() => expect(store.get().open).toBe(false))
   expect(document.activeElement).toBe(trigger)
   vi.doUnmock("../src/foundation/popups/modal")
+})
+
+// A checkbox on the page behind the popup, and an agent's try at checking it.
+async function background() {
+  const { checkbox } = await import("../src/components/checkbox/checkbox")
+  const { bind } = await import("../src/foundation/kernel/part")
+  const { createAgent } = await import("../src/page/agent/agent")
+  const terms = checkbox({ id: "terms" })
+  const label = document.body.appendChild(document.createElement("label"))
+  const box = label.appendChild(document.createElement("button"))
+  label.append("Accept the terms")
+  unbinds.push(bind(terms.part("root"), box), () => terms.destroy())
+  const agent = createAgent()
+  const check = async () =>
+    (
+      await agent.act({
+        steps: [
+          { ref: "Accept the terms", action: "setChecked", args: [true] },
+        ],
+      })
+    ).error?.message
+  return { terms, agent, check }
+}
+
+test("an agent finds the page covered while a popup that turned modal waits for the page freeze", async () => {
+  let arrive = () => {}
+  const arrived = new Promise<void>((done) => (arrive = done))
+  vi.doMock("../src/foundation/popups/modal", async (original) => {
+    await arrived
+    return original()
+  })
+  const { store, popup, mode, open, shownCode, pageFreeze } = await turnsModal()
+  open()
+  await shownCode.load()
+  await settle()
+  const { terms, agent, check } = await background()
+  mode.modal = true
+  popup.updateModal()
+  expect(await check()).toMatch(/is behind/)
+  const waiting = agent.snapshot()
+
+  arrive()
+  await pageFreeze.load()
+  await settle()
+  expect(await check()).toMatch(/is behind/)
+  expect(terms.get().checked).toBe(false)
+  expect(agent.snapshot()).toEqual(waiting)
+
+  store.set({ open: false })
+  expect(agent.snapshot()).not.toEqual(waiting)
+  expect(await check()).toBeUndefined()
+  expect(terms.get().checked).toBe(true)
+})
+
+test("an agent finds the page covered for as long as a modal popup whose page freeze failed stays open", async () => {
+  vi.doMock("../src/foundation/popups/modal", () => {
+    throw new Error("offline")
+  })
+  const { store, popup, mode, open, shownCode, pageFreeze } =
+    await turnsModal(true)
+  open()
+  await shownCode.load()
+  await settle()
+  const { terms, check } = await background()
+  mode.modal = true
+  popup.updateModal()
+  await pageFreeze.load().catch(() => {})
+  await settle()
+  expect(store.get().open).toBe(true)
+  expect(await check()).toMatch(/is behind/)
+  expect(terms.get().checked).toBe(false)
+
+  store.set({ open: false })
+  expect(await check()).toBeUndefined()
 })

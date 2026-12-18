@@ -4,7 +4,7 @@
 export { createPopup, type PopupState, popupState } from "./create-popup"
 export { type DismissOptions } from "./dismissal"
 export { createHoverIntent } from "./hover"
-export { inertByModal } from "./modal-inert"
+export { coveredByModal, inertByModal } from "./modal-inert"
 export { measureScrollerEarly } from "./scroll-measure"
 export { createSafeArea } from "./safe-area"
 export { modalAttribute, pointerModalAttribute } from "./modal-attribute"

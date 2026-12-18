@@ -13,6 +13,7 @@ import {
 import { documentOrder, inDocumentOrder } from "../../foundation/kernel/order"
 import { partState } from "../../foundation/kernel/part"
 import type { PrimitiveInstance } from "../../foundation/kernel/primitive-types"
+import { coveredByModal } from "../../foundation/popups/modal-inert"
 import { withoutFocus } from "../../foundation/popups/popup"
 import { foldText } from "../../foundation/text/match"
 import {
@@ -578,7 +579,8 @@ function boxesOf(el: Element) {
   return boxes
 }
 
-const isInertBox = (el: Element) => !!el.closest("[inert]")
+const isInertBox = (el: Element) =>
+  !!el.closest("[inert]") || coveredByModal(el)
 
 // An item's own element, like a group's checkbox, lists it only where the
 // checkbox would be listed itself.
@@ -619,7 +621,8 @@ function buttonsOf(parts: Bound[]) {
     .filter(
       (el) =>
         el.checkVisibility?.(visible) !== false &&
-        !el.closest("[inert], [data-agent-hidden]") &&
+        !isInertBox(el) &&
+        !el.closest("[data-agent-hidden]") &&
         !triggers.some((part) => part.el.contains(el))
     )
     .sort(documentOrder)

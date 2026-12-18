@@ -26,6 +26,7 @@ import {
   supportsTopLayer,
 } from "../platform/platform"
 import { guardFrames } from "./frame-guards"
+import { coverPage } from "./modal-inert"
 import { animateIn, animateOutTogether, writeOpen } from "../motion/presence"
 import {
   composedTabbables,
@@ -667,10 +668,34 @@ function showPopup<
     let pendingFreeze: (() => void) | undefined
     // Whether the page should be frozen, which the freeze's code reads once it has loaded.
     let wantsFreeze = false
+    let liftCover: (() => void) | undefined
+    const kept = () => {
+      const keep = [
+        el,
+        ...(self.shown?.backdrop ? [self.shown.backdrop] : []),
+        ...(persistent as HTMLElement[]),
+      ]
+      if (trigger && behavior.keepTrigger) {
+        keep.push(trigger)
+      }
+      // The page freezes a paint after opening, so a confirm opened in between
+      // is already above this one.
+      for (const layer of activeLayers()) {
+        if (layer !== own && above(layer, own)) {
+          keep.push(...(layerParts.get(layer) ?? []))
+        }
+      }
+      return keep
+    }
     const freezePage = (frozen?: (focused: Element | null) => void) => {
       wantsFreeze = true
       const freeze = pageFreeze.loaded()
       if (!freeze) {
+        // The layer blocks a person from now on. Until the page is inert, an
+        // agent finds it covered too, and still does if the freeze can't load.
+        liftCover ??= coverPage(
+          (target) => !kept().some((part) => composedContains(part, target))
+        )
         void pageFreeze.load().then(
           () => {
             if (wantsFreeze && !releaseLock && store.get().open) {
@@ -687,32 +712,21 @@ function showPopup<
         )
         return
       }
-      const keep = [
-        el,
-        ...(self.shown?.backdrop ? [self.shown.backdrop] : []),
-        ...(persistent as HTMLElement[]),
-      ]
-      if (trigger && behavior.keepTrigger) {
-        keep.push(trigger)
-      }
-      // The page freezes a paint after opening, so a confirm opened in between
-      // is already above this one.
-      for (const layer of activeLayers()) {
-        if (layer !== own && above(layer, own)) {
-          keep.push(...(layerParts.get(layer) ?? []))
-        }
-      }
       const focused = activeElement()
       // The lock measures the page, so it goes before the page turns inert,
       // while layout is still clean. After it, that read restyles half the page.
       releaseLock = freeze.lockScroll(el.ownerDocument, el)
-      const inert = freeze.inertOutside(keep)
+      const inert = freeze.inertOutside(kept())
+      liftCover?.()
+      liftCover = undefined
       own.keep = inert.keep
       releaseInert = releaseOwnInert = inert
       frozen?.(focused)
     }
     const thawPage = () => {
       wantsFreeze = false
+      liftCover?.()
+      liftCover = undefined
       pendingFreeze?.()
       releaseOwnInert?.()
       releaseLock?.()
