@@ -196,11 +196,36 @@ test("list includes a sequence with its formatted hint", () => {
   set.destroy()
 })
 
-test("a sequence in progress ends once the last shortcut is unregistered", () => {
+test("a sequence in progress goes on when the page's only shortcut registers again", () => {
   const set = createShortcuts()
   const first = set.register("g then i", vi.fn())
   press("g")
   first()
+  const inbox = vi.fn()
+  set.register("g then i", inbox)
+  press("i")
+  expect(inbox).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a held shortcut runs when the page's only shortcut registers again", () => {
+  const set = createShortcuts()
+  const first = set.register("g g then i", vi.fn())
+  press("g")
+  first()
+  const go = vi.fn()
+  set.register("g g then i", go)
+  vi.advanceTimersByTime(1000)
+  expect(go).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a sequence in progress ends a second after its last shortcut left", () => {
+  const set = createShortcuts()
+  const first = set.register("g then i", vi.fn())
+  press("g")
+  first()
+  vi.advanceTimersByTime(1000)
   const inbox = vi.fn()
   set.register("g then i", inbox)
   press("i")

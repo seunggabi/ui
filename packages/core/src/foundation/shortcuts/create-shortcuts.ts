@@ -467,9 +467,6 @@ function createShortcuts() {
           listening.get(doc)?.()
           listening.delete(doc)
         }
-        if (!entries.length) {
-          endSequence()
-        }
       }
     },
     /** The shortcuts that would run now, oldest first, formatted for this platform. For a help screen. */
