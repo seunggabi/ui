@@ -1,8 +1,9 @@
 /**
  * A module loaded the first time it's asked for, and read at once after
  * that, so code that needs it already loaded stays synchronous. A load that
- * fails is tried again by the next one. `preload` starts it ahead of use and
- * leaves a failure to the load that needs it.
+ * fails is tried again by the next one. Safari fetches the module again then,
+ * and Chrome keeps the failed fetch until the page reloads. `preload` starts
+ * it ahead of use and leaves a failure to the load that needs it.
  */
 function lazily<Module>(load: () => Promise<Module>) {
   let loaded: Module | undefined

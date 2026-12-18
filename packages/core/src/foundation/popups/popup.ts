@@ -582,12 +582,9 @@ function createPopupLayer<
       }
     | undefined
   let observer: ((open: boolean) => PopupClose<Reason> | undefined) | undefined
-  // What stays hidden while the code that shows it loads.
+  // What stays hidden while the code that shows it loads, for the content
+  // that bound last, which a backdrop that binds later joins.
   let held: (() => void)[] | undefined
-  const release = () => {
-    held?.forEach((show) => show())
-    held = undefined
-  }
   const self: PopupShell<State, Reason> = {
     options,
     behavior,
@@ -774,6 +771,14 @@ function createPopupLayer<
     // Vue's client-only mount binds it before, and for the code that shows it.
     bind(el: HTMLElement, config: AttachConfig = {}) {
       let cancelled = false
+      let holds: (() => void)[] | undefined
+      const release = () => {
+        holds?.forEach((show) => show())
+        if (held === holds) {
+          held = undefined
+        }
+        holds = undefined
+      }
       const unregister = registerPopupElement(el)
       const start = () => {
         self.bound = { el, config }
@@ -795,11 +800,9 @@ function createPopupLayer<
         restoreScroll(el)
         self.scrolled = undefined
         // Until its code loads, it would sit in the page unplaced, under its backdrop.
-        held = [keepHidden(el)]
-        const backdrop = config.backdrop?.()
-        if (backdrop) {
-          held.push(keepHidden(backdrop))
-        }
+        held = holds = [el, config.backdrop?.(), config.host?.()]
+          .filter((part) => !!part)
+          .map(keepHidden)
         void load().then(
           () => {
             release()
@@ -820,6 +823,10 @@ function createPopupLayer<
             retry = begin
             if (store.get().open) {
               options.close("imperative", { focus: false })
+            }
+            // Hidden with the content, the field it focused leaves focus on the body.
+            if (field && !store.get().open) {
+              options.trigger?.()?.focus({ preventScroll: true })
             }
           }
         )
@@ -918,11 +925,11 @@ function createPopupLayer<
     // has shown goes into the top layer, and the popup goes back above it.
     // Returns a cleanup.
     backdrop(backdrop: HTMLElement) {
-      if (surface) {
-        return surface.backdrop(backdrop)
+      if (held) {
+        held.push(keepHidden(backdrop))
+        return () => {}
       }
-      held?.push(keepHidden(backdrop))
-      return () => {}
+      return surface?.backdrop(backdrop) ?? (() => {})
     },
   }
 }

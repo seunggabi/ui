@@ -671,11 +671,19 @@ function showPopup<
       wantsFreeze = true
       const freeze = pageFreeze.loaded()
       if (!freeze) {
-        void pageFreeze.load().then(() => {
-          if (wantsFreeze && !releaseLock && store.get().open) {
-            freezePage(frozen)
+        void pageFreeze.load().then(
+          () => {
+            if (wantsFreeze && !releaseLock && store.get().open) {
+              freezePage(frozen)
+            }
+          },
+          // A modal popup over a page it can't freeze closes, like one whose code can't load.
+          () => {
+            if (wantsFreeze && store.get().open) {
+              options.close("imperative", { focus: false })
+            }
           }
-        })
+        )
         return
       }
       const keep = [
