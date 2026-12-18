@@ -337,11 +337,18 @@ const alternatives = new Map<string, { keys: string; steps: string[] }[]>()
 // A space separates shortcuts, except around "then", which joins the steps of
 // a sequence: "g then i mod+i" is the sequence "g then i" or "mod+i".
 function eachShortcut(shortcut: string) {
-  return shortcut
-    .trim()
-    .replace(/\s+/g, " ")
-    .split(/(?<! then) (?!then )/)
-    .filter(Boolean)
+  const shortcuts: string[] = []
+  let joins = false
+  for (const token of shortcut.split(/\s+/).filter(Boolean)) {
+    if (shortcuts.length && (joins || token === "then")) {
+      shortcuts[shortcuts.length - 1] += ` ${token}`
+      joins = token === "then"
+    } else {
+      shortcuts.push(token)
+      joins = false
+    }
+  }
+  return shortcuts
 }
 
 function stepsOf(shortcut: string) {

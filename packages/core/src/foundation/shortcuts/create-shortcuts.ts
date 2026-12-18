@@ -128,10 +128,21 @@ function normalize(keys: string) {
 // How long a sequence waits for its next step, like "i" after "g" of "g then i".
 const sequenceTimeout = 1000
 
-const modifierKeys = new Set(["Shift", "Control", "Alt", "Meta"])
+const modifierKeys = new Set([
+  "Shift",
+  "Control",
+  "Alt",
+  "Meta",
+  "AltGraph",
+  "CapsLock",
+  "Fn",
+  "FnLock",
+  "NumLock",
+  "ScrollLock",
+])
 
 // A press that can type a step of a sequence: not a held key repeating, and
-// not a modifier alone, like Shift on its way to "?".
+// not a modifier or lock key alone, like Shift on its way to "?".
 const typesStep = (event: KeyboardEvent) =>
   !event.repeat && !modifierKeys.has(event.key)
 
@@ -146,18 +157,18 @@ function createShortcuts() {
   const scopes = new Set<string>()
   let next = 0
   const listening = new Map<Document, () => void>()
-  // The presses of a sequence typed so far, and a shortcut held back while a
-  // sequence that starts with its keys may still follow, like "g" before "g then i".
+  // The presses of a sequence typed so far, and the shortcuts held back while
+  // a sequence that starts with their keys may still follow, like "g" before
+  // "g then i", oldest first.
   let earlier: KeyboardEvent[] = []
-  let held:
-    | {
-        entry: Entry
-        event: KeyboardEvent
-        steps: number
-        matched: string
-        before: KeyboardEvent[]
-      }
-    | undefined
+  type Held = {
+    entry: Entry
+    event: KeyboardEvent
+    steps: number
+    matched: string
+    before: KeyboardEvent[]
+  }
+  let held: Held[] = []
   let timeout: ReturnType<typeof setTimeout> | undefined
 
   function topBlocking() {
@@ -293,7 +304,7 @@ function createShortcuts() {
   function endSequence() {
     clearTimeout(timeout)
     earlier = []
-    held = undefined
+    held = []
   }
 
   function follow(event: KeyboardEvent) {
@@ -303,17 +314,28 @@ function createShortcuts() {
   }
 
   function runHeld() {
-    const current = held
+    const waiting = held
     endSequence()
-    const entry = current && heldEntry(current)
-    if (entry && runnable(entry, topBlocking()) !== null) {
-      entry.handler(current.event)
+    run(waiting)
+  }
+
+  function run(waiting: Held[]) {
+    for (const current of waiting) {
+      const entry = heldEntry(current)
+      if (entry && runnable(entry, topBlocking()) !== null) {
+        entry.handler(current.event)
+      }
     }
   }
 
+  // How many steps a sequence that ends at the next press needs to have begun
+  // at or before a held shortcut's first press, so it goes on from it.
+  const stepsFrom = (current: Held) =>
+    earlier.length - current.before.length + current.steps
+
   // A registration that replaced the held one, like a hook's once its
   // description changed, runs in its place. One that only left doesn't.
-  function heldEntry(current: NonNullable<typeof held>) {
+  function heldEntry(current: Held) {
     if (entries.includes(current.entry)) {
       return current.entry
     }
@@ -326,7 +348,7 @@ function createShortcuts() {
         keys &&
         matchedShortcut(current.event, keys, apple, current.before) ===
           current.matched &&
-        (!found || entry.id > found.id)
+        entry.id > (found ?? current.entry).id
       ) {
         found = entry
       }
@@ -346,19 +368,32 @@ function createShortcuts() {
     const step = typesStep(event)
     let found = shortcutFor(event)
     // A held shortcut runs once the next press doesn't go on from it, even
-    // when that press starts a sequence of its own.
-    if (
-      step &&
-      held &&
-      !(found && found.steps > held.steps) &&
-      !startsSequence(event, held.steps + 1)
-    ) {
-      runHeld()
-      found = shortcutFor(event)
+    // when that press starts or finishes a sequence that began after it.
+    if (step && held.length) {
+      const steps = found?.steps ?? 0
+      const left = held.filter(
+        (current) =>
+          steps < stepsFrom(current) &&
+          !startsSequence(event, stepsFrom(current))
+      )
+      // What it typed goes with it, so a later press can't use it again.
+      if (left.length) {
+        const cut = left.at(-1)!.before.length + 1
+        held = held
+          .slice(left.length)
+          .map((current) => ({ ...current, before: current.before.slice(cut) }))
+        earlier = earlier.slice(cut)
+        run(left)
+        found = shortcutFor(event)
+      }
     }
     const starts = step && startsSequence(event)
     if (!found) {
       if (starts) {
+        // A step held with a modifier is the browser's too, like Control+K.
+        if (event.ctrlKey || event.metaKey || event.altKey) {
+          event.preventDefault()
+        }
         follow(event)
       } else if (step) {
         endSequence()
@@ -370,13 +405,16 @@ function createShortcuts() {
     const waits = step && startsSequence(event, found.steps)
     event.preventDefault()
     if (waits) {
-      held = {
+      // A longer sequence that finished takes the place of the shortcuts it began with.
+      const from = found.steps
+      held = held.filter((current) => from < stepsFrom(current))
+      held.push({
         entry: found.entry,
         event: keepPath(event),
-        steps: found.steps,
+        steps: from,
         matched: found.matched,
         before: [...earlier],
-      }
+      })
       follow(event)
       return
     }

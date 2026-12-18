@@ -303,3 +303,72 @@ test("a held shortcut that leaves while it waits doesn't run", () => {
   expect(go).not.toHaveBeenCalled()
   set.destroy()
 })
+
+test("the first step of a sequence held with a modifier is claimed from the browser", () => {
+  const set = createShortcuts()
+  const save = vi.fn()
+  set.register("mod+k then mod+s", save)
+  expect(press("k", { ctrlKey: true })).toBe(true)
+  expect(press("s", { ctrlKey: true })).toBe(true)
+  expect(save).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("two held shortcuts both run, in the order they were pressed", () => {
+  const set = createShortcuts()
+  const ran: string[] = []
+  set.register("g", () => ran.push("g"))
+  set.register("i", () => ran.push("i"))
+  set.register("g then i then x", () => ran.push("long"))
+  press("g")
+  press("i")
+  expect(ran).toEqual([])
+  vi.advanceTimersByTime(1000)
+  expect(ran).toEqual(["g", "i"])
+  press("g")
+  press("i")
+  press("x")
+  expect(ran).toEqual(["g", "i", "long"])
+  set.destroy()
+})
+
+test("a held shortcut runs before a sequence that began after it finishes", () => {
+  const set = createShortcuts()
+  const ran: string[] = []
+  set.register("g", () => ran.push("g"))
+  set.register("g then i then x", () => ran.push("long"))
+  set.register("i then k", () => ran.push("i then k"))
+  press("g")
+  press("i")
+  press("k")
+  expect(ran).toEqual(["g", "i then k"])
+  set.destroy()
+})
+
+test("a lock or AltGr key pressed between the steps leaves the sequence going", () => {
+  for (const key of ["AltGraph", "CapsLock", "Fn", "NumLock"]) {
+    const set = createShortcuts()
+    const inbox = vi.fn()
+    set.register("g then i", inbox)
+    press("g")
+    press(key)
+    press("i")
+    expect(inbox, key).toHaveBeenCalledTimes(1)
+    set.destroy()
+  }
+})
+
+test("a held shortcut that leaves doesn't hand its press to an older one", () => {
+  const set = createShortcuts()
+  const page = vi.fn()
+  const panel = vi.fn()
+  set.register("g", page)
+  set.register("g then i", vi.fn())
+  const leave = set.register("g", panel)
+  press("g")
+  leave()
+  vi.advanceTimersByTime(1000)
+  expect(panel).not.toHaveBeenCalled()
+  expect(page).not.toHaveBeenCalled()
+  set.destroy()
+})
