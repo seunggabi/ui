@@ -364,12 +364,12 @@ test("a popup that turns modal while shown closes when the page freeze fails to 
 })
 
 // A checkbox on the page behind the popup, and an agent's try at checking it.
-async function background() {
+async function background(into: Element = document.body) {
   const { checkbox } = await import("../src/components/checkbox/checkbox")
   const { bind } = await import("../src/foundation/kernel/part")
   const { createAgent } = await import("../src/page/agent/agent")
   const terms = checkbox({ id: "terms" })
-  const label = document.body.appendChild(document.createElement("label"))
+  const label = into.appendChild(document.createElement("label"))
   const box = label.appendChild(document.createElement("button"))
   label.append("Accept the terms")
   unbinds.push(bind(terms.part("root"), box), () => terms.destroy())
@@ -434,5 +434,101 @@ test("an agent finds the page covered for as long as a modal popup whose page fr
   expect(terms.get().checked).toBe(false)
 
   store.set({ open: false })
+  expect(await check()).toBeUndefined()
+})
+
+// The modal code held back until `arrive` is called, as on a slow connection.
+function slowFreeze() {
+  let arrive = () => {}
+  const arrived = new Promise<void>((done) => (arrive = done))
+  vi.doMock("../src/foundation/popups/modal", async (original) => {
+    await arrived
+    return original()
+  })
+  return () => arrive()
+}
+
+test.each([
+  ["a toast region", () => document.createElement("section")],
+  [
+    "a live region",
+    () => {
+      const region = document.createElement("div")
+      region.setAttribute("role", "status")
+      return region
+    },
+  ],
+])(
+  "an agent still reaches %s while a popup that turned modal waits for the page freeze",
+  async (name, create) => {
+    const arrive = slowFreeze()
+    const { bindPersistentLayer } =
+      await import("../src/foundation/platform/layers")
+    const { popup, mode, open, shownCode, pageFreeze } = await turnsModal()
+    const region = document.body.appendChild(create())
+    if (name === "a toast region") {
+      unbinds.push(bindPersistentLayer(region))
+    }
+    open()
+    await shownCode.load()
+    await settle()
+    const { terms, check } = await background(region)
+    mode.modal = true
+    popup.updateModal()
+    expect(await check()).toBeUndefined()
+    expect(terms.get().checked).toBe(true)
+    arrive()
+    await pageFreeze.load()
+  }
+)
+
+test("a popup waiting for the page freeze covers what the freeze makes inert, not what holds the popup", async () => {
+  const arrive = slowFreeze()
+  const { coveredByModal } =
+    await import("../src/foundation/popups/modal-inert")
+  const { el, popup, mode, open, shownCode, pageFreeze } = await turnsModal()
+  const panel = document.body.appendChild(document.createElement("div"))
+  const beside = panel.appendChild(document.createElement("button"))
+  panel.append(el)
+  open()
+  await shownCode.load()
+  await settle()
+  mode.modal = true
+  popup.updateModal()
+  const covered = () => [panel, beside, el].map(coveredByModal)
+  expect(covered()).toEqual([false, true, false])
+
+  arrive()
+  await pageFreeze.load()
+  await settle()
+  expect(covered()).toEqual([false, false, false])
+  expect([panel, beside, el].map((one) => one.inert)).toEqual([
+    false,
+    true,
+    false,
+  ])
+})
+
+test("an agent reaches the page again once a popup whose page freeze never loaded starts to close", async () => {
+  vi.doMock("../src/foundation/popups/modal", () => {
+    throw new Error("offline")
+  })
+  const { el, store, popup, mode, open, shownCode, pageFreeze } =
+    await turnsModal(true)
+  open()
+  await shownCode.load()
+  await settle()
+  const { check } = await background()
+  mode.modal = true
+  popup.updateModal()
+  await pageFreeze.load().catch(() => {})
+  await settle()
+  expect(await check()).toMatch(/is behind/)
+
+  el.getAnimations = () => [
+    { finished: new Promise(() => {}), cancel() {} } as unknown as Animation,
+  ]
+  store.set({ open: false })
+  expect(store.get().mounted).toBe(true)
   expect(await check()).toBeUndefined()
 })

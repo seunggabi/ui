@@ -20,6 +20,27 @@ function inertByModal(el: Element) {
   return modalHolds.inert.has(el)
 }
 
+// A carousel's slides and a calendar's heading are live, but they are page
+// content, so they go inert with the page. So does a region that is set to off.
+const liveRegions = [
+  '[aria-live]:not([data-slot="carousel-content"]):not([data-slot="calendar-heading"])',
+  '[role="status"]',
+  '[role="alert"]',
+  '[role="log"]',
+  "output",
+]
+  .map((selector) => `${selector}:not([aria-live="off"])`)
+  .join(",")
+
+// What a modal leaves live: `keep` and the page's live regions, outermost only.
+function leftLive(keep: Element[]) {
+  const doc = keep[0]?.ownerDocument ?? document
+  const all = [...keep, ...Array.from(doc.querySelectorAll(liveRegions))]
+  return all.filter(
+    (el) => !all.some((other) => other !== el && other.contains(el))
+  )
+}
+
 // Covers the page behind a modal until its freeze is in. Returns the lift.
 function coverPage(covers: (el: Element) => boolean) {
   const all = (modalHolds.covers ??= new Set())
@@ -38,4 +59,4 @@ function coveredByModal(el: Element) {
   return false
 }
 
-export { coverPage, coveredByModal, inertByModal, modalHolds }
+export { coverPage, coveredByModal, inertByModal, leftLive, modalHolds }

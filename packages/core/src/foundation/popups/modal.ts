@@ -2,7 +2,7 @@ import { on } from "../kernel/events"
 import { persistentLayers } from "../platform/layers"
 import { cssSupports, isIOS } from "../platform/env"
 import { setStyle, writeStyle } from "../platform/style"
-import { modalHolds } from "./modal-inert"
+import { leftLive, modalHolds } from "./modal-inert"
 import { measuredScroller } from "./scroll-measure"
 
 // The page-wide side effects of modal layers: the scroll lock and making the
@@ -251,18 +251,6 @@ function guardTouch(modal: HTMLElement) {
   }
 }
 
-// A carousel's slides and a calendar's heading are live, but they are page
-// content, so they go inert with the page. So does a region that is set to off.
-const liveRegions = [
-  '[aria-live]:not([data-slot="carousel-content"]):not([data-slot="calendar-heading"])',
-  '[role="status"]',
-  '[role="alert"]',
-  '[role="log"]',
-  "output",
-]
-  .map((selector) => `${selector}:not([aria-live="off"])`)
-  .join(",")
-
 function parentOf(node: Node) {
   const parent = node.parentNode
   return parent instanceof ShadowRoot ? parent.host : parent
@@ -270,14 +258,7 @@ function parentOf(node: Node) {
 
 function applyInert(keep: Element[]) {
   const doc = keep[0]?.ownerDocument ?? document
-  const all = [
-    ...keep,
-    ...Array.from(doc.querySelectorAll(liveRegions)),
-    ...persistentLayers(),
-  ]
-  const targets = all.filter(
-    (el) => !all.some((other) => other !== el && other.contains(el))
-  )
+  const targets = leftLive([...keep, ...persistentLayers()])
   const keepSet = new Set<Node>()
   for (const el of targets) {
     for (let node: Node | null = el; node; node = parentOf(node)) {

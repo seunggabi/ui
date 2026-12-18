@@ -11,6 +11,7 @@ import {
   layerCount,
   markClosed,
   openedSince,
+  persistentLayers,
   pushLayer,
   type Layer,
 } from "../platform/layers"
@@ -26,7 +27,7 @@ import {
   supportsTopLayer,
 } from "../platform/platform"
 import { guardFrames } from "./frame-guards"
-import { coverPage } from "./modal-inert"
+import { coverPage, leftLive } from "./modal-inert"
 import { animateIn, animateOutTogether, writeOpen } from "../motion/presence"
 import {
   composedTabbables,
@@ -208,6 +209,7 @@ function showPopup<
   let stopExit: (() => void) | undefined
   let endExit: (() => void) | undefined
   let releaseInert: (() => void) | undefined
+  let liftCover: (() => void) | undefined
   let releaseWatcher: (() => void) | undefined
   let tabbing = false
   // Neighbours are held weakly, since the trigger's can be the content, which
@@ -668,7 +670,6 @@ function showPopup<
     let pendingFreeze: (() => void) | undefined
     // Whether the page should be frozen, which the freeze's code reads once it has loaded.
     let wantsFreeze = false
-    let liftCover: (() => void) | undefined
     const kept = () => {
       const keep = [
         el,
@@ -692,9 +693,15 @@ function showPopup<
       const freeze = pageFreeze.loaded()
       if (!freeze) {
         // The layer blocks a person from now on. Until the page is inert, an
-        // agent finds it covered too, and still does if the freeze can't load.
+        // agent finds covered what the freeze would make inert, and still does
+        // if the freeze can't load.
         liftCover ??= coverPage(
-          (target) => !kept().some((part) => composedContains(part, target))
+          (target) =>
+            target.ownerDocument === el.ownerDocument &&
+            !leftLive([...kept(), ...persistentLayers()]).some(
+              (part) =>
+                composedContains(part, target) || composedContains(target, part)
+            )
         )
         void pageFreeze.load().then(
           () => {
@@ -1400,7 +1407,8 @@ function showPopup<
       // The page leaves inert first, so a popup that opens as this one closes
       // inherits a target that can take focus.
       releaseInert?.()
-      releaseInert = undefined
+      liftCover?.()
+      releaseInert = liftCover = undefined
       if (self.layer) {
         markClosed(returnTarget())
       }
