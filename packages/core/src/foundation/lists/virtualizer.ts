@@ -453,7 +453,8 @@ function createVirtualizer(options: VirtualizerOptions) {
       // Only the rows after it in its lane move, so the top row in view
       // measures how far what's in view moved.
       sizesAt[index] = size
-      unsettled = Math.min(unsettled, index + 1)
+      // From the row itself, so its own reach takes its new size.
+      unsettled = Math.min(unsettled, index)
       const top = above ? topRow() : -1
       if (top === -1) {
         change = 0

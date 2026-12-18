@@ -196,3 +196,17 @@ test("a new number of lanes lays the list out again", () => {
   expect(rows.size()).toBe(410)
   expect(rows.items().some((item) => "lane" in item)).toBe(false)
 })
+
+test("the last row measured bigger grows the list", () => {
+  const rows = createVirtualizer({
+    count: () => heights.length,
+    estimate: (index) => heights[index],
+    lanes: 2,
+    overscan: 10,
+  })
+  expect(rows.size()).toBe(210)
+  const row = document.createElement("div")
+  row.getBoundingClientRect = () => ({ height: 180, width: 100 }) as DOMRect
+  cleanups.push(rows.measure(5, row))
+  expect(rows.size()).toBe(310)
+})
