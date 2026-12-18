@@ -470,8 +470,9 @@ describe("listbox items hear only the options they change", () => {
     ])
     expect(heard["open"]).toBe(0)
     expect(heard["type what every item matches"]).toBe(0)
-    // Apple and Grape hide, and the highlight moves from Apple to Banana.
-    expect(heard["type what hides two items"]).toBe(3)
+    // Apple and Grape hide, and Apple loses the highlight: text set from code
+    // highlights nothing of its own.
+    expect(heard["type what hides two items"]).toBe(2)
     expect(heard["choose an item"]).toBe(1)
     // Banana, and Grape and Mango, which the full selection blocks.
     expect(heard["choose a second, which fills the selection"]).toBe(3)

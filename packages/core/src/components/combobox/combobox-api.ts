@@ -401,6 +401,9 @@ function comboboxApiBody(
   const presentation = kit.internal.presentation
   const { show, hide } = control
 
+  // Text set from code, not typed, highlights nothing of its own, unless
+  // `autoHighlight` is "always".
+  let queryTyped = false
   function setQuery(
     query: string,
     {
@@ -415,6 +418,7 @@ function comboboxApiBody(
       composing?: boolean
     } = {}
   ) {
+    queryTyped = reason === "input-change"
     store.set({ dirty })
     return change("query", query, { reason, event, composing })
   }
@@ -507,7 +511,7 @@ function comboboxApiBody(
     setQuery(selectedLabel(), { reason })
   }
 
-  // What `autoHighlight` highlights: the first match while there's text, an
+  // What `autoHighlight` highlights: the first match while there's typed text, an
   // item over a create option, and without text the selected item, or with
   // "always" the first. Undefined when it highlights nothing of its own.
   function autoTarget() {
@@ -518,7 +522,7 @@ function comboboxApiBody(
     const items = list.filter((entry) => !entry.pinned)
     const text = filterQuery()
     if (text) {
-      return mode
+      return mode === "always" || (mode && queryTyped)
         ? ((itemLabelled(text, items) ?? items[0] ?? list[0])?.key ?? null)
         : undefined
     }
@@ -545,8 +549,9 @@ function comboboxApiBody(
     const target = autoTarget()
     const follows =
       target !== undefined && (fresh || !kept || current === placed)
-    // Emptied text drops the highlight typing placed, so Enter doesn't choose it.
-    const dropped = target === undefined && current === placed && !filterQuery()
+    // Emptied text, or text set from code, drops the highlight typing placed,
+    // so Enter doesn't choose it.
+    const dropped = target === undefined && current === placed
     const next = follows ? target : kept && !dropped ? current : null
     settling = true
     try {

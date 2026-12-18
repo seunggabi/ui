@@ -238,3 +238,33 @@ test("autoHighlight highlights the match for a controlled query once it arrives"
   await settle()
   expect(combo.state.highlighted).toBe("Blueberry")
 })
+
+test("text set from code highlights nothing, so Enter chooses nothing", async () => {
+  const combo = view({ items: ["Backlog", "Todo", "Done"], defaultOpen: true })
+  combo.api.setQuery("o")
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe(null)
+})
+
+test("text set from code drops the highlight typing placed", async () => {
+  const combo = view({ items: ["Backlog", "Todo", "Done"] })
+  await combo.type("o")
+  await settle()
+  expect(combo.state.highlighted).toBe("Backlog")
+  combo.api.setQuery("d")
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+})
+
+test('autoHighlight: "always" still highlights the first match of text set from code', async () => {
+  const combo = view({
+    items: ["Backlog", "Todo", "Done"],
+    autoHighlight: "always",
+    defaultOpen: true,
+  })
+  combo.api.setQuery("o")
+  await settle()
+  expect(combo.state.highlighted).toBe("Backlog")
+})
