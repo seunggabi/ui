@@ -402,8 +402,11 @@ function comboboxApiBody(
   const { show, hide } = control
 
   // Text set from code, not typed, highlights nothing of its own, unless
-  // `autoHighlight` is "always".
-  let queryTyped = false
+  // `autoHighlight` is "always". A controlled query counts as typed only
+  // while it's the text the user typed.
+  let typedQuery: string | null = null
+  const queryTyped = () =>
+    typedQuery !== null && store.get().query === typedQuery
   function setQuery(
     query: string,
     {
@@ -418,7 +421,7 @@ function comboboxApiBody(
       composing?: boolean
     } = {}
   ) {
-    queryTyped = reason === "input-change"
+    typedQuery = reason === "input-change" ? query : null
     store.set({ dirty })
     return change("query", query, { reason, event, composing })
   }
@@ -522,7 +525,7 @@ function comboboxApiBody(
     const items = list.filter((entry) => !entry.pinned)
     const text = filterQuery()
     if (text) {
-      return mode === "always" || (mode && queryTyped)
+      return mode === "always" || (mode && queryTyped())
         ? ((itemLabelled(text, items) ?? items[0] ?? list[0])?.key ?? null)
         : undefined
     }

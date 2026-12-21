@@ -268,3 +268,21 @@ test('autoHighlight: "always" still highlights the first match of text set from 
   await settle()
   expect(combo.state.highlighted).toBe("Backlog")
 })
+
+test("a controlled query replaced from code after typing highlights nothing", async () => {
+  let combo: ReturnType<typeof view>
+  combo = view({
+    items: ["Apple", "Banana", "Blueberry"],
+    query: "",
+    onQueryChange: (query) =>
+      queueMicrotask(() => rerenderOf(combo).setOptions({ query })),
+  })
+  await combo.type("b")
+  await settle()
+  expect(combo.state.highlighted).toBe("Banana")
+  rerenderOf(combo).setOptions({ query: "app" })
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe(null)
+})
