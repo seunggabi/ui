@@ -6,9 +6,6 @@ if (typeof document !== "undefined") {
     import("../src/foundation/popups/popup-features"),
   ])
   await Promise.all([shownCode.load(), pageFreeze.load(), placing.load()])
-  // A drawer loads its sheet as it's made. A file that ends before that load
-  // does fails the run, so the sheet's modules are in before the file starts.
-  await import("../src/foundation/popups/sheet")
 }
 
 export {}
