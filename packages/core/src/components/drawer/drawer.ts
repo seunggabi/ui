@@ -3,6 +3,7 @@
 // the sheet presentation from `popups/sheet.ts`: snap points, dragging with iOS
 // physics, a handle, modality that follows the snap point, the keyboard, and
 // stacked sheets pushing back the one beneath.
+import { closeToFields } from "../../foundation/forms/field-root"
 import { dev, warn } from "#dev"
 import { checkName } from "#name-check"
 import {
@@ -483,7 +484,15 @@ const drawerPrimitive = /* @__PURE__ */ definePrimitive({
           finalFocus: "string",
           keepMounted: "boolean",
         },
-        connect: registerPopupElement,
+        // A field around the drawer doesn't reach into its popup: a control there is its own.
+        connect(el) {
+          const unregister = registerPopupElement(el)
+          const release = closeToFields(el)
+          return () => {
+            unregister()
+            release()
+          }
+        },
         role: "dialog",
         state: (state) => ({
           open: state.open,
@@ -529,6 +538,7 @@ const drawerPrimitive = /* @__PURE__ */ definePrimitive({
         },
         bind(el, { api, id, store }) {
           contents.add(el)
+          const release = closeToFields(el)
           settleFlag(store, "titled")
           if (dev && el.parentElement?.closest("form")) {
             warn(
@@ -599,6 +609,7 @@ const drawerPrimitive = /* @__PURE__ */ definePrimitive({
             cancelled = true
             waiting?.disconnect()
             detach?.()
+            release()
             contents.delete(el)
           }
         },

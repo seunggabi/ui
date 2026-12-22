@@ -23,6 +23,7 @@ import {
   withStar,
 } from "./inputs.ts"
 import { emitChange } from "./outputs.ts"
+import { FieldContext } from "./field-context.ts"
 import {
   PopupRoot,
   PopupScope,
@@ -164,7 +165,8 @@ class HoverCardTrigger {
 @Directive({
   selector: "[uiHoverCardContent]",
   exportAs: "uiHoverCardContent",
-  providers: [PopupScope],
+  // A field around the hover card doesn't reach into its popup: a control there is its own.
+  providers: [PopupScope, { provide: FieldContext, useValue: null }],
 })
 class HoverCardContent {
   /** Which side of the trigger the card opens on. */

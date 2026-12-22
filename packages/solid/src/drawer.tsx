@@ -23,6 +23,7 @@ import {
   Show,
   useContext,
 } from "solid-js"
+import { FieldContext } from "./field-context"
 import {
   noContainer,
   type PopupContainer,
@@ -194,7 +195,12 @@ function DrawerContent<Payload = unknown>(
     "keepMounted",
     "container"
   )
-  return popupPart(useDrawer(), "content", content, rest, target, sheetViewport)
+  // A field around the drawer doesn't reach into its popup: a control there is its own.
+  return (
+    <FieldContext value={null}>
+      {popupPart(useDrawer(), "content", content, rest, target, sheetViewport)}
+    </FieldContext>
+  )
 }
 
 /**

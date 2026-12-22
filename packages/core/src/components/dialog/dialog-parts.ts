@@ -1,5 +1,6 @@
 // The parts Dialog, Alert Dialog and Drawer share. Each primitive spreads
 // them into its own `slots`, and overrides the ones that differ.
+import { closeToFields } from "../../foundation/forms/field-root"
 import { dev, warn } from "#dev"
 import { checkName } from "#name-check"
 import { trackKeyboard } from "../../foundation/platform/keyboard"
@@ -165,7 +166,15 @@ function dialogSlots(
         keepMounted: "boolean",
         inline: "boolean",
       },
-      connect: registerPopupElement,
+      // A field around the dialog doesn't reach into its popup: a control there is its own.
+      connect(el) {
+        const unregister = registerPopupElement(el)
+        const release = closeToFields(el)
+        return () => {
+          unregister()
+          release()
+        }
+      },
       role: alert ? "alertdialog" : "dialog",
       state: (state) => ({
         open: state.open,
@@ -220,6 +229,7 @@ function dialogSlots(
           )
         }
         contents.add(el)
+        const release = closeToFields(el)
         const unbind = bindPopupContent(el, api.internal, key, part)
         settleFlag(store, "titled")
         // How much the on-screen keyboard covers, so the dialog can move above it. A sheet follows it itself.
@@ -229,6 +239,7 @@ function dialogSlots(
           offStack()
           offKeyboard?.()
           unbind()
+          release()
           contents.delete(el)
           el.style.removeProperty("--dialog-stack")
         }

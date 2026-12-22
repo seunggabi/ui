@@ -8,6 +8,8 @@ The sheet itself, a dialog, inside a full-screen viewport the drawer positions i
     DrawerContentProps,
     DrawerContentState,
   } from "@ui-sdk/core/drawer"
+  import { setContext } from "svelte"
+  import { FieldKey } from "../field/context"
   import Part from "../part.svelte"
   import {
     portalTo,
@@ -31,6 +33,8 @@ The sheet itself, a dialog, inside a full-screen viewport the drawer positions i
     } = $props()
 
   const drawer = useDrawer()
+  // A field around the drawer doesn't reach into its popup: a control there is its own.
+  setContext(FieldKey, undefined)
   const target = usePopupContainer(() => container ?? drawer.container())
   providePopupContainer(target)
   // The viewport is what moves into the container and the top layer.

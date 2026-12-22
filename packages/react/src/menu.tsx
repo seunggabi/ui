@@ -40,6 +40,7 @@ import {
   usePlacedContent,
 } from "./children"
 import { MenubarContext } from "./menubar-context"
+import { FieldContext } from "./field-context"
 import {
   Connected,
   renderPopup,
@@ -275,7 +276,14 @@ function MenuContent<Payload = unknown>({
     render: nested ? render : viewport,
   } as PartProps<"div", MenuContentState>
   const element = usePart(menu, "content", content, partProps)
-  return element && (nested ? element : renderPopup(element, target))
+  // A field around the menu doesn't reach into its popup: a control there is its own.
+  return (
+    element && (
+      <FieldContext.Provider value={null}>
+        {nested ? element : renderPopup(element, target)}
+      </FieldContext.Provider>
+    )
+  )
 }
 
 /**

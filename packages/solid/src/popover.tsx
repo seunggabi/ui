@@ -17,6 +17,7 @@ import {
   Show,
   useContext,
 } from "solid-js"
+import { FieldContext } from "./field-context"
 import {
   noContainer,
   type PopupContainer,
@@ -190,14 +191,19 @@ function PopoverContent<Payload = unknown>(
     "inline",
     "container"
   )
-  return popupPart(
-    usePopover(),
-    "content",
-    content,
-    rest,
-    target,
-    sheetViewport,
-    () => props.inline
+  // A field around the popover doesn't reach into its popup: a control there is its own.
+  return (
+    <FieldContext value={null}>
+      {popupPart(
+        usePopover(),
+        "content",
+        content,
+        rest,
+        target,
+        sheetViewport,
+        () => props.inline
+      )}
+    </FieldContext>
   )
 }
 

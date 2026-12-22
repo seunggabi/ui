@@ -9,7 +9,8 @@ The card itself, positioned against its trigger.
     type HoverCardContentProps,
     type HoverCardContentState,
   } from "@ui-sdk/core/hover-card"
-  import { getContext } from "svelte"
+  import { getContext, setContext } from "svelte"
+  import { FieldKey } from "../field/context"
   import Part from "../part.svelte"
   import { useHandle } from "../instance"
   import {
@@ -39,6 +40,8 @@ The card itself, positioned against its trigger.
     } = $props()
 
   const hoverCard = useHandle(hoverCardPrimitive)
+  // A field around the hover card doesn't reach into its popup: a control there is its own.
+  setContext(FieldKey, undefined)
   const fromRoot = getContext<ContainerContext | undefined>(ContainerKey)
   const target = usePopupContainer(() => container ?? fromRoot?.())
   providePopupContainer(target)

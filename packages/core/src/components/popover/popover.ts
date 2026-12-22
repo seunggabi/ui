@@ -1,3 +1,4 @@
+import { closeToFields } from "../../foundation/forms/field-root"
 import { dev, warn } from "#dev"
 import { checkName } from "#name-check"
 import {
@@ -492,6 +493,15 @@ const popoverPrimitive = /* @__PURE__ */ definePrimitive({
       content: slot<ContentProps, PopoverContentState>({
         ...content,
         role: "dialog",
+        // A field around the popover doesn't reach into its popup: a control there is its own.
+        connect(el) {
+          const unregister = content.connect!(el)
+          const release = closeToFields(el)
+          return () => {
+            unregister()
+            release()
+          }
+        },
         present: (state, { props }) => state.mounted || !!props.keepMounted,
         props: { ...content.props, inline: "boolean" },
         bind(el, part) {
@@ -507,7 +517,12 @@ const popoverPrimitive = /* @__PURE__ */ definePrimitive({
               { component: "popover", id: part.id }
             )
           }
-          return content.bind!(el, part)
+          const release = closeToFields(el)
+          const unbind = content.bind!(el, part)
+          return () => {
+            unbind?.()
+            release()
+          }
         },
         state: (state) => ({
           open: state.open,

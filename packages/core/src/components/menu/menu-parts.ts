@@ -1,3 +1,4 @@
+import { closeToFields } from "../../foundation/forms/field-root"
 import { dev, warn } from "#dev"
 import { checkName } from "#name-check"
 import { bindHold } from "../../foundation/direct-manipulation/hold"
@@ -502,7 +503,15 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
         "named"
       )
     ),
-    connect: registerPopupElement,
+    // A field around the menu doesn't reach into its popup: a control there is its own.
+    connect(el) {
+      const unregister = registerPopupElement(el)
+      const release = closeToFields(el)
+      return () => {
+        unregister()
+        release()
+      }
+    },
     role: "menu",
     keys: [
       "ArrowDown",
@@ -572,6 +581,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
     bind(el, part) {
       const { api, key, props: initial, store } = part
       adoptPlatform(store)
+      const release = closeToFields(el)
       const parentMenu = api.parentMenu()
       // Read on every check, so the popup follows prop changes while open.
       const props = () => api.itemProps<ContentProps>("content", key) ?? initial
@@ -622,6 +632,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
       return () => {
         observer.disconnect()
         unbind?.()
+        release()
       }
     },
   }),

@@ -26,6 +26,7 @@ import {
   withStar,
 } from "./inputs.ts"
 import { emitChange } from "./outputs.ts"
+import { FieldContext } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -200,7 +201,8 @@ class PopoverTrigger {
 @Directive({
   selector: "[uiPopoverContent]",
   exportAs: "uiPopoverContent",
-  providers: [PopupScope],
+  // A field around the popover doesn't reach into its popup: a control there is its own.
+  providers: [PopupScope, { provide: FieldContext, useValue: null }],
 })
 class PopoverContent {
   /** Which side of the trigger the popover opens on. */

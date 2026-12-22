@@ -26,6 +26,7 @@ import {
   withStar,
 } from "./inputs.ts"
 import { ActionEmitter, emitChange, type Action } from "./outputs.ts"
+import { FieldContext } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -345,7 +346,8 @@ class DrawerBackdrop {
 @Directive({
   selector: "[uiDrawerContent]",
   exportAs: "uiDrawerContent",
-  providers: [PopupScope],
+  // A field around the drawer doesn't reach into its popup: a control there is its own.
+  providers: [PopupScope, { provide: FieldContext, useValue: null }],
 })
 class DrawerContent {
   /** Where focus goes when the drawer opens. Opening with touch focuses the drawer itself, so no on-screen keyboard appears. */

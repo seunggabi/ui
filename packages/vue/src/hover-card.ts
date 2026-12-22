@@ -13,6 +13,7 @@ import {
   type InjectionKey,
   type PropType,
 } from "vue"
+import { FieldKey } from "./field-context"
 import {
   containerProp,
   type PopupContainer,
@@ -159,6 +160,8 @@ const HoverCardContent = withPayload(
       },
       slots: Object as PartSlots<typeof hoverCardPrimitive, "content">,
       setup(props) {
+        // A field around the hover card doesn't reach into its popup: a control there is its own.
+        provide(FieldKey, null)
         const hoverCard = useHandle(hoverCardPrimitive)
         const fromRoot = inject(ContainerKey, () => undefined)
         const target = usePopupContainer(() => props.container ?? fromRoot())

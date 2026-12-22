@@ -43,6 +43,7 @@ import {
   useContext,
 } from "solid-js"
 import { MenubarContext } from "./menubar-context"
+import { FieldContext } from "./field-context"
 import {
   noContainer,
   renderPopup,
@@ -319,33 +320,36 @@ function renderMenuContent<Payload = unknown>(
     meta.setOwnContent(true)
     onCleanup(() => meta.setOwnContent!(false))
   }
+  // A field around the menu doesn't reach into its popup: a control there is its own.
   return (
-    <Show when={menu.present("content", content)}>
-      {(() => {
-        const rest = omit(
-          props,
-          "side",
-          "align",
-          "sideOffset",
-          "alignOffset",
-          "collisionPadding",
-          "arrowPadding",
-          "anchor",
-          "finalFocus",
-          "keepMounted",
-          "container"
-        )
-        const element = () => usePart(menu, "content", content, rest, "div")
-        if (nested) {
-          return element()
-        }
-        const target = resolvePopupContainer(
-          props,
-          meta?.container ?? noContainer
-        )
-        return renderPopup(() => sheetViewport(menu, element), target)
-      })()}
-    </Show>
+    <FieldContext value={null}>
+      <Show when={menu.present("content", content)}>
+        {(() => {
+          const rest = omit(
+            props,
+            "side",
+            "align",
+            "sideOffset",
+            "alignOffset",
+            "collisionPadding",
+            "arrowPadding",
+            "anchor",
+            "finalFocus",
+            "keepMounted",
+            "container"
+          )
+          const element = () => usePart(menu, "content", content, rest, "div")
+          if (nested) {
+            return element()
+          }
+          const target = resolvePopupContainer(
+            props,
+            meta?.container ?? noContainer
+          )
+          return renderPopup(() => sheetViewport(menu, element), target)
+        })()}
+      </Show>
+    </FieldContext>
   )
 }
 
