@@ -442,7 +442,7 @@ function createVirtualizer(options: VirtualizerOptions) {
     layout()
     // A row above the top that changes size would move what's in view, so
     // the scroller moves with it.
-    const above =
+    let above =
       !!scroller &&
       (starts[index] ?? 0) + margin() < offset &&
       !(landed && !sizes.has(key))
@@ -463,13 +463,15 @@ function createVirtualizer(options: VirtualizerOptions) {
         settle()
         change = starts[top] - was
       }
+      // Writing the scroller where it already is would end a smooth scroll.
+      above = change !== 0
     } else if (index < starts.length) {
       for (let i = index + 1; i < starts.length; i++) {
         starts[i] += change
       }
       total += change
     }
-    if (above && scroller && change) {
+    if (above && scroller) {
       if (options.horizontal) {
         scroller.scrollLeft += change
       } else {
