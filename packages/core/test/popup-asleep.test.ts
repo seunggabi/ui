@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, test, vi } from "vitest"
+import { afterAll, afterEach, describe, expect, test, vi } from "vitest"
 import { collapsible } from "../src/components/collapsible/collapsible"
 import { alertDialog, dialog } from "../src/components/dialog/dialog"
 import { drawer } from "../src/components/drawer/drawer"
@@ -24,6 +24,10 @@ afterEach(() => {
   document.body.replaceChildren()
   setPlatform("other")
 })
+
+// A drawer loads its sheet as it's made, and a file that ends during that
+// load fails the run.
+afterAll(() => import("../src/foundation/popups/sheet"))
 
 const asleep = (part: unknown) => (part as { api?: unknown }).api === undefined
 
