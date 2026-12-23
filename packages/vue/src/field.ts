@@ -44,6 +44,10 @@ type FieldSetContext = PrimitiveHandle<typeof fieldSetPrimitive>
 const DescribedKey: InjectionKey<FieldContext | FieldSetContext> =
   Symbol("field-described")
 
+// The field its own label and error belong to. A popup's content closes
+// FieldKey to the controls inside it, and these still reach the field.
+const FieldPartsKey: InjectionKey<FieldContext> = Symbol("field-parts")
+
 // Checks a part outside a field once it's in the page. Made once, so every
 // render hands Vue the same ref.
 const outsideRefs: Partial<Record<FieldOutsideSlot, (el: unknown) => void>> = {
@@ -106,6 +110,7 @@ const Field = withElement(
         disabled: () => props.disabled,
       }
       provide(FieldKey, context)
+      provide(FieldPartsKey, context)
       provide(DescribedKey, context)
       return usePart(field, "root")
     },
@@ -124,7 +129,7 @@ const FieldLabel = withElement(
     inheritAttrs: false,
     slots: Object as PartSlots<typeof fieldPrimitive, "label">,
     setup() {
-      const field = inject(FieldKey, null)
+      const field = inject(FieldPartsKey, null)
       if (!field) {
         return useOutside("label", { tag: "label" })
       }
@@ -185,7 +190,7 @@ const FieldError = withElement(
     setup(props, { slots }) {
       const attrs = useAttrs()
       const made = useId()
-      const field = inject(FieldKey, null)
+      const field = inject(FieldPartsKey, null)
       const element = {
         tag: "div",
         children: (state: FieldErrorState) =>

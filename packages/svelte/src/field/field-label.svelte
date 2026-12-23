@@ -8,11 +8,11 @@ The field's label, which names its control. Outside a Field it's a plain
   import type { FieldState } from "@ui-sdk/core/field"
   import Part from "../part.svelte"
   import { useHandlePart, type PartProps } from "../use-primitive.svelte"
-  import { outsidePart, useField } from "./context"
+  import { outsidePart, useFieldParts } from "./context"
 
   let props: PartProps<"label", FieldState> = $props()
 
-  const field = useField()
+  const field = useFieldParts()
   const label = field
     ? useHandlePart(field, "label", () => ({ id: props.id }))
     : outsidePart("label")

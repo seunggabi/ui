@@ -9,7 +9,7 @@ browser's message for the current problem.
   import { fieldOutsideErrorShown } from "@ui-sdk/core/renderer"
   import Part from "../part.svelte"
   import { useHandlePart, type PartProps } from "../use-primitive.svelte"
-  import { outsidePart, useField } from "./context"
+  import { outsidePart, useFieldParts } from "./context"
 
   let {
     match,
@@ -17,7 +17,7 @@ browser's message for the current problem.
     ...rest
   }: PartProps<"div", FieldErrorState> & FieldErrorProps = $props()
 
-  const field = useField()
+  const field = useFieldParts()
   const uid = $props.id()
   // Each error is its own part, keyed by a made value. Core gives the first one
   // that shows the id the control points at before the field binds.

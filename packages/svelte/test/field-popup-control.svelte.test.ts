@@ -42,3 +42,22 @@ test.each([
   expect(search!.id).not.toBe(message!.id)
   expect(search!.hasAttribute("aria-labelledby")).toBe(false)
 })
+
+test.each([
+  "popover",
+  "hover card",
+  "dialog",
+  "alert dialog",
+  "drawer",
+  "menu",
+])("an error inside a %s still belongs to its field", async (popup) => {
+  app = mount(App, { target: document.body, props: { popup, error: true } })
+  flushSync()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  flushSync()
+  const error = document.querySelector("[data-slot=field-error]")!
+  expect(error.textContent).toBe("Too short")
+  expect(
+    document.querySelector("input")!.getAttribute("aria-describedby")
+  ).toBe(error.id)
+})

@@ -20,7 +20,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../src/drawer"
-import { Field, FieldLabel } from "../src/field"
+import { Field, FieldError, FieldLabel } from "../src/field"
 import {
   HoverCard,
   HoverCardContent,
@@ -144,6 +144,29 @@ test.each(Object.keys(popups))(
     expect(search!.hasAttribute("aria-labelledby")).toBe(false)
     expect(message!.getAttribute("aria-labelledby")).toBe(
       host.querySelector("label")!.id
+    )
+  }
+)
+
+test.each(Object.keys(popups))(
+  "an error inside a %s still belongs to its field",
+  async (name) => {
+    const host = document.body.appendChild(document.createElement("div"))
+    root = createRoot(host)
+    await React.act(async () =>
+      root!.render(
+        <Field invalid>
+          <FieldLabel>Message</FieldLabel>
+          <Input />
+          {popups[name]!(<FieldError>Too short</FieldError>)}
+        </Field>
+      )
+    )
+    await React.act(async () => {})
+    const error = host.querySelector("[data-slot=field-error]")!
+    expect(error.textContent).toBe("Too short")
+    expect(host.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+      error.id
     )
   }
 )

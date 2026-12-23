@@ -32,6 +32,11 @@ const DescribedKey = Symbol("field-described")
 // The field around a part, or undefined outside any.
 const useField = () => getContext<FieldContext | undefined>(FieldKey)
 
+// The field its own label and error belong to. A popup's content closes
+// FieldKey to the controls inside it, and these still reach the field.
+const FieldPartsKey = Symbol("field-parts")
+const useFieldParts = () => getContext<FieldContext | undefined>(FieldPartsKey)
+
 // Checks a part outside a field once it's in the page. Made once, so Svelte
 // attaches each element once, and in a pure call, so a control that only
 // imports useFieldControl doesn't bundle the checks.
@@ -134,11 +139,13 @@ export {
   DescribedKey,
   type FieldContext,
   FieldKey,
+  FieldPartsKey,
   type FieldSetContext,
   FieldSetKey,
   outsidePart,
   useField,
   useFieldControl,
   useFieldControlId,
+  useFieldParts,
   useJoinField,
 }

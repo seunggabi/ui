@@ -26,6 +26,7 @@ import {
   controlProps,
   FieldContext,
   FieldDescribed,
+  FieldParts,
   FieldSetContext,
   type FieldScope,
 } from "./field-context.ts"
@@ -60,7 +61,7 @@ function useOutside(slot: FieldOutsideSlot, shown: () => boolean = () => true) {
   exportAs: "uiField",
   providers: [
     {
-      provide: FieldContext,
+      provide: FieldParts,
       useFactory: () => {
         const field = inject(Field)
         return {
@@ -70,6 +71,7 @@ function useOutside(slot: FieldOutsideSlot, shown: () => boolean = () => true) {
         }
       },
     },
+    { provide: FieldContext, useExisting: FieldParts },
     {
       provide: FieldDescribed,
       useFactory: () => inject(Field).handle,
@@ -103,7 +105,7 @@ class Field {
  */
 @Directive({ selector: "[uiFieldLabel]", exportAs: "uiFieldLabel" })
 class FieldLabel {
-  readonly #field = inject(FieldContext, { optional: true })
+  readonly #field = inject(FieldParts, { optional: true })
   /** The field's state, as a signal. Undefined outside a Field. */
   readonly state = this.#field
     ? usePart(this.#field.handle, "label").state
@@ -141,7 +143,7 @@ class FieldError {
   readonly uiFieldError: InputSignal<FieldErrorProps["match"] | ""> = input()
   readonly #match = () => this.match() ?? (this.uiFieldError() || undefined)
 
-  readonly #field = inject(FieldContext, { optional: true })
+  readonly #field = inject(FieldParts, { optional: true })
   readonly #value = useId()
   readonly #part = this.#field
     ? usePart(this.#field.handle, "error", () => ({

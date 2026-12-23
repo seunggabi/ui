@@ -26,7 +26,7 @@ import {
   withStar,
 } from "./inputs.ts"
 import { ActionEmitter, type Action } from "./outputs.ts"
-import { FieldContext } from "./field-context.ts"
+import { closedToField } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -181,7 +181,7 @@ class DialogViewport {
   selector: "[uiDialogContent], [uiAlertDialogContent]",
   exportAs: "uiDialogContent, uiAlertDialogContent",
   // A field around the dialog doesn't reach into its popup: a control there is its own.
-  providers: [PopupScope, { provide: FieldContext, useValue: null }],
+  providers: [PopupScope, closedToField],
 })
 class DialogContent {
   /** Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears. */

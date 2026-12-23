@@ -19,7 +19,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../src/drawer"
-import { Field, FieldLabel } from "../src/field"
+import { Field, FieldError, FieldLabel } from "../src/field"
 import {
   HoverCard,
   HoverCardContent,
@@ -48,50 +48,50 @@ afterEach(() => {
 
 const search = () => <Input placeholder="Search emoji" />
 
-const popups: Record<string, () => JSX.Element> = {
-  popover: () => (
+const popups: Record<string, (content: () => JSX.Element) => JSX.Element> = {
+  popover: (content) => (
     <Popover defaultOpen>
       <PopoverTrigger>Add emoji</PopoverTrigger>
-      <PopoverContent>{search()}</PopoverContent>
+      <PopoverContent>{content()}</PopoverContent>
     </Popover>
   ),
-  "hover card": () => (
+  "hover card": (content) => (
     <HoverCard defaultOpen>
       <HoverCardTrigger>Add emoji</HoverCardTrigger>
-      <HoverCardContent>{search()}</HoverCardContent>
+      <HoverCardContent>{content()}</HoverCardContent>
     </HoverCard>
   ),
-  dialog: () => (
+  dialog: (content) => (
     <Dialog defaultOpen>
       <DialogTrigger>Add emoji</DialogTrigger>
       <DialogContent>
         <DialogTitle>Emoji</DialogTitle>
-        {search()}
+        {content()}
       </DialogContent>
     </Dialog>
   ),
-  "alert dialog": () => (
+  "alert dialog": (content) => (
     <AlertDialog defaultOpen>
       <AlertDialogTrigger>Add emoji</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Emoji</AlertDialogTitle>
-        {search()}
+        {content()}
       </AlertDialogContent>
     </AlertDialog>
   ),
-  drawer: () => (
+  drawer: (content) => (
     <Drawer defaultOpen>
       <DrawerTrigger>Add emoji</DrawerTrigger>
       <DrawerContent>
         <DrawerTitle>Emoji</DrawerTitle>
-        {search()}
+        {content()}
       </DrawerContent>
     </Drawer>
   ),
-  menu: () => (
+  menu: (content) => (
     <Menu defaultOpen>
       <MenuTrigger>Add emoji</MenuTrigger>
-      <MenuContent>{search()}</MenuContent>
+      <MenuContent>{content()}</MenuContent>
     </Menu>
   ),
 }
@@ -105,7 +105,7 @@ test.each(Object.keys(popups))(
         <Field>
           <FieldLabel>Message</FieldLabel>
           <Input />
-          {popups[name]!()}
+          {popups[name]!(search)}
         </Field>
       ),
       container
@@ -120,5 +120,32 @@ test.each(Object.keys(popups))(
     )
     expect(found!.id).not.toBe(message!.id)
     expect(found!.hasAttribute("aria-labelledby")).toBe(false)
+  }
+)
+
+test.each(Object.keys(popups))(
+  "an error inside a %s still belongs to its field",
+  async (name) => {
+    const container = document.body.appendChild(document.createElement("div"))
+    dispose = render(
+      () => (
+        <Field invalid>
+          <FieldLabel>Message</FieldLabel>
+          <Input />
+          {popups[name]!(() => (
+            <FieldError>Too short</FieldError>
+          ))}
+        </Field>
+      ),
+      container
+    )
+    flush()
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    flush()
+    const error = container.querySelector("[data-slot=field-error]")!
+    expect(error.textContent).toBe("Too short")
+    expect(
+      container.querySelector("input")!.getAttribute("aria-describedby")
+    ).toBe(error.id)
   }
 )

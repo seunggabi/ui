@@ -19,7 +19,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../src/drawer"
-import { Field, FieldLabel } from "../src/field"
+import { Field, FieldError, FieldLabel } from "../src/field"
 import {
   HoverCard,
   HoverCardContent,
@@ -183,5 +183,81 @@ test.each(popups)(
     )
     expect(search!.id).not.toBe(message!.id)
     expect(search!.hasAttribute("aria-labelledby")).toBe(false)
+  }
+)
+
+@Component({
+  selector: "test-root",
+  imports: [
+    ...field,
+    FieldError,
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  ],
+  template: `
+    <div uiField invalid>
+      <label uiFieldLabel>Message</label>
+      <input uiInput />
+      <ng-container uiHoverCard defaultOpen>
+        <a uiHoverCardTrigger href="#">Why</a>
+        <div *uiHoverCardContent>
+          <div uiFieldError>Too short</div>
+        </div>
+      </ng-container>
+    </div>
+  `,
+})
+class ErrorInHoverCard {}
+
+test("an error inside a hover card still belongs to its field", async () => {
+  const { host, settle } = await mount(ErrorInHoverCard)
+  await vi.waitFor(() =>
+    expect(host.querySelector("[data-slot=field-error]")).not.toBeNull()
+  )
+  await settle()
+  const error = host.querySelector<HTMLElement>("[data-slot=field-error]")!
+  expect(error.hidden).toBe(false)
+  expect(host.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+    error.id
+  )
+})
+
+const onContent = `
+  <ng-container uiPopover defaultOpen>
+    <button uiPopoverTrigger>Rename</button>
+    <div uiPopoverContent uiField>
+      <label uiFieldLabel>Name</label>
+      <input uiInput />
+    </div>
+  </ng-container>
+`
+
+@Component({
+  selector: "test-root",
+  imports: [...field, Popover, PopoverContent, PopoverTrigger],
+  template: onContent,
+})
+class FieldFirst {}
+
+@Component({
+  selector: "test-root",
+  imports: [Popover, PopoverContent, PopoverTrigger, ...field],
+  template: onContent,
+})
+class FieldLast {}
+
+test.each([
+  ["first", FieldFirst],
+  ["last", FieldLast],
+])(
+  "a field on a popover's content keeps its control, imported %s",
+  async (_, component) => {
+    const { host, settle } = await mount(component)
+    await settle()
+    const input = host.querySelector("input")!
+    const label = host.querySelector("label")!
+    expect(input.getAttribute("aria-labelledby")).toBe(label.id)
+    expect(label.htmlFor).toBe(input.id)
   }
 )

@@ -12,7 +12,12 @@ Ties a form control to its label, description and error messages.
     usePrimitive,
     type PartProps,
   } from "../use-primitive.svelte"
-  import { DescribedKey, FieldKey, type FieldContext } from "./context"
+  import {
+    DescribedKey,
+    FieldKey,
+    FieldPartsKey,
+    type FieldContext,
+  } from "./context"
 
   let {
     name,
@@ -45,6 +50,7 @@ Ties a form control to its label, description and error messages.
     disabled: () => disabled,
   }
   setContext(FieldKey, context)
+  setContext(FieldPartsKey, context)
   setContext(DescribedKey, context)
   const root = useHandlePart(field, "root")
 </script>

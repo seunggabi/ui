@@ -19,7 +19,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../src/drawer"
-import { Field, FieldLabel } from "../src/field"
+import { Field, FieldError, FieldLabel } from "../src/field"
 import {
   HoverCard,
   HoverCardContent,
@@ -94,5 +94,23 @@ test.each(Object.keys(popups))(
     )
     expect(search!.id).not.toBe(message!.id)
     expect(search!.hasAttribute("aria-labelledby")).toBe(false)
+  }
+)
+
+test.each(Object.keys(popups))(
+  "an error inside a %s still belongs to its field",
+  async (name) => {
+    const container = await mount(() =>
+      h(Field, { invalid: true }, () => [
+        h(FieldLabel, null, () => "Message"),
+        h(Input),
+        popups[name]!(h(FieldError, null, () => "Too short")),
+      ])
+    )
+    const error = container.querySelector("[data-slot=field-error]")!
+    expect(error.textContent).toBe("Too short")
+    expect(
+      container.querySelector("input")!.getAttribute("aria-describedby")
+    ).toBe(error.id)
   }
 )

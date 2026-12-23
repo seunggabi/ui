@@ -17,7 +17,7 @@
     DrawerTitle,
     DrawerTrigger,
   } from "../../src/drawer"
-  import { Field, FieldLabel } from "../../src/field"
+  import { Field, FieldError, FieldLabel } from "../../src/field"
   import {
     HoverCard,
     HoverCardContent,
@@ -27,28 +27,36 @@
   import { Menu, MenuContent, MenuTrigger } from "../../src/menu"
   import { Popover, PopoverContent, PopoverTrigger } from "../../src/popover"
 
-  let { popup }: { popup: string } = $props()
+  let { popup, error = false }: { popup: string; error?: boolean } = $props()
 </script>
 
-<Field>
+{#snippet content()}
+  {#if error}
+    <FieldError>Too short</FieldError>
+  {:else}
+    <Input placeholder="Search emoji" />
+  {/if}
+{/snippet}
+
+<Field invalid={error}>
   <FieldLabel>Message</FieldLabel>
   <Input />
   {#if popup === "popover"}
     <Popover defaultOpen>
       <PopoverTrigger>Add emoji</PopoverTrigger>
-      <PopoverContent><Input placeholder="Search emoji" /></PopoverContent>
+      <PopoverContent>{@render content()}</PopoverContent>
     </Popover>
   {:else if popup === "hover card"}
     <HoverCard defaultOpen>
       <HoverCardTrigger>Add emoji</HoverCardTrigger>
-      <HoverCardContent><Input placeholder="Search emoji" /></HoverCardContent>
+      <HoverCardContent>{@render content()}</HoverCardContent>
     </HoverCard>
   {:else if popup === "dialog"}
     <Dialog defaultOpen>
       <DialogTrigger>Add emoji</DialogTrigger>
       <DialogContent>
         <DialogTitle>Emoji</DialogTitle>
-        <Input placeholder="Search emoji" />
+        {@render content()}
       </DialogContent>
     </Dialog>
   {:else if popup === "alert dialog"}
@@ -56,7 +64,7 @@
       <AlertDialogTrigger>Add emoji</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Emoji</AlertDialogTitle>
-        <Input placeholder="Search emoji" />
+        {@render content()}
       </AlertDialogContent>
     </AlertDialog>
   {:else if popup === "drawer"}
@@ -64,13 +72,13 @@
       <DrawerTrigger>Add emoji</DrawerTrigger>
       <DrawerContent>
         <DrawerTitle>Emoji</DrawerTitle>
-        <Input placeholder="Search emoji" />
+        {@render content()}
       </DrawerContent>
     </Drawer>
   {:else}
     <Menu defaultOpen>
       <MenuTrigger>Add emoji</MenuTrigger>
-      <MenuContent><Input placeholder="Search emoji" /></MenuContent>
+      <MenuContent>{@render content()}</MenuContent>
     </Menu>
   {/if}
 </Field>

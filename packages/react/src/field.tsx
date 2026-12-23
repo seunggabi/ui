@@ -39,6 +39,10 @@ const DescribedContext = React.createContext<
   FieldHandle | FieldSetHandle | null
 >(null)
 
+// The field its own label and error belong to. A popup's content closes
+// FieldContext to the controls inside it, and these still reach the field.
+const FieldPartsContext = React.createContext<FieldHandle | null>(null)
+
 // Checks a part outside a field once it's in the page. Made once, so React
 // keeps the same ref and hands the element over once.
 const outsideRefs: Partial<
@@ -105,9 +109,11 @@ function Field({
   )
   return (
     <FieldContext.Provider value={context}>
-      <DescribedContext.Provider value={field}>
-        {usePart(field, "root", {}, props, "div")}
-      </DescribedContext.Provider>
+      <FieldPartsContext.Provider value={field}>
+        <DescribedContext.Provider value={field}>
+          {usePart(field, "root", {}, props, "div")}
+        </DescribedContext.Provider>
+      </FieldPartsContext.Provider>
     </FieldContext.Provider>
   )
 }
@@ -120,7 +126,7 @@ function Field({
  * @stable
  */
 function FieldLabel(props: PartProps<"label", FieldState>) {
-  const field = React.useContext(FieldContext)
+  const field = React.useContext(FieldPartsContext)
   if (!field) {
     return outside("label", "label", props)
   }
@@ -170,7 +176,7 @@ function FieldError({
   children = message,
   ...props
 }: PartProps<"div", FieldErrorState> & FieldErrorProps) {
-  const field = React.useContext(FieldContext)
+  const field = React.useContext(FieldPartsContext)
   const made = React.useId()
   if (!field) {
     return fieldOutsideErrorShown({ match })

@@ -56,7 +56,7 @@ import {
   type Change,
   type Waiting,
 } from "./outputs.ts"
-import { FieldContext } from "./field-context.ts"
+import { closedToField } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -418,7 +418,7 @@ class MenuSubTrigger {
   selector: "[uiMenuContent], [uiMenuSubContent]",
   exportAs: "uiMenuContent, uiMenuSubContent",
   // A field around the menu doesn't reach into its popup: a control there is its own.
-  providers: [PopupScope, { provide: FieldContext, useValue: null }],
+  providers: [PopupScope, closedToField],
 })
 class MenuContent {
   /** Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts. */

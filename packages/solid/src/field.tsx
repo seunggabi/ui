@@ -47,6 +47,10 @@ const DescribedContext = createContext<FieldHandle | FieldSetHandle | null>(
   null
 )
 
+// The field its own label and error belong to. A popup's content closes
+// FieldContext to the controls inside it, and these still reach the field.
+const FieldPartsContext = createContext<FieldHandle | null>(null)
+
 // Checks a part outside a field once its component settles, so a label
 // behind a pending boundary is in the page by then.
 const outsideRefs: Partial<Record<FieldOutsideSlot, (el: Element) => void>> = {
@@ -100,9 +104,11 @@ const Field = /* @__PURE__ */ rootScope(function Field(
   })
   return (
     <FieldContext value={context}>
-      <DescribedContext value={field}>
-        {usePart(field, "root", undefined, rest, "div")}
-      </DescribedContext>
+      <FieldPartsContext value={field}>
+        <DescribedContext value={field}>
+          {usePart(field, "root", undefined, rest, "div")}
+        </DescribedContext>
+      </FieldPartsContext>
     </FieldContext>
   )
 })
@@ -113,7 +119,7 @@ const Field = /* @__PURE__ */ rootScope(function Field(
  * @stable
  */
 function FieldLabel(props: PartProps<"label", FieldState>) {
-  const field = useContext(FieldContext)
+  const field = useContext(FieldPartsContext)
   if (!field) {
     return outside("label", "label", props)
   }
@@ -157,7 +163,7 @@ function FieldDescription(props: PartProps<"p", FieldDescriptionState>) {
 function FieldError(
   props: PartProps<"div", FieldErrorState> & FieldErrorProps
 ) {
-  const field = useContext(FieldContext)
+  const field = useContext(FieldPartsContext)
   const made = createUniqueId()
   const rest = merge(omit(props, "match"), {
     get children() {

@@ -17,6 +17,17 @@ type FieldScope = {
 
 const FieldContext = new InjectionToken<FieldScope>("ui-sdk field")
 
+// The field its own label and error belong to. A popup's content closes
+// FieldContext to the controls inside it, and these still reach the field.
+const FieldParts = new InjectionToken<FieldScope>("ui-sdk field parts")
+
+// For a popup's content: a field around the popup doesn't reach the controls
+// inside it. A Field on the content's own element still does.
+const closedToField = {
+  provide: FieldContext,
+  useFactory: () => inject(FieldParts, { self: true, optional: true }),
+}
+
 // What a FieldDescription describes: the nearest Field, or a FieldSet when no
 // Field is closer.
 const FieldDescribed = new InjectionToken<
@@ -93,9 +104,11 @@ function useFieldControl(props?: () => { id?: string; describedBy?: string }) {
 }
 
 export {
+  closedToField,
   controlProps,
   FieldContext,
   FieldDescribed,
+  FieldParts,
   type FieldScope,
   FieldSetContext,
   useFieldControl,
