@@ -909,6 +909,7 @@ function createPopupLayer<
     options.onOpenChange?.(false, closed)
     bound?.config.onClose?.()
     const order = layerCount()
+    const opened = layer?.order ?? order
     // Read before the exit, which unbinds content with nothing to animate at once.
     const setting = options.finalFocus?.() ?? "trigger"
     const exiting = [el, ...(shown?.backdrop ? [shown.backdrop] : [])]
@@ -973,7 +974,13 @@ function createPopupLayer<
       // can arrive after them, so a new `finalFocus` is read once they have.
       if (handingOver) {
         queueMicrotask(() => {
-          if (!openedSince(order)) {
+          // A dialog that opened over this one before the close, like a confirm
+          // whose open hid it, keeps the focus it took.
+          const now = activeElement()
+          const above = now && findLayer(now)
+          const covered =
+            !!above && (above.order ?? 0) > opened && !composedContains(el, now)
+          if (!openedSince(order) && !covered) {
             back(options.finalFocus?.() ?? setting)
           }
           handingOver = false
@@ -1218,10 +1225,18 @@ function createPopupLayer<
       selectFilled(target)
     }
     if (openedOnPress) {
-      // The pointer can reach an item before the frame, which focuses it.
+      // The pointer can reach an item before the frame, which focuses it, or
+      // open a nested popup rendered elsewhere, which takes focus.
       requestAnimationFrame(() => {
         const active = activeElement()
-        if (!shown || !active || !composedContains(shown.el, active)) {
+        const trigger = options.trigger()
+        const inside =
+          !!shown &&
+          !!active &&
+          !(trigger && composedContains(trigger, active)) &&
+          (composedContains(shown.el, active) ||
+            (!!layer && layerContains(layer, active)))
+        if (!inside) {
           run()
         }
       })
@@ -1939,6 +1954,23 @@ function createPopupLayer<
     }
   }
 
+  // A backdrop open before its popup can show, like a drawer's while its
+  // sheet code loads, still closes it when pressed.
+  function pressBeforeShown(backdrop: HTMLElement) {
+    const type = behavior.outsidePress
+    const press = (event: Event) => {
+      if (layer || shown || !store.get().open || activeLayers().length) {
+        return
+      }
+      options.close("outside-press", {
+        event,
+        focus: outsidePressFocus({ type, focusable: false, consumed: true }),
+      })
+    }
+    backdrop.addEventListener(type, press)
+    return () => backdrop.removeEventListener(type, press)
+  }
+
   return {
     // Call from the content slot's `bind`. Content kept mounted binds while
     // closed and shows when the popup opens. Vue sets refs on a client-only
@@ -2062,7 +2094,10 @@ function createPopupLayer<
     // has shown goes into the top layer, and the popup goes back above it.
     // Returns a cleanup.
     backdrop(backdrop: HTMLElement) {
-      if (!shown || shown.backdrop === backdrop) {
+      if (!shown) {
+        return pressBeforeShown(backdrop)
+      }
+      if (shown.backdrop === backdrop) {
         return () => {}
       }
       const { el } = shown
