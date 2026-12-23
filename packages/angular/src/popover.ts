@@ -18,6 +18,7 @@ import {
   type PopoverTriggerProps,
   type PopoverTriggerState,
 } from "@ui-sdk/core/popover"
+import { closedToField } from "./field-context.ts"
 import {
   optionalBoolean,
   optionalNumber,
@@ -26,7 +27,6 @@ import {
   withStar,
 } from "./inputs.ts"
 import { emitChange } from "./outputs.ts"
-import { closedToField } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -201,7 +201,7 @@ class PopoverTrigger {
 @Directive({
   selector: "[uiPopoverContent]",
   exportAs: "uiPopoverContent",
-  // A field around the popover doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   providers: [PopupScope, closedToField],
 })
 class PopoverContent {

@@ -1,6 +1,5 @@
 // The parts Dialog, Alert Dialog and Drawer share. Each primitive spreads
 // them into its own `slots`, and overrides the ones that differ.
-import { closeToFields } from "../../foundation/forms/field-root"
 import { dev, warn } from "#dev"
 import { checkName } from "#name-check"
 import { trackKeyboard } from "../../foundation/platform/keyboard"
@@ -12,7 +11,8 @@ import {
   popupTriggerAttrs,
 } from "../../foundation/popups/popup"
 import { styleReset } from "../../foundation/popups/popup-features"
-import { registerPopupElement } from "../../foundation/popups/popup-elements"
+import { registerPopupContent } from "../../foundation/popups/popup-elements"
+import { closeToFields } from "../../foundation/forms/field-root"
 import {
   bindPopupContent,
   bindTrigger,
@@ -166,15 +166,7 @@ function dialogSlots(
         keepMounted: "boolean",
         inline: "boolean",
       },
-      // A field around the dialog doesn't reach into its popup: a control there is its own.
-      connect(el) {
-        const unregister = registerPopupElement(el)
-        const release = closeToFields(el)
-        return () => {
-          unregister()
-          release()
-        }
-      },
+      connect: registerPopupContent,
       role: alert ? "alertdialog" : "dialog",
       state: (state) => ({
         open: state.open,

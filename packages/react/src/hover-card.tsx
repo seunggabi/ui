@@ -108,7 +108,7 @@ function HoverCardContent<Payload = unknown>({
     content,
     props as PartProps<"div", HoverCardContentState>
   )
-  // A field around the hover card doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   return (
     element && (
       <FieldContext.Provider value={null}>

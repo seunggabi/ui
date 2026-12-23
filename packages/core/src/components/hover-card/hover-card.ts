@@ -1,4 +1,3 @@
-import { closeToFields } from "../../foundation/forms/field-root"
 import { dev } from "#dev"
 import { checkName } from "#name-check"
 import { openAttrs } from "../../foundation/kernel/attrs"
@@ -283,23 +282,6 @@ const hoverCardPrimitive = /* @__PURE__ */ definePrimitive({
       content: slot<ContentProps, HoverCardContentState>({
         ...content,
         role: undefined,
-        // A field around the hover card doesn't reach into its popup: a control there is its own.
-        connect(el) {
-          const unregister = content.connect!(el)
-          const release = closeToFields(el)
-          return () => {
-            unregister()
-            release()
-          }
-        },
-        bind(el, part) {
-          const release = closeToFields(el)
-          const unbind = content.bind!(el, part)
-          return () => {
-            unbind?.()
-            release()
-          }
-        },
         present: (state, { props }) => state.mounted || !!props.keepMounted,
         props: {
           side: "string",

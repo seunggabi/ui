@@ -417,7 +417,7 @@ class MenuSubTrigger {
 @Directive({
   selector: "[uiMenuContent], [uiMenuSubContent]",
   exportAs: "uiMenuContent, uiMenuSubContent",
-  // A field around the menu doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   providers: [PopupScope, closedToField],
 })
 class MenuContent {

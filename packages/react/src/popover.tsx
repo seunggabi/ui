@@ -155,7 +155,7 @@ function PopoverContent<Payload = unknown>({
     render: useSheetViewport(handle, render),
   } as PartProps<"div", PopoverContentState>
   const element = usePart(handle, "content", content, partProps)
-  // A field around the popover doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   return (
     element && (
       <FieldContext.Provider value={null}>

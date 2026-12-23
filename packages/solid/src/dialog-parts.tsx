@@ -22,7 +22,6 @@ import {
   Show,
   useContext,
 } from "solid-js"
-import { FieldContext } from "./field-context"
 import {
   noContainer,
   popupPart,
@@ -213,19 +212,14 @@ function createDialogParts(
       "inline",
       "container"
     )
-    // A field around the dialog doesn't reach into its popup: a control there is its own.
-    return (
-      <FieldContext value={null}>
-        {popupPart(
-          dialog,
-          "content",
-          content,
-          rest,
-          target,
-          placed ? undefined : viewport,
-          () => placed || props.inline
-        )}
-      </FieldContext>
+    return popupPart(
+      dialog,
+      "content",
+      content,
+      rest,
+      target,
+      placed ? undefined : viewport,
+      () => placed || props.inline
     )
   }
 

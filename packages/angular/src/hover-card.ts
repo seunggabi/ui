@@ -15,6 +15,7 @@ import {
   type HoverCardTriggerProps,
   type HoverCardTriggerState,
 } from "@ui-sdk/core/hover-card"
+import { closedToField } from "./field-context.ts"
 import {
   optionalBoolean,
   optionalNumber,
@@ -23,7 +24,6 @@ import {
   withStar,
 } from "./inputs.ts"
 import { emitChange } from "./outputs.ts"
-import { closedToField } from "./field-context.ts"
 import {
   PopupRoot,
   PopupScope,
@@ -165,7 +165,7 @@ class HoverCardTrigger {
 @Directive({
   selector: "[uiHoverCardContent]",
   exportAs: "uiHoverCardContent",
-  // A field around the hover card doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   providers: [PopupScope, closedToField],
 })
 class HoverCardContent {

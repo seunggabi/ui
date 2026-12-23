@@ -15,8 +15,10 @@ export { isField } from "./field"
 export { measureViewportEarly, trackKeyboard } from "./keyboard"
 export {
   activeLayers,
+  bindEscapeOwner,
   bindPersistentLayer,
   escapeLayer,
+  escapeOwnedAt,
   escapesLayerAbove,
   findLayer,
   inPersistentLayer,
@@ -38,6 +40,7 @@ export {
   ariaKeyshortcuts,
   composedClosest,
   composedContains,
+  composedHops,
   formatShortcut,
   hasCommandModifier,
   initialApple,

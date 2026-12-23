@@ -43,7 +43,7 @@ The panel itself, positioned against its trigger, named by its title and describ
     } = $props()
 
   const popover = useHandle(popoverPrimitive)
-  // A field around the popover doesn't reach into its popup: a control there is its own.
+  // A field around the popover doesn't reach into it: a control inside is its own.
   setContext(FieldKey, undefined)
   const fromRoot = getContext<ContainerContext | undefined>(ContainerKey)
   const target = usePopupContainer(() => container ?? fromRoot?.())

@@ -8,7 +8,6 @@ import {
 } from "@ui-sdk/core/hover-card"
 import type { JSX } from "@solidjs/web"
 import { createContext, createUniqueId, omit, Show, useContext } from "solid-js"
-import { FieldContext } from "./field-context"
 import {
   noContainer,
   type PopupContainer,
@@ -139,12 +138,7 @@ function HoverCardContent<Payload = unknown>(
     "keepMounted",
     "container"
   )
-  // A field around the hover card doesn't reach into its popup: a control there is its own.
-  return (
-    <FieldContext value={null}>
-      {popupPart(useHoverCard(), "content", content, rest, target)}
-    </FieldContext>
-  )
+  return popupPart(useHoverCard(), "content", content, rest, target)
 }
 
 /**

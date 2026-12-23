@@ -8,7 +8,6 @@ The dialog itself, named by its title and described by its description.
     DialogContentProps,
     DialogContentState,
   } from "@ui-sdk/core/dialog"
-  import { FieldKey } from "../field/context"
   import Part from "../part.svelte"
   import {
     portalTo,
@@ -17,6 +16,7 @@ The dialog itself, named by its title and described by its description.
     type PopupContainer,
   } from "../popup.svelte"
   import { getContext, setContext } from "svelte"
+  import { FieldKey } from "../field/context"
   import { useHandlePart, type PartProps } from "../use-primitive.svelte"
   import { useDialog, ViewportKey } from "./context"
 
@@ -34,7 +34,7 @@ The dialog itself, named by its title and described by its description.
     } = $props()
 
   const dialog = useDialog()
-  // A field around the dialog doesn't reach into its popup: a control there is its own.
+  // A field around the dialog doesn't reach into it: a control inside is its own.
   setContext(FieldKey, undefined)
   const target = usePopupContainer(() => container ?? dialog.container())
   providePopupContainer(target)

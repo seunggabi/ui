@@ -19,6 +19,7 @@ import type {
   DialogTriggerState,
   DialogViewportProps,
 } from "@ui-sdk/core/dialog"
+import { closedToField } from "./field-context.ts"
 import {
   optionalBoolean,
   type StarInput,
@@ -26,7 +27,6 @@ import {
   withStar,
 } from "./inputs.ts"
 import { ActionEmitter, type Action } from "./outputs.ts"
-import { closedToField } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -180,7 +180,7 @@ class DialogViewport {
 @Directive({
   selector: "[uiDialogContent], [uiAlertDialogContent]",
   exportAs: "uiDialogContent, uiAlertDialogContent",
-  // A field around the dialog doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   providers: [PopupScope, closedToField],
 })
 class DialogContent {

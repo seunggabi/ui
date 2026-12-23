@@ -160,9 +160,9 @@ const HoverCardContent = withPayload(
       },
       slots: Object as PartSlots<typeof hoverCardPrimitive, "content">,
       setup(props) {
-        // A field around the hover card doesn't reach into its popup: a control there is its own.
-        provide(FieldKey, null)
         const hoverCard = useHandle(hoverCardPrimitive)
+        // A field around the hover card doesn't reach into it: a control inside is its own.
+        provide(FieldKey, null)
         const fromRoot = inject(ContainerKey, () => undefined)
         const target = usePopupContainer(() => props.container ?? fromRoot())
         const content = () => copyProps(props, "container")

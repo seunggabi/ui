@@ -40,7 +40,7 @@ The card itself, positioned against its trigger.
     } = $props()
 
   const hoverCard = useHandle(hoverCardPrimitive)
-  // A field around the hover card doesn't reach into its popup: a control there is its own.
+  // A field around the hover card doesn't reach into it: a control inside is its own.
   setContext(FieldKey, undefined)
   const fromRoot = getContext<ContainerContext | undefined>(ContainerKey)
   const target = usePopupContainer(() => container ?? fromRoot?.())

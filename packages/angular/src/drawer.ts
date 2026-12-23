@@ -19,6 +19,7 @@ import {
   type DrawerOutletState,
   type DrawerTriggerProps,
 } from "@ui-sdk/core/drawer"
+import { closedToField } from "./field-context.ts"
 import {
   optionalBoolean,
   type StarInput,
@@ -26,7 +27,6 @@ import {
   withStar,
 } from "./inputs.ts"
 import { ActionEmitter, emitChange, type Action } from "./outputs.ts"
-import { closedToField } from "./field-context.ts"
 import {
   plainButton,
   PopupRoot,
@@ -346,7 +346,7 @@ class DrawerBackdrop {
 @Directive({
   selector: "[uiDrawerContent]",
   exportAs: "uiDrawerContent",
-  // A field around the drawer doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   providers: [PopupScope, closedToField],
 })
 class DrawerContent {

@@ -24,8 +24,8 @@ import {
   type InjectionKey,
   type PropType,
 } from "vue"
-import { slotContent } from "./children"
 import { FieldKey } from "./field-context"
+import { slotContent } from "./children"
 import {
   containerProp,
   type PopupContainer,
@@ -224,9 +224,9 @@ const PopoverContent = withPayload(
       },
       slots: Object as PartSlots<typeof popoverPrimitive, "content">,
       setup(props) {
-        // A field around the popover doesn't reach into its popup: a control there is its own.
-        provide(FieldKey, null)
         const popover = useHandle(popoverPrimitive)
+        // A field around the popover doesn't reach into it: a control inside is its own.
+        provide(FieldKey, null)
         const fromRoot = inject(ContainerKey, () => undefined)
         const target = usePopupContainer(() => props.container ?? fromRoot())
         const content = () => copyProps(props, "container")

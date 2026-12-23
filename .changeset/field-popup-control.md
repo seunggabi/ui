@@ -7,4 +7,4 @@
 "@ui-sdk/angular": patch
 ---
 
-A Field no longer takes a control inside the content of a Popover, Hover Card, Dialog, Alert Dialog, Drawer or Menu as its own. An Input there took the Field's control id and label, so two controls shared an id and the popup's one was named by the Field's label. A control that lives in the popup's content needs a Field of its own there, or its own `name` and label, since the Field around the popup no longer gives it its `name` and `disabled` either. A Field Label or Field Error inside the content still belongs to its Field, also in a Combobox's or Date Picker's content, where an error stopped showing.
+A Field no longer takes a control inside a Menu opened within it, as for a Popover, Dialog, Drawer or Hover Card. A Field Label or Field Error inside the content of one of these popups, or of a Combobox or Date Picker, still belongs to its Field: an error there had stopped showing. In Angular, a Field on the same element as a popup's content keeps its own control.

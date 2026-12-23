@@ -320,7 +320,7 @@ function renderMenuContent<Payload = unknown>(
     meta.setOwnContent(true)
     onCleanup(() => meta.setOwnContent!(false))
   }
-  // A field around the menu doesn't reach into its popup: a control there is its own.
+  // A field around the popup doesn't reach into it: a control inside is its own.
   return (
     <FieldContext value={null}>
       <Show when={menu.present("content", content)}>

@@ -15,7 +15,7 @@ import {
   popupContentAttrs,
   popupTriggerAttrs,
 } from "../../foundation/popups/popup"
-import { registerPopupElement } from "../../foundation/popups/popup-elements"
+import { registerPopupContent } from "../../foundation/popups/popup-elements"
 import { placementOptions } from "../../foundation/popups/popup-features"
 import { animateEntering } from "../../foundation/motion/presence"
 import { labelOf } from "../../foundation/text/typeahead"
@@ -503,15 +503,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
         "named"
       )
     ),
-    // A field around the menu doesn't reach into its popup: a control there is its own.
-    connect(el) {
-      const unregister = registerPopupElement(el)
-      const release = closeToFields(el)
-      return () => {
-        unregister()
-        release()
-      }
-    },
+    connect: registerPopupContent,
     role: "menu",
     keys: [
       "ArrowDown",
@@ -581,6 +573,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
     bind(el, part) {
       const { api, key, props: initial, store } = part
       adoptPlatform(store)
+      // Frameworks bind the content without connecting it.
       const release = closeToFields(el)
       const parentMenu = api.parentMenu()
       // Read on every check, so the popup follows prop changes while open.
