@@ -1,0 +1,14 @@
+sdk: base
+app                    entry    lazy  over button
+button                 85.08    0.46 
+button+avatar          85.10    0.46    0.01
+button+badge           85.71    0.46    0.62
+button+input           90.70    0.46    5.61
+button+tooltip        114.39    0.00   29.31
+button+popover        115.52   15.76   30.44
+button+select         140.05   15.32   54.96
+button+dialog         112.53   14.78   27.45
+button+tabs            99.79    0.46   14.71
+button+menu           128.67   15.59   43.59
+button+toast          104.62    0.00   19.53
+page                  172.41   14.25   87.33

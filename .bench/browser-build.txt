@@ -1,0 +1,27 @@
+
+> ui-sdk@ test:browser-build /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> cd tests && playwright test --config browser-build.config.ts
+
+
+Running 17 tests using 7 workers
+
+  ✓   5 browser-build/web.spec.ts:17:1 › web.js defines only the components on the page (514ms)
+  ✓   1 browser-build/web.spec.ts:74:1 › web.js defines components inside shadow roots (1.5s)
+  ✓   6 browser-build/web.spec.ts:52:1 › web.js defines components added after the page loads (834ms)
+  ✓   3 browser-build/web.spec.ts:104:1 › core.js builds a component of your own beside the ready-made ones (1.2s)
+  ✓   4 browser-build/web.spec.ts:33:1 › components loaded by web.js work with the keyboard (421ms)
+  ✓   7 browser-build/web.spec.ts:94:1 › a component's own file defines it without web.js (188ms)
+  ✓   2 browser-build/web.spec.ts:133:1 › form controls get their values back after going back, with no events, like native ones (1.5s)
+  ✓  11 browser-build/web.spec.ts:248:5 › a <ui-select> restored before its object items arrive submits the keys it saved, multiple: false (151ms)
+  ✓   8 browser-build/web.spec.ts:207:3 › a script write right after the elements are defined wins over the value going back restores (311ms)
+  ✓  10 browser-build/web.spec.ts:222:1 › a disabled control gets its value back after going back, like a native one (241ms)
+  ✓   9 browser-build/web.spec.ts:207:3 › a form reset right after the elements are defined wins over the value going back restores (262ms)
+  ✓  12 browser-build/web.spec.ts:248:5 › a <ui-select> restored before its object items arrive submits the keys it saved, multiple: true (158ms)
+  ✓  13 browser-build/web.spec.ts:248:5 › a <ui-combobox> restored before its object items arrive submits the keys it saved, multiple: false (151ms)
+  ✓  17 browser-build/web.spec.ts:280:1 › closed popups stay hidden before the scripts run (99ms)
+  ✓  14 browser-build/web.spec.ts:248:5 › a <ui-combobox> restored before its object items arrive submits the keys it saved, multiple: true (154ms)
+  ✓  15 browser-build/web.spec.ts:248:5 › a <ui-listbox> restored before its object items arrive submits the keys it saved, multiple: true (112ms)
+  ✓  16 browser-build/web.spec.ts:248:5 › a <ui-listbox> restored before its object items arrive submits the keys it saved, multiple: false (114ms)
+
+  17 passed (9.9s)
+exit 0

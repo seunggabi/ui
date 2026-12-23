@@ -1,0 +1,941 @@
+Entry                                        gzip     budget  change
+@ui-sdk/react/accordion                  20.96 kB   15.14 kB  38.4%
+@ui-sdk/react/alert-dialog               33.36 kB   28.79 kB  15.9%
+@ui-sdk/react/alert-dialog (lazy)         9.18 kB    0.50 kB  1724.5%
+@ui-sdk/react/async-options               0.86 kB    0.78 kB  9.5%
+@ui-sdk/react/autocomplete               47.28 kB   42.44 kB  11.4%
+@ui-sdk/react/autocomplete (lazy)        27.90 kB   13.57 kB  105.7%
+@ui-sdk/react/avatar                     13.37 kB    9.68 kB  38.2%
+@ui-sdk/react/button                     13.62 kB    9.87 kB  37.9%
+@ui-sdk/react/button (lazy)               0.51 kB    0.50 kB  1.0%
+@ui-sdk/react/calendar                   25.56 kB   20.08 kB  27.3%
+@ui-sdk/react/carousel                   32.80 kB   25.68 kB  27.7%
+@ui-sdk/react/checkbox                   22.05 kB   16.06 kB  37.3%
+@ui-sdk/react/collapsible                17.45 kB   13.06 kB  33.6%
+@ui-sdk/react/color                       5.71 kB    5.80 kB  -1.5%
+@ui-sdk/react/color-picker               32.27 kB   26.93 kB  19.8%
+@ui-sdk/react/combobox                   55.66 kB   49.51 kB  12.4%
+@ui-sdk/react/combobox (lazy)            28.00 kB   13.62 kB  105.6%
+@ui-sdk/react/command                    35.86 kB   26.48 kB  35.4%
+@ui-sdk/react/command (lazy)              0.11 kB    0.10 kB  6.5%
+@ui-sdk/react/date                        4.57 kB    3.57 kB  28.0%
+@ui-sdk/react/date-input                 24.81 kB   18.86 kB  31.5%
+@ui-sdk/react/date-picker                43.67 kB   41.79 kB  4.5%
+@ui-sdk/react/date-picker (lazy)         29.13 kB   13.57 kB  114.7%
+@ui-sdk/react/dialog                     33.96 kB   29.25 kB  16.1%
+@ui-sdk/react/dialog (lazy)              23.14 kB   13.50 kB  71.4%
+@ui-sdk/react/drawer                     37.63 kB   44.11 kB  -14.7%
+@ui-sdk/react/drawer (lazy)              22.12 kB    0.50 kB  4298.1%
+@ui-sdk/react/field                      17.64 kB   12.69 kB  39.1%
+@ui-sdk/react/field (lazy)                0.51 kB    0.50 kB  1.0%
+@ui-sdk/react/file-input                 21.87 kB   17.06 kB  28.2%
+@ui-sdk/react/gesture                     0.98 kB    0.99 kB  -1.0%
+@ui-sdk/react/hover-card                 27.00 kB   27.51 kB  -1.8%
+@ui-sdk/react/hover-card (lazy)          14.18 kB          -  new
+@ui-sdk/react/image                       0.93 kB    0.93 kB  0.2%
+@ui-sdk/react/image-cropper              22.75 kB   17.96 kB  26.7%
+@ui-sdk/react/input                      16.50 kB   12.09 kB  36.5%
+@ui-sdk/react/label                      13.44 kB    9.43 kB  42.5%
+@ui-sdk/react/listbox                    32.32 kB   23.96 kB  34.9%
+@ui-sdk/react/menu                       49.04 kB   40.41 kB  21.4%
+@ui-sdk/react/menu (lazy)                22.63 kB   13.48 kB  67.8%
+@ui-sdk/react/menubar                    17.25 kB   12.75 kB  35.3%
+@ui-sdk/react/meter                      13.40 kB    9.52 kB  40.8%
+@ui-sdk/react/navigation-menu            32.31 kB   31.41 kB  2.9%
+@ui-sdk/react/navigation-menu (lazy)     12.97 kB          -  new
+@ui-sdk/react/number                      2.67 kB    2.34 kB  14.1%
+@ui-sdk/react/number-input               25.43 kB   19.57 kB  30.0%
+@ui-sdk/react/otp-input                  19.04 kB   14.49 kB  31.4%
+@ui-sdk/react/overlays                   45.81 kB   37.92 kB  20.8%
+@ui-sdk/react/overlays (lazy)             7.64 kB    0.10 kB  7215.0%
+@ui-sdk/react/pagination                 15.89 kB   11.86 kB  34.0%
+@ui-sdk/react/password-input             17.30 kB   13.13 kB  31.7%
+@ui-sdk/react/popover                    31.56 kB   31.11 kB  1.5%
+@ui-sdk/react/popover (lazy)             29.13 kB   13.57 kB  114.7%
+@ui-sdk/react/primitive                   9.59 kB    6.42 kB  49.4%
+@ui-sdk/react/preferences                 1.31 kB    1.28 kB  2.3%
+@ui-sdk/react/progress                   13.52 kB    9.63 kB  40.4%
+@ui-sdk/react/radio                      23.74 kB   17.07 kB  39.1%
+@ui-sdk/react/rating                     22.84 kB   16.78 kB  36.1%
+@ui-sdk/react/resizable                  25.20 kB   19.53 kB  29.0%
+@ui-sdk/react/scroll-area                21.53 kB   17.01 kB  26.6%
+@ui-sdk/react/segmented-control          24.03 kB   16.98 kB  41.6%
+@ui-sdk/react/select                     52.87 kB   46.51 kB  13.7%
+@ui-sdk/react/select (lazy)              27.95 kB   13.57 kB  106.0%
+@ui-sdk/react/separator                  12.22 kB    8.54 kB  43.1%
+@ui-sdk/react/shortcuts                   3.03 kB    2.43 kB  24.5%
+@ui-sdk/react/slider                     23.73 kB   18.21 kB  30.3%
+@ui-sdk/react/switch                     16.92 kB   12.60 kB  34.3%
+@ui-sdk/react/tabs                       25.61 kB   17.85 kB  43.5%
+@ui-sdk/react/text-match                  1.42 kB    1.25 kB  13.8%
+@ui-sdk/react/agent                      24.44 kB   11.80 kB  107.1%
+@ui-sdk/react/observe                     4.35 kB    2.72 kB  60.0%
+@ui-sdk/react/history                     5.90 kB    4.23 kB  39.6%
+@ui-sdk/react/textarea                   15.37 kB   11.76 kB  30.7%
+@ui-sdk/react/time-input                 24.83 kB   18.87 kB  31.6%
+@ui-sdk/react/timeline                   19.35 kB   13.48 kB  43.5%
+@ui-sdk/react/toast                      30.79 kB   22.85 kB  34.8%
+@ui-sdk/react/toast (lazy)                0.11 kB    0.10 kB  6.5%
+@ui-sdk/react/toggle                     20.55 kB   15.29 kB  34.5%
+@ui-sdk/react/token-input                25.76 kB   20.67 kB  24.6%
+@ui-sdk/react/toolbar                    19.00 kB   13.85 kB  37.2%
+@ui-sdk/react/tooltip                    29.84 kB   29.93 kB  -0.3%
+@ui-sdk/react/tooltip (lazy)             14.18 kB          -  new
+@ui-sdk/react/tree                       32.00 kB   24.99 kB  28.0%
+@ui-sdk/react/tree (lazy)                 0.11 kB    0.10 kB  6.5%
+@ui-sdk/react/trigger-menu               52.01 kB   42.69 kB  21.8%
+@ui-sdk/react/trigger-menu (lazy)         7.88 kB    0.10 kB  7441.1%
+@ui-sdk/react/waterfall                  23.60 kB   18.14 kB  30.1%
+@ui-sdk/react (perf pages)              116.62 kB   98.54 kB  18.3%
+@ui-sdk/react (perf pages) (lazy)        21.02 kB   13.08 kB  60.7%
+@ui-sdk/svelte/accordion                 28.10 kB   21.60 kB  30.1%
+@ui-sdk/svelte/alert-dialog              41.69 kB   36.27 kB  14.9%
+@ui-sdk/svelte/alert-dialog (lazy)        9.18 kB    0.50 kB  1724.9%
+@ui-sdk/svelte/async-options              0.95 kB    0.87 kB  9.6%
+@ui-sdk/svelte/autocomplete              56.53 kB   51.48 kB  9.8%
+@ui-sdk/svelte/autocomplete (lazy)       27.90 kB   13.57 kB  105.7%
+@ui-sdk/svelte/avatar                    21.10 kB   16.40 kB  28.7%
+@ui-sdk/svelte/button                    21.56 kB   16.77 kB  28.6%
+@ui-sdk/svelte/button (lazy)              0.51 kB    0.50 kB  1.0%
+@ui-sdk/svelte/calendar                  36.65 kB   30.30 kB  20.9%
+@ui-sdk/svelte/carousel                  40.33 kB   32.66 kB  23.5%
+@ui-sdk/svelte/checkbox                  28.89 kB   22.53 kB  28.3%
+@ui-sdk/svelte/collapsible               25.68 kB   19.56 kB  31.3%
+@ui-sdk/svelte/color                      5.77 kB    6.00 kB  -3.9%
+@ui-sdk/svelte/color-picker              40.60 kB   34.19 kB  18.8%
+@ui-sdk/svelte/combobox                  65.02 kB   58.66 kB  10.8%
+@ui-sdk/svelte/combobox (lazy)           28.01 kB   13.62 kB  105.6%
+@ui-sdk/svelte/command                   45.73 kB   35.82 kB  27.7%
+@ui-sdk/svelte/command (lazy)             0.11 kB    0.10 kB  6.5%
+@ui-sdk/svelte/date                       4.43 kB    3.43 kB  29.0%
+@ui-sdk/svelte/date-picker               54.28 kB   51.68 kB  5.0%
+@ui-sdk/svelte/date-picker (lazy)        29.13 kB   13.57 kB  114.7%
+@ui-sdk/svelte/date-input                36.09 kB   29.00 kB  24.5%
+@ui-sdk/svelte/dialog                    42.14 kB   36.67 kB  14.9%
+@ui-sdk/svelte/dialog (lazy)             23.15 kB   13.50 kB  71.4%
+@ui-sdk/svelte/drawer                    45.08 kB   51.12 kB  -11.8%
+@ui-sdk/svelte/drawer (lazy)             22.12 kB    0.50 kB  4298.3%
+@ui-sdk/svelte/field                     25.82 kB   19.90 kB  29.8%
+@ui-sdk/svelte/field (lazy)               0.51 kB    0.50 kB  1.0%
+@ui-sdk/svelte/file-input                32.14 kB   26.30 kB  22.2%
+@ui-sdk/svelte/gesture                    0.92 kB    0.94 kB  -2.2%
+@ui-sdk/svelte/hover-card                35.23 kB   34.60 kB  1.8%
+@ui-sdk/svelte/hover-card (lazy)         14.18 kB          -  new
+@ui-sdk/svelte/image                      0.82 kB    0.82 kB  0.4%
+@ui-sdk/svelte/image-cropper             29.99 kB   24.56 kB  22.1%
+@ui-sdk/svelte/input                     24.56 kB   19.27 kB  27.5%
+@ui-sdk/svelte/label                     20.76 kB   15.82 kB  31.2%
+@ui-sdk/svelte/listbox                   41.93 kB   32.85 kB  27.7%
+@ui-sdk/svelte/menu                      59.95 kB   50.36 kB  19.0%
+@ui-sdk/svelte/menu (lazy)               22.63 kB   13.49 kB  67.7%
+@ui-sdk/svelte/menubar                   25.30 kB   19.79 kB  27.9%
+@ui-sdk/svelte/meter                     21.30 kB   16.43 kB  29.6%
+@ui-sdk/svelte/navigation-menu           40.72 kB   38.64 kB  5.4%
+@ui-sdk/svelte/navigation-menu (lazy)    12.97 kB          -  new
+@ui-sdk/svelte/number                     2.56 kB    2.23 kB  14.6%
+@ui-sdk/svelte/number-input              32.86 kB   26.52 kB  23.9%
+@ui-sdk/svelte/otp-input                 27.36 kB   21.86 kB  25.2%
+@ui-sdk/svelte/overlays                  54.97 kB   47.02 kB  16.9%
+@ui-sdk/svelte/overlays (lazy)            7.64 kB    0.10 kB  7211.2%
+@ui-sdk/svelte/pagination                24.25 kB   19.29 kB  25.7%
+@ui-sdk/svelte/password-input            25.35 kB   20.29 kB  24.9%
+@ui-sdk/svelte/popover                   40.06 kB   38.60 kB  3.8%
+@ui-sdk/svelte/popover (lazy)            29.13 kB   13.57 kB  114.8%
+@ui-sdk/svelte/primitive                 17.52 kB   13.81 kB  26.8%
+@ui-sdk/svelte/preferences                7.94 kB    7.98 kB  -0.5%
+@ui-sdk/svelte/progress                  21.91 kB   17.00 kB  28.9%
+@ui-sdk/svelte/radio                     31.49 kB   23.98 kB  31.3%
+@ui-sdk/svelte/rating                    33.39 kB   26.27 kB  27.1%
+@ui-sdk/svelte/resizable                 32.12 kB   25.86 kB  24.2%
+@ui-sdk/svelte/scroll-area               28.60 kB   23.51 kB  21.7%
+@ui-sdk/svelte/segmented-control         31.90 kB   23.86 kB  33.7%
+@ui-sdk/svelte/select                    62.05 kB   55.39 kB  12.0%
+@ui-sdk/svelte/select (lazy)             27.95 kB   13.57 kB  106.0%
+@ui-sdk/svelte/separator                 19.56 kB   14.97 kB  30.6%
+@ui-sdk/svelte/shortcuts                  2.88 kB    2.28 kB  26.0%
+@ui-sdk/svelte/slider                    31.52 kB   25.22 kB  25.0%
+@ui-sdk/svelte/switch                    24.82 kB   19.67 kB  26.2%
+@ui-sdk/svelte/tabs                      32.87 kB   24.51 kB  34.1%
+@ui-sdk/svelte/text-match                 1.29 kB    1.10 kB  17.4%
+@ui-sdk/svelte/agent                     24.28 kB   11.59 kB  109.5%
+@ui-sdk/svelte/observe                    4.13 kB    2.54 kB  62.3%
+@ui-sdk/svelte/history                    5.66 kB    3.98 kB  42.1%
+@ui-sdk/svelte/textarea                  23.98 kB   19.20 kB  24.9%
+@ui-sdk/svelte/time-input                36.10 kB   29.01 kB  24.4%
+@ui-sdk/svelte/timeline                  25.99 kB   19.50 kB  33.3%
+@ui-sdk/svelte/toast                     40.35 kB   32.07 kB  25.8%
+@ui-sdk/svelte/toast (lazy)               0.11 kB    0.10 kB  6.5%
+@ui-sdk/svelte/toggle                    28.74 kB   22.57 kB  27.4%
+@ui-sdk/svelte/token-input               33.85 kB   28.19 kB  20.1%
+@ui-sdk/svelte/toolbar                   26.35 kB   20.33 kB  29.6%
+@ui-sdk/svelte/tooltip                   38.04 kB   37.20 kB  2.3%
+@ui-sdk/svelte/tooltip (lazy)            14.18 kB          -  new
+@ui-sdk/svelte/tree                      41.39 kB   33.80 kB  22.4%
+@ui-sdk/svelte/tree (lazy)                0.11 kB    0.10 kB  6.5%
+@ui-sdk/svelte/trigger-menu              61.03 kB   51.21 kB  19.2%
+@ui-sdk/svelte/trigger-menu (lazy)        7.88 kB    0.10 kB  7440.2%
+@ui-sdk/svelte/waterfall                 34.04 kB   27.52 kB  23.7%
+@ui-sdk/svelte (perf pages)             128.80 kB  110.37 kB  16.7%
+@ui-sdk/svelte (perf pages) (lazy)       21.02 kB   13.09 kB  60.6%
+@ui-sdk/vue/accordion                    23.25 kB   15.52 kB  49.8%
+@ui-sdk/vue/alert-dialog                 36.16 kB   30.75 kB  17.6%
+@ui-sdk/vue/alert-dialog (lazy)           9.18 kB    0.50 kB  1725.4%
+@ui-sdk/vue/async-options                 0.82 kB    0.72 kB  13.8%
+@ui-sdk/vue/autocomplete                 49.38 kB   44.13 kB  11.9%
+@ui-sdk/vue/autocomplete (lazy)          27.90 kB   13.57 kB  105.7%
+@ui-sdk/vue/avatar                       15.71 kB   10.11 kB  55.4%
+@ui-sdk/vue/button                       15.27 kB    9.61 kB  58.9%
+@ui-sdk/vue/button (lazy)                 0.51 kB    0.50 kB  1.0%
+@ui-sdk/vue/calendar                     27.23 kB   20.31 kB  34.1%
+@ui-sdk/vue/carousel                     35.26 kB   26.27 kB  34.2%
+@ui-sdk/vue/checkbox                     24.40 kB   16.54 kB  47.5%
+@ui-sdk/vue/collapsible                  19.71 kB   13.46 kB  46.5%
+@ui-sdk/vue/color                         5.79 kB    5.94 kB  -2.6%
+@ui-sdk/vue/color-picker                 34.58 kB   27.38 kB  26.3%
+@ui-sdk/vue/combobox                     58.41 kB   51.69 kB  13.0%
+@ui-sdk/vue/combobox (lazy)              28.01 kB   13.62 kB  105.6%
+@ui-sdk/vue/command                      38.40 kB   27.28 kB  40.8%
+@ui-sdk/vue/command (lazy)                0.11 kB    0.10 kB  6.5%
+@ui-sdk/vue/date                          4.45 kB    3.44 kB  29.3%
+@ui-sdk/vue/date-picker                  46.51 kB   44.02 kB  5.6%
+@ui-sdk/vue/date-picker (lazy)           29.13 kB   13.57 kB  114.7%
+@ui-sdk/vue/date-input                   26.21 kB   18.67 kB  40.4%
+@ui-sdk/vue/dialog                       36.65 kB   31.18 kB  17.6%
+@ui-sdk/vue/dialog (lazy)                23.15 kB   13.50 kB  71.4%
+@ui-sdk/vue/drawer                       40.38 kB   46.14 kB  -12.5%
+@ui-sdk/vue/drawer (lazy)                22.12 kB    0.50 kB  4298.3%
+@ui-sdk/vue/field                        18.91 kB   12.41 kB  52.4%
+@ui-sdk/vue/field (lazy)                  0.51 kB    0.50 kB  1.0%
+@ui-sdk/vue/file-input                   22.76 kB   16.47 kB  38.2%
+@ui-sdk/vue/gesture                       0.97 kB    0.95 kB  2.2%
+@ui-sdk/vue/hover-card                   29.56 kB   29.19 kB  1.3%
+@ui-sdk/vue/hover-card (lazy)            14.18 kB          -  new
+@ui-sdk/vue/image                         0.85 kB    0.83 kB  2.2%
+@ui-sdk/vue/image-cropper                25.07 kB   18.39 kB  36.4%
+@ui-sdk/vue/input                        18.93 kB   12.50 kB  51.5%
+@ui-sdk/vue/label                        15.71 kB    9.82 kB  59.9%
+@ui-sdk/vue/listbox                      34.63 kB   24.40 kB  41.9%
+@ui-sdk/vue/tree                         34.49 kB   25.67 kB  34.4%
+@ui-sdk/vue/tree (lazy)                   0.11 kB    0.10 kB  6.5%
+@ui-sdk/vue/menu                         51.44 kB   42.23 kB  21.8%
+@ui-sdk/vue/menu (lazy)                  22.63 kB   13.48 kB  67.8%
+@ui-sdk/vue/menubar                      18.67 kB   12.48 kB  49.6%
+@ui-sdk/vue/meter                        15.74 kB    9.92 kB  58.7%
+@ui-sdk/vue/navigation-menu              34.52 kB   32.89 kB  5.0%
+@ui-sdk/vue/navigation-menu (lazy)       12.97 kB          -  new
+@ui-sdk/vue/number                        2.55 kB    2.20 kB  15.7%
+@ui-sdk/vue/number-input                 27.73 kB   21.30 kB  30.2%
+@ui-sdk/vue/otp-input                    21.50 kB   15.10 kB  42.4%
+@ui-sdk/vue/overlays                     48.94 kB   40.48 kB  20.9%
+@ui-sdk/vue/overlays (lazy)               7.64 kB    0.10 kB  7215.9%
+@ui-sdk/vue/pagination                   18.49 kB   12.52 kB  47.7%
+@ui-sdk/vue/password-input               19.80 kB   13.63 kB  45.4%
+@ui-sdk/vue/popover                      34.14 kB   32.90 kB  3.8%
+@ui-sdk/vue/popover (lazy)               29.13 kB   13.57 kB  114.7%
+@ui-sdk/vue/primitive                    11.60 kB    6.78 kB  71.1%
+@ui-sdk/vue/preferences                   1.15 kB    1.13 kB  2.3%
+@ui-sdk/vue/progress                     15.86 kB   10.03 kB  58.1%
+@ui-sdk/vue/radio                        24.55 kB   16.44 kB  49.4%
+@ui-sdk/vue/rating                       24.30 kB   16.67 kB  45.8%
+@ui-sdk/vue/resizable                    27.50 kB   19.98 kB  37.6%
+@ui-sdk/vue/scroll-area                  23.90 kB   17.52 kB  36.4%
+@ui-sdk/vue/segmented-control            26.34 kB   17.45 kB  51.0%
+@ui-sdk/vue/select                       55.58 kB   48.55 kB  14.5%
+@ui-sdk/vue/select (lazy)                27.95 kB   13.57 kB  106.1%
+@ui-sdk/vue/separator                    14.50 kB    8.92 kB  62.6%
+@ui-sdk/vue/shortcuts                     2.91 kB    2.30 kB  26.1%
+@ui-sdk/vue/slider                       26.07 kB   18.72 kB  39.3%
+@ui-sdk/vue/switch                       19.22 kB   12.97 kB  48.2%
+@ui-sdk/vue/tabs                         27.98 kB   18.24 kB  53.4%
+@ui-sdk/vue/text-match                    1.29 kB    1.10 kB  17.5%
+@ui-sdk/vue/agent                        24.30 kB   11.62 kB  109.2%
+@ui-sdk/vue/observe                       4.13 kB    2.52 kB  64.0%
+@ui-sdk/vue/history                       5.63 kB    4.02 kB  39.9%
+@ui-sdk/vue/textarea                     16.92 kB   11.56 kB  46.4%
+@ui-sdk/vue/time-input                   26.22 kB   18.69 kB  40.3%
+@ui-sdk/vue/timeline                     21.67 kB   13.94 kB  55.5%
+@ui-sdk/vue/toast                        32.27 kB   23.74 kB  36.0%
+@ui-sdk/vue/toast (lazy)                  0.11 kB    0.10 kB  6.5%
+@ui-sdk/vue/toggle                       23.12 kB   15.94 kB  45.1%
+@ui-sdk/vue/token-input                  27.45 kB   22.11 kB  24.1%
+@ui-sdk/vue/toolbar                      21.32 kB   14.28 kB  49.3%
+@ui-sdk/vue/tooltip                      31.01 kB   31.74 kB  -2.3%
+@ui-sdk/vue/tooltip (lazy)               14.18 kB          -  new
+@ui-sdk/vue/trigger-menu                 54.24 kB   44.30 kB  22.4%
+@ui-sdk/vue/trigger-menu (lazy)           7.88 kB    0.10 kB  7440.2%
+@ui-sdk/vue/waterfall                    26.13 kB   18.75 kB  39.4%
+@ui-sdk/vue (perf pages)                121.17 kB  103.27 kB  17.3%
+@ui-sdk/vue (perf pages) (lazy)          21.02 kB   13.08 kB  60.7%
+@ui-sdk/solid/accordion                  30.67 kB   33.45 kB  -8.3%
+@ui-sdk/solid/alert-dialog               43.05 kB   48.19 kB  -10.7%
+@ui-sdk/solid/alert-dialog (lazy)         9.18 kB    0.50 kB  1725.2%
+@ui-sdk/solid/async-options               2.66 kB    2.64 kB  0.8%
+@ui-sdk/solid/autocomplete               58.25 kB   65.23 kB  -10.7%
+@ui-sdk/solid/autocomplete (lazy)        27.90 kB   13.93 kB  100.4%
+@ui-sdk/solid/avatar                     23.19 kB   27.85 kB  -16.7%
+@ui-sdk/solid/button                     23.61 kB   28.15 kB  -16.1%
+@ui-sdk/solid/button (lazy)               0.51 kB    0.50 kB  1.0%
+@ui-sdk/solid/calendar                   37.45 kB   40.41 kB  -7.3%
+@ui-sdk/solid/carousel                   42.38 kB   43.89 kB  -3.4%
+@ui-sdk/solid/checkbox                   31.52 kB   34.07 kB  -7.5%
+@ui-sdk/solid/collapsible                27.32 kB   30.99 kB  -11.9%
+@ui-sdk/solid/color                       5.77 kB    5.97 kB  -3.4%
+@ui-sdk/solid/color-picker               41.80 kB   44.89 kB  -6.9%
+@ui-sdk/solid/combobox                   66.42 kB   72.34 kB  -8.2%
+@ui-sdk/solid/combobox (lazy)            28.01 kB   13.98 kB  100.3%
+@ui-sdk/solid/command                    47.11 kB   46.47 kB  1.4%
+@ui-sdk/solid/command (lazy)              0.11 kB    0.10 kB  6.5%
+@ui-sdk/solid/date                        4.47 kB    3.96 kB  12.9%
+@ui-sdk/solid/date-picker                55.73 kB   65.70 kB  -15.2%
+@ui-sdk/solid/date-picker (lazy)         29.13 kB   13.92 kB  109.2%
+@ui-sdk/solid/date-input                 36.71 kB   39.96 kB  -8.1%
+@ui-sdk/solid/dialog                     43.61 kB   48.68 kB  -10.4%
+@ui-sdk/solid/dialog (lazy)              23.14 kB   13.84 kB  67.2%
+@ui-sdk/solid/drawer                     47.25 kB   63.93 kB  -26.1%
+@ui-sdk/solid/drawer (lazy)              22.12 kB    0.50 kB  4298.3%
+@ui-sdk/solid/field                      27.26 kB   30.83 kB  -11.6%
+@ui-sdk/solid/field (lazy)                0.51 kB    0.50 kB  1.0%
+@ui-sdk/solid/file-input                 33.15 kB   36.83 kB  -10.0%
+@ui-sdk/solid/gesture                     0.93 kB    0.94 kB  -1.2%
+@ui-sdk/solid/hover-card                 36.66 kB   48.05 kB  -23.7%
+@ui-sdk/solid/hover-card (lazy)          14.18 kB          -  new
+@ui-sdk/solid/image                       0.85 kB    0.84 kB  1.3%
+@ui-sdk/solid/image-cropper              32.59 kB   36.38 kB  -10.4%
+@ui-sdk/solid/input                      26.41 kB   30.42 kB  -13.2%
+@ui-sdk/solid/label                      23.26 kB   27.59 kB  -15.7%
+@ui-sdk/solid/listbox                    43.42 kB   44.19 kB  -1.7%
+@ui-sdk/solid/menu                       60.42 kB   63.01 kB  -4.1%
+@ui-sdk/solid/menu (lazy)                22.63 kB   13.84 kB  63.5%
+@ui-sdk/solid/menubar                    26.99 kB   30.76 kB  -12.3%
+@ui-sdk/solid/meter                      23.05 kB   27.64 kB  -16.6%
+@ui-sdk/solid/navigation-menu            42.04 kB   52.10 kB  -19.3%
+@ui-sdk/solid/navigation-menu (lazy)     12.97 kB          -  new
+@ui-sdk/solid/number                      2.58 kB    2.59 kB  -0.4%
+@ui-sdk/solid/number-input               35.34 kB   38.56 kB  -8.3%
+@ui-sdk/solid/otp-input                  28.60 kB   32.37 kB  -11.6%
+@ui-sdk/solid/overlays                   57.78 kB   59.76 kB  -3.3%
+@ui-sdk/solid/overlays (lazy)             7.64 kB    0.10 kB  7215.0%
+@ui-sdk/solid/pagination                 34.40 kB   29.97 kB  14.8%
+@ui-sdk/solid/password-input             26.88 kB   30.97 kB  -13.2%
+@ui-sdk/solid/popover                    41.12 kB   51.76 kB  -20.5%
+@ui-sdk/solid/popover (lazy)             29.14 kB   13.93 kB  109.2%
+@ui-sdk/solid/primitive                  19.05 kB   24.08 kB  -20.9%
+@ui-sdk/solid/preferences                 7.42 kB    7.42 kB  -0.1%
+@ui-sdk/solid/progress                   23.18 kB   27.76 kB  -16.5%
+@ui-sdk/solid/radio                      32.96 kB   34.92 kB  -5.6%
+@ui-sdk/solid/rating                     34.64 kB   37.00 kB  -6.4%
+@ui-sdk/solid/resizable                  34.84 kB   37.93 kB  -8.2%
+@ui-sdk/solid/scroll-area                31.11 kB   35.10 kB  -11.4%
+@ui-sdk/solid/segmented-control          33.23 kB   35.08 kB  -5.3%
+@ui-sdk/solid/select                     63.57 kB   69.60 kB  -8.7%
+@ui-sdk/solid/select (lazy)              27.95 kB   13.93 kB  100.7%
+@ui-sdk/solid/separator                  22.05 kB   26.71 kB  -17.4%
+@ui-sdk/solid/shortcuts                   4.48 kB    3.88 kB  15.6%
+@ui-sdk/solid/slider                     32.84 kB   35.79 kB  -8.2%
+@ui-sdk/solid/switch                     26.45 kB   30.45 kB  -13.1%
+@ui-sdk/solid/tabs                       35.29 kB   36.53 kB  -3.4%
+@ui-sdk/solid/text-match                  1.31 kB    1.14 kB  14.1%
+@ui-sdk/solid/agent                      24.38 kB   13.40 kB  81.9%
+@ui-sdk/solid/observe                     4.16 kB    2.69 kB  54.7%
+@ui-sdk/solid/history                     5.68 kB    4.14 kB  37.1%
+@ui-sdk/solid/textarea                   25.42 kB   29.98 kB  -15.2%
+@ui-sdk/solid/time-input                 36.73 kB   39.97 kB  -8.1%
+@ui-sdk/solid/timeline                   29.07 kB   32.05 kB  -9.3%
+@ui-sdk/solid/toast                      42.65 kB   43.06 kB  -0.9%
+@ui-sdk/solid/toast (lazy)                0.11 kB    0.10 kB  6.5%
+@ui-sdk/solid/toggle                     29.95 kB   33.08 kB  -9.5%
+@ui-sdk/solid/token-input                37.48 kB   40.92 kB  -8.4%
+@ui-sdk/solid/toolbar                    28.43 kB   31.63 kB  -10.1%
+@ui-sdk/solid/tooltip                    38.98 kB   50.45 kB  -22.7%
+@ui-sdk/solid/tooltip (lazy)             14.18 kB          -  new
+@ui-sdk/solid/tree                       43.26 kB   44.90 kB  -3.6%
+@ui-sdk/solid/tree (lazy)                 0.11 kB    0.10 kB  6.5%
+@ui-sdk/solid/trigger-menu               63.10 kB   64.97 kB  -2.9%
+@ui-sdk/solid/trigger-menu (lazy)         7.88 kB    0.10 kB  7439.3%
+@ui-sdk/solid/waterfall                  34.87 kB   38.07 kB  -8.4%
+@ui-sdk/solid (perf pages)              128.35 kB  122.94 kB  4.4%
+@ui-sdk/solid (perf pages) (lazy)        21.02 kB   13.41 kB  56.8%
+@ui-sdk/web/accordion                    24.93 kB   18.38 kB  35.7%
+@ui-sdk/web/alert-dialog                 37.24 kB   31.72 kB  17.4%
+@ui-sdk/web/alert-dialog (lazy)           9.17 kB    0.50 kB  1724.1%
+@ui-sdk/web/autocomplete                 49.92 kB   44.62 kB  11.9%
+@ui-sdk/web/autocomplete (lazy)          27.91 kB   13.57 kB  105.7%
+@ui-sdk/web/avatar                       18.70 kB   13.61 kB  37.3%
+@ui-sdk/web/button                       19.49 kB   14.39 kB  35.4%
+@ui-sdk/web/button (lazy)                 0.51 kB    0.50 kB  1.0%
+@ui-sdk/web/calendar                     31.89 kB   25.35 kB  25.8%
+@ui-sdk/web/carousel                     36.28 kB   28.28 kB  28.3%
+@ui-sdk/web/checkbox                     25.30 kB   18.54 kB  36.5%
+@ui-sdk/web/collapsible                  22.71 kB   16.27 kB  39.5%
+@ui-sdk/web/color-picker                 36.79 kB   30.27 kB  21.6%
+@ui-sdk/web/combobox                     58.13 kB   51.72 kB  12.4%
+@ui-sdk/web/combobox (lazy)              28.01 kB   13.62 kB  105.6%
+@ui-sdk/web/command                      39.28 kB   29.28 kB  34.2%
+@ui-sdk/web/command (lazy)                0.11 kB    0.10 kB  6.5%
+@ui-sdk/web/date-picker                  48.42 kB   45.60 kB  6.2%
+@ui-sdk/web/date-picker (lazy)           29.13 kB   13.57 kB  114.8%
+@ui-sdk/web/date-input                   29.95 kB   22.78 kB  31.5%
+@ui-sdk/web/dialog                       37.99 kB   32.22 kB  17.9%
+@ui-sdk/web/dialog (lazy)                23.14 kB   13.50 kB  71.4%
+@ui-sdk/web/drawer                       40.34 kB   46.50 kB  -13.2%
+@ui-sdk/web/drawer (lazy)                22.12 kB    0.50 kB  4297.9%
+@ui-sdk/web/events                        0.02 kB    0.02 kB  0.0%
+@ui-sdk/web/field                        22.84 kB   16.56 kB  37.9%
+@ui-sdk/web/field (lazy)                  0.51 kB    0.50 kB  1.0%
+@ui-sdk/web/label                        18.52 kB   13.27 kB  39.6%
+@ui-sdk/web/file-input                   26.14 kB   20.26 kB  29.0%
+@ui-sdk/web/hover-card                   31.28 kB   30.55 kB  2.4%
+@ui-sdk/web/hover-card (lazy)            14.18 kB          -  new
+@ui-sdk/web/image-cropper                27.32 kB   21.51 kB  27.0%
+@ui-sdk/web/input                        21.91 kB   16.59 kB  32.1%
+@ui-sdk/web/listbox                      35.74 kB   26.67 kB  34.0%
+@ui-sdk/web/tree                         35.71 kB   28.33 kB  26.1%
+@ui-sdk/web/tree (lazy)                   0.11 kB    0.10 kB  6.5%
+@ui-sdk/web/agent                        24.44 kB   11.80 kB  107.1%
+@ui-sdk/web/observe                       4.35 kB    2.72 kB  60.0%
+@ui-sdk/web/history                       5.90 kB    4.23 kB  39.6%
+@ui-sdk/web/menu                         52.45 kB   43.10 kB  21.7%
+@ui-sdk/web/menu (lazy)                  22.63 kB   13.48 kB  67.8%
+@ui-sdk/web/menubar                      22.96 kB   16.97 kB  35.3%
+@ui-sdk/web/meter                        18.80 kB   13.49 kB  39.3%
+@ui-sdk/web/navigation-menu              36.45 kB   34.49 kB  5.7%
+@ui-sdk/web/navigation-menu (lazy)       12.97 kB          -  new
+@ui-sdk/web/number-input                 28.64 kB   21.97 kB  30.3%
+@ui-sdk/web/otp-input                    23.79 kB   18.08 kB  31.6%
+@ui-sdk/web/overlays                     49.51 kB   40.95 kB  20.9%
+@ui-sdk/web/overlays (lazy)               7.64 kB    0.10 kB  7215.0%
+@ui-sdk/web/pagination                   21.32 kB   15.91 kB  34.0%
+@ui-sdk/web/password-input               22.19 kB   16.64 kB  33.4%
+@ui-sdk/web/popover                      35.72 kB   34.02 kB  5.0%
+@ui-sdk/web/popover (lazy)               29.13 kB   13.57 kB  114.8%
+@ui-sdk/web/preferences                   3.01 kB    2.90 kB  3.7%
+@ui-sdk/web/progress                     18.92 kB   13.60 kB  39.1%
+@ui-sdk/web/radio                        27.96 kB   20.09 kB  39.2%
+@ui-sdk/web/rating                       27.95 kB   20.63 kB  35.5%
+@ui-sdk/web/resizable                    28.99 kB   22.80 kB  27.2%
+@ui-sdk/web/scroll-area                  25.86 kB   20.36 kB  27.0%
+@ui-sdk/web/select                       55.08 kB   48.32 kB  14.0%
+@ui-sdk/web/select (lazy)                27.95 kB   13.57 kB  106.1%
+@ui-sdk/web/segmented-control            28.25 kB   20.01 kB  41.2%
+@ui-sdk/web/separator                    17.53 kB   12.49 kB  40.4%
+@ui-sdk/web/slider                       28.54 kB   21.85 kB  30.7%
+@ui-sdk/web/switch                       21.43 kB   15.79 kB  35.7%
+@ui-sdk/web/tabs                         29.50 kB   20.97 kB  40.6%
+@ui-sdk/web/textarea                     21.11 kB   15.88 kB  33.0%
+@ui-sdk/web/time-input                   29.97 kB   22.78 kB  31.5%
+@ui-sdk/web/timeline                     23.34 kB   16.51 kB  41.4%
+@ui-sdk/web/toast                        34.73 kB   26.11 kB  33.0%
+@ui-sdk/web/toast (lazy)                  0.11 kB    0.10 kB  6.5%
+@ui-sdk/web/toggle                       25.55 kB   19.01 kB  34.4%
+@ui-sdk/web/token-input                  29.87 kB   24.03 kB  24.3%
+@ui-sdk/web/toolbar                      23.78 kB   17.45 kB  36.3%
+@ui-sdk/web/tooltip                      33.82 kB   32.81 kB  3.1%
+@ui-sdk/web/tooltip (lazy)               14.18 kB          -  new
+@ui-sdk/web/trigger-menu                 54.97 kB   45.35 kB  21.2%
+@ui-sdk/web/trigger-menu (lazy)           7.88 kB    0.10 kB  7442.1%
+@ui-sdk/web/waterfall                    29.14 kB   22.31 kB  30.6%
+@ui-sdk/web (perf pages)                128.84 kB  105.83 kB  21.7%
+@ui-sdk/web (perf pages) (lazy)          21.02 kB   13.08 kB  60.7%
+@ui-sdk/angular/accordion                20.56 kB   15.84 kB  29.8%
+@ui-sdk/angular/agent                    24.44 kB   19.73 kB  23.9%
+@ui-sdk/angular/alert-dialog             34.32 kB   32.11 kB  6.9%
+@ui-sdk/angular/alert-dialog (lazy)       9.18 kB    0.50 kB  1724.5%
+@ui-sdk/angular/async-options             0.79 kB    0.78 kB  0.6%
+@ui-sdk/angular/autocomplete             46.96 kB   47.82 kB  -1.8%
+@ui-sdk/angular/autocomplete (lazy)      27.91 kB   14.02 kB  99.1%
+@ui-sdk/angular/avatar                   13.85 kB   10.38 kB  33.4%
+@ui-sdk/angular/button                   14.77 kB   11.12 kB  32.8%
+@ui-sdk/angular/button (lazy)             0.51 kB    0.50 kB  1.0%
+@ui-sdk/angular/calendar                 27.92 kB   23.08 kB  21.0%
+@ui-sdk/angular/carousel                 32.54 kB   27.44 kB  18.6%
+@ui-sdk/angular/checkbox                 21.62 kB   16.85 kB  28.3%
+@ui-sdk/angular/collapsible              17.97 kB   13.59 kB  32.2%
+@ui-sdk/angular/color                     5.71 kB    5.80 kB  -1.5%
+@ui-sdk/angular/color-picker             32.99 kB   28.27 kB  16.7%
+@ui-sdk/angular/combobox                 55.92 kB   55.67 kB  0.5%
+@ui-sdk/angular/combobox (lazy)          28.01 kB   14.08 kB  99.0%
+@ui-sdk/angular/command                  36.58 kB   29.25 kB  25.1%
+@ui-sdk/angular/command (lazy)            0.11 kB    0.10 kB  6.5%
+@ui-sdk/angular/date                      4.57 kB    4.04 kB  13.1%
+@ui-sdk/angular/date-input               26.35 kB   21.44 kB  22.9%
+@ui-sdk/angular/date-picker              46.51 kB   49.38 kB  -5.8%
+@ui-sdk/angular/date-picker (lazy)       29.13 kB   14.02 kB  107.8%
+@ui-sdk/angular/dialog                   34.83 kB   32.64 kB  6.7%
+@ui-sdk/angular/dialog (lazy)            23.14 kB   13.94 kB  66.1%
+@ui-sdk/angular/drawer                   37.44 kB   47.35 kB  -20.9%
+@ui-sdk/angular/drawer (lazy)            22.12 kB    0.50 kB  4297.5%
+@ui-sdk/angular/field                    18.68 kB   14.33 kB  30.4%
+@ui-sdk/angular/field (lazy)              0.51 kB    0.50 kB  1.0%
+@ui-sdk/angular/file-input               22.24 kB   17.84 kB  24.7%
+@ui-sdk/angular/gesture                   0.98 kB    0.99 kB  -1.0%
+@ui-sdk/angular/history                   5.90 kB    5.25 kB  12.4%
+@ui-sdk/angular/hover-card               27.40 kB   31.54 kB  -13.1%
+@ui-sdk/angular/hover-card (lazy)        14.18 kB          -  new
+@ui-sdk/angular/image                     0.93 kB    0.93 kB  0.2%
+@ui-sdk/angular/image-cropper            22.35 kB   18.36 kB  21.7%
+@ui-sdk/angular/input                    17.15 kB   13.06 kB  31.3%
+@ui-sdk/angular/label                    13.57 kB    9.89 kB  37.2%
+@ui-sdk/angular/listbox                  32.51 kB   26.05 kB  24.8%
+@ui-sdk/angular/menu                     50.42 kB   46.50 kB  8.4%
+@ui-sdk/angular/menu (lazy)              22.62 kB   13.93 kB  62.5%
+@ui-sdk/angular/menubar                  18.20 kB   13.94 kB  30.5%
+@ui-sdk/angular/meter                    13.89 kB   10.50 kB  32.3%
+@ui-sdk/angular/navigation-menu          32.52 kB   35.84 kB  -9.3%
+@ui-sdk/angular/navigation-menu (lazy)   12.97 kB          -  new
+@ui-sdk/angular/number                    2.67 kB    2.69 kB  -0.5%
+@ui-sdk/angular/number-input             24.86 kB   20.53 kB  21.1%
+@ui-sdk/angular/observe                   4.35 kB    3.75 kB  16.2%
+@ui-sdk/angular/otp-input                20.28 kB   16.02 kB  26.6%
+@ui-sdk/angular/overlays                 47.09 kB   42.28 kB  11.4%
+@ui-sdk/angular/overlays (lazy)           7.65 kB    0.10 kB  7216.8%
+@ui-sdk/angular/pagination               16.54 kB   12.85 kB  28.7%
+@ui-sdk/angular/password-input           17.81 kB   13.97 kB  27.5%
+@ui-sdk/angular/popover                  32.11 kB   35.53 kB  -9.6%
+@ui-sdk/angular/popover (lazy)           29.13 kB   14.02 kB  107.8%
+@ui-sdk/angular/preferences               1.34 kB    1.34 kB  0.2%
+@ui-sdk/angular/primitive                10.03 kB    6.32 kB  58.8%
+@ui-sdk/angular/progress                 14.00 kB   10.61 kB  31.9%
+@ui-sdk/angular/radio                    24.34 kB   18.54 kB  31.3%
+@ui-sdk/angular/rating                   24.32 kB   18.85 kB  29.0%
+@ui-sdk/angular/resizable                24.74 kB   20.25 kB  22.2%
+@ui-sdk/angular/scroll-area              20.69 kB   17.03 kB  21.5%
+@ui-sdk/angular/segmented-control        24.64 kB   19.06 kB  29.3%
+@ui-sdk/angular/select                   53.10 kB   52.90 kB  0.4%
+@ui-sdk/angular/select (lazy)            27.95 kB   14.02 kB  99.4%
+@ui-sdk/angular/separator                12.42 kB    9.02 kB  37.7%
+@ui-sdk/angular/shortcuts                 3.01 kB    2.50 kB  20.4%
+@ui-sdk/angular/slider                   24.90 kB   20.02 kB  24.4%
+@ui-sdk/angular/switch                   17.53 kB   13.54 kB  29.5%
+@ui-sdk/angular/tabs                     25.10 kB   19.57 kB  28.3%
+@ui-sdk/angular/text-match                1.42 kB    1.25 kB  13.7%
+@ui-sdk/angular/textarea                 16.89 kB   13.37 kB  26.3%
+@ui-sdk/angular/time-input               26.33 kB   21.44 kB  22.9%
+@ui-sdk/angular/timeline                 18.71 kB   14.23 kB  31.5%
+@ui-sdk/angular/toast                    31.04 kB   24.07 kB  29.0%
+@ui-sdk/angular/toast (lazy)              0.11 kB    0.10 kB  6.5%
+@ui-sdk/angular/toggle                   21.18 kB   16.51 kB  28.2%
+@ui-sdk/angular/token-input              26.26 kB   22.07 kB  19.0%
+@ui-sdk/angular/toolbar                  19.42 kB   14.95 kB  29.9%
+@ui-sdk/angular/tooltip                  30.42 kB   34.93 kB  -12.9%
+@ui-sdk/angular/tooltip (lazy)           14.18 kB          -  new
+@ui-sdk/angular/tree                     32.20 kB   26.73 kB  20.5%
+@ui-sdk/angular/tree (lazy)               0.11 kB    0.10 kB  6.5%
+@ui-sdk/angular/trigger-menu             52.17 kB   47.31 kB  10.3%
+@ui-sdk/angular/trigger-menu (lazy)       7.88 kB    0.10 kB  7443.9%
+@ui-sdk/angular/waterfall                24.71 kB   20.08 kB  23.0%
+@ui-sdk/angular (perf pages)            116.50 kB  112.23 kB  3.8%
+@ui-sdk/angular (perf pages) (lazy)      26.18 kB   13.50 kB  93.9%
+
+@ui-sdk/react/accordion is 20.96 kB, over its 15.14 kB budget by more than 3%.
+@ui-sdk/react/alert-dialog is 33.36 kB, over its 28.79 kB budget by more than 3%.
+@ui-sdk/react/alert-dialog (lazy) is 9.18 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/react/async-options is 0.86 kB, over its 0.78 kB budget by more than 3%.
+@ui-sdk/react/autocomplete is 47.28 kB, over its 42.44 kB budget by more than 3%.
+@ui-sdk/react/autocomplete (lazy) is 27.90 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/react/avatar is 13.37 kB, over its 9.68 kB budget by more than 3%.
+@ui-sdk/react/button is 13.62 kB, over its 9.87 kB budget by more than 3%.
+@ui-sdk/react/calendar is 25.56 kB, over its 20.08 kB budget by more than 3%.
+@ui-sdk/react/carousel is 32.80 kB, over its 25.68 kB budget by more than 3%.
+@ui-sdk/react/checkbox is 22.05 kB, over its 16.06 kB budget by more than 3%.
+@ui-sdk/react/collapsible is 17.45 kB, over its 13.06 kB budget by more than 3%.
+@ui-sdk/react/color-picker is 32.27 kB, over its 26.93 kB budget by more than 3%.
+@ui-sdk/react/combobox is 55.66 kB, over its 49.51 kB budget by more than 3%.
+@ui-sdk/react/combobox (lazy) is 28.00 kB, over its 13.62 kB budget by more than 3%.
+@ui-sdk/react/command is 35.86 kB, over its 26.48 kB budget by more than 3%.
+@ui-sdk/react/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/react/date is 4.57 kB, over its 3.57 kB budget by more than 3%.
+@ui-sdk/react/date-input is 24.81 kB, over its 18.86 kB budget by more than 3%.
+@ui-sdk/react/date-picker is 43.67 kB, over its 41.79 kB budget by more than 3%.
+@ui-sdk/react/date-picker (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/react/dialog is 33.96 kB, over its 29.25 kB budget by more than 3%.
+@ui-sdk/react/dialog (lazy) is 23.14 kB, over its 13.50 kB budget by more than 3%.
+@ui-sdk/react/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/react/field is 17.64 kB, over its 12.69 kB budget by more than 3%.
+@ui-sdk/react/file-input is 21.87 kB, over its 17.06 kB budget by more than 3%.
+@ui-sdk/react/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/react/image-cropper is 22.75 kB, over its 17.96 kB budget by more than 3%.
+@ui-sdk/react/input is 16.50 kB, over its 12.09 kB budget by more than 3%.
+@ui-sdk/react/label is 13.44 kB, over its 9.43 kB budget by more than 3%.
+@ui-sdk/react/listbox is 32.32 kB, over its 23.96 kB budget by more than 3%.
+@ui-sdk/react/menu is 49.04 kB, over its 40.41 kB budget by more than 3%.
+@ui-sdk/react/menu (lazy) is 22.63 kB, over its 13.48 kB budget by more than 3%.
+@ui-sdk/react/menubar is 17.25 kB, over its 12.75 kB budget by more than 3%.
+@ui-sdk/react/meter is 13.40 kB, over its 9.52 kB budget by more than 3%.
+@ui-sdk/react/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/react/number is 2.67 kB, over its 2.34 kB budget by more than 3%.
+@ui-sdk/react/number-input is 25.43 kB, over its 19.57 kB budget by more than 3%.
+@ui-sdk/react/otp-input is 19.04 kB, over its 14.49 kB budget by more than 3%.
+@ui-sdk/react/overlays is 45.81 kB, over its 37.92 kB budget by more than 3%.
+@ui-sdk/react/overlays (lazy) is 7.64 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/react/pagination is 15.89 kB, over its 11.86 kB budget by more than 3%.
+@ui-sdk/react/password-input is 17.30 kB, over its 13.13 kB budget by more than 3%.
+@ui-sdk/react/popover (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/react/primitive is 9.59 kB, over its 6.42 kB budget by more than 3%.
+@ui-sdk/react/progress is 13.52 kB, over its 9.63 kB budget by more than 3%.
+@ui-sdk/react/radio is 23.74 kB, over its 17.07 kB budget by more than 3%.
+@ui-sdk/react/rating is 22.84 kB, over its 16.78 kB budget by more than 3%.
+@ui-sdk/react/resizable is 25.20 kB, over its 19.53 kB budget by more than 3%.
+@ui-sdk/react/scroll-area is 21.53 kB, over its 17.01 kB budget by more than 3%.
+@ui-sdk/react/segmented-control is 24.03 kB, over its 16.98 kB budget by more than 3%.
+@ui-sdk/react/select is 52.87 kB, over its 46.51 kB budget by more than 3%.
+@ui-sdk/react/select (lazy) is 27.95 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/react/separator is 12.22 kB, over its 8.54 kB budget by more than 3%.
+@ui-sdk/react/shortcuts is 3.03 kB, over its 2.43 kB budget by more than 3%.
+@ui-sdk/react/slider is 23.73 kB, over its 18.21 kB budget by more than 3%.
+@ui-sdk/react/switch is 16.92 kB, over its 12.60 kB budget by more than 3%.
+@ui-sdk/react/tabs is 25.61 kB, over its 17.85 kB budget by more than 3%.
+@ui-sdk/react/text-match is 1.42 kB, over its 1.25 kB budget by more than 3%.
+@ui-sdk/react/agent is 24.44 kB, over its 11.80 kB budget by more than 3%.
+@ui-sdk/react/observe is 4.35 kB, over its 2.72 kB budget by more than 3%.
+@ui-sdk/react/history is 5.90 kB, over its 4.23 kB budget by more than 3%.
+@ui-sdk/react/textarea is 15.37 kB, over its 11.76 kB budget by more than 3%.
+@ui-sdk/react/time-input is 24.83 kB, over its 18.87 kB budget by more than 3%.
+@ui-sdk/react/timeline is 19.35 kB, over its 13.48 kB budget by more than 3%.
+@ui-sdk/react/toast is 30.79 kB, over its 22.85 kB budget by more than 3%.
+@ui-sdk/react/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/react/toggle is 20.55 kB, over its 15.29 kB budget by more than 3%.
+@ui-sdk/react/token-input is 25.76 kB, over its 20.67 kB budget by more than 3%.
+@ui-sdk/react/toolbar is 19.00 kB, over its 13.85 kB budget by more than 3%.
+@ui-sdk/react/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/react/tree is 32.00 kB, over its 24.99 kB budget by more than 3%.
+@ui-sdk/react/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/react/trigger-menu is 52.01 kB, over its 42.69 kB budget by more than 3%.
+@ui-sdk/react/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/react/waterfall is 23.60 kB, over its 18.14 kB budget by more than 3%.
+@ui-sdk/react (perf pages) is 116.62 kB, over its 98.54 kB budget by more than 3%.
+@ui-sdk/react (perf pages) (lazy) is 21.02 kB, over its 13.08 kB budget by more than 3%.
+@ui-sdk/svelte/accordion is 28.10 kB, over its 21.60 kB budget by more than 3%.
+@ui-sdk/svelte/alert-dialog is 41.69 kB, over its 36.27 kB budget by more than 3%.
+@ui-sdk/svelte/alert-dialog (lazy) is 9.18 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/svelte/async-options is 0.95 kB, over its 0.87 kB budget by more than 3%.
+@ui-sdk/svelte/autocomplete is 56.53 kB, over its 51.48 kB budget by more than 3%.
+@ui-sdk/svelte/autocomplete (lazy) is 27.90 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/svelte/avatar is 21.10 kB, over its 16.40 kB budget by more than 3%.
+@ui-sdk/svelte/button is 21.56 kB, over its 16.77 kB budget by more than 3%.
+@ui-sdk/svelte/calendar is 36.65 kB, over its 30.30 kB budget by more than 3%.
+@ui-sdk/svelte/carousel is 40.33 kB, over its 32.66 kB budget by more than 3%.
+@ui-sdk/svelte/checkbox is 28.89 kB, over its 22.53 kB budget by more than 3%.
+@ui-sdk/svelte/collapsible is 25.68 kB, over its 19.56 kB budget by more than 3%.
+@ui-sdk/svelte/color-picker is 40.60 kB, over its 34.19 kB budget by more than 3%.
+@ui-sdk/svelte/combobox is 65.02 kB, over its 58.66 kB budget by more than 3%.
+@ui-sdk/svelte/combobox (lazy) is 28.01 kB, over its 13.62 kB budget by more than 3%.
+@ui-sdk/svelte/command is 45.73 kB, over its 35.82 kB budget by more than 3%.
+@ui-sdk/svelte/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/svelte/date is 4.43 kB, over its 3.43 kB budget by more than 3%.
+@ui-sdk/svelte/date-picker is 54.28 kB, over its 51.68 kB budget by more than 3%.
+@ui-sdk/svelte/date-picker (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/svelte/date-input is 36.09 kB, over its 29.00 kB budget by more than 3%.
+@ui-sdk/svelte/dialog is 42.14 kB, over its 36.67 kB budget by more than 3%.
+@ui-sdk/svelte/dialog (lazy) is 23.15 kB, over its 13.50 kB budget by more than 3%.
+@ui-sdk/svelte/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/svelte/field is 25.82 kB, over its 19.90 kB budget by more than 3%.
+@ui-sdk/svelte/file-input is 32.14 kB, over its 26.30 kB budget by more than 3%.
+@ui-sdk/svelte/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/svelte/image-cropper is 29.99 kB, over its 24.56 kB budget by more than 3%.
+@ui-sdk/svelte/input is 24.56 kB, over its 19.27 kB budget by more than 3%.
+@ui-sdk/svelte/label is 20.76 kB, over its 15.82 kB budget by more than 3%.
+@ui-sdk/svelte/listbox is 41.93 kB, over its 32.85 kB budget by more than 3%.
+@ui-sdk/svelte/menu is 59.95 kB, over its 50.36 kB budget by more than 3%.
+@ui-sdk/svelte/menu (lazy) is 22.63 kB, over its 13.49 kB budget by more than 3%.
+@ui-sdk/svelte/menubar is 25.30 kB, over its 19.79 kB budget by more than 3%.
+@ui-sdk/svelte/meter is 21.30 kB, over its 16.43 kB budget by more than 3%.
+@ui-sdk/svelte/navigation-menu is 40.72 kB, over its 38.64 kB budget by more than 3%.
+@ui-sdk/svelte/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/svelte/number is 2.56 kB, over its 2.23 kB budget by more than 3%.
+@ui-sdk/svelte/number-input is 32.86 kB, over its 26.52 kB budget by more than 3%.
+@ui-sdk/svelte/otp-input is 27.36 kB, over its 21.86 kB budget by more than 3%.
+@ui-sdk/svelte/overlays is 54.97 kB, over its 47.02 kB budget by more than 3%.
+@ui-sdk/svelte/overlays (lazy) is 7.64 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/svelte/pagination is 24.25 kB, over its 19.29 kB budget by more than 3%.
+@ui-sdk/svelte/password-input is 25.35 kB, over its 20.29 kB budget by more than 3%.
+@ui-sdk/svelte/popover is 40.06 kB, over its 38.60 kB budget by more than 3%.
+@ui-sdk/svelte/popover (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/svelte/primitive is 17.52 kB, over its 13.81 kB budget by more than 3%.
+@ui-sdk/svelte/progress is 21.91 kB, over its 17.00 kB budget by more than 3%.
+@ui-sdk/svelte/radio is 31.49 kB, over its 23.98 kB budget by more than 3%.
+@ui-sdk/svelte/rating is 33.39 kB, over its 26.27 kB budget by more than 3%.
+@ui-sdk/svelte/resizable is 32.12 kB, over its 25.86 kB budget by more than 3%.
+@ui-sdk/svelte/scroll-area is 28.60 kB, over its 23.51 kB budget by more than 3%.
+@ui-sdk/svelte/segmented-control is 31.90 kB, over its 23.86 kB budget by more than 3%.
+@ui-sdk/svelte/select is 62.05 kB, over its 55.39 kB budget by more than 3%.
+@ui-sdk/svelte/select (lazy) is 27.95 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/svelte/separator is 19.56 kB, over its 14.97 kB budget by more than 3%.
+@ui-sdk/svelte/shortcuts is 2.88 kB, over its 2.28 kB budget by more than 3%.
+@ui-sdk/svelte/slider is 31.52 kB, over its 25.22 kB budget by more than 3%.
+@ui-sdk/svelte/switch is 24.82 kB, over its 19.67 kB budget by more than 3%.
+@ui-sdk/svelte/tabs is 32.87 kB, over its 24.51 kB budget by more than 3%.
+@ui-sdk/svelte/text-match is 1.29 kB, over its 1.10 kB budget by more than 3%.
+@ui-sdk/svelte/agent is 24.28 kB, over its 11.59 kB budget by more than 3%.
+@ui-sdk/svelte/observe is 4.13 kB, over its 2.54 kB budget by more than 3%.
+@ui-sdk/svelte/history is 5.66 kB, over its 3.98 kB budget by more than 3%.
+@ui-sdk/svelte/textarea is 23.98 kB, over its 19.20 kB budget by more than 3%.
+@ui-sdk/svelte/time-input is 36.10 kB, over its 29.01 kB budget by more than 3%.
+@ui-sdk/svelte/timeline is 25.99 kB, over its 19.50 kB budget by more than 3%.
+@ui-sdk/svelte/toast is 40.35 kB, over its 32.07 kB budget by more than 3%.
+@ui-sdk/svelte/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/svelte/toggle is 28.74 kB, over its 22.57 kB budget by more than 3%.
+@ui-sdk/svelte/token-input is 33.85 kB, over its 28.19 kB budget by more than 3%.
+@ui-sdk/svelte/toolbar is 26.35 kB, over its 20.33 kB budget by more than 3%.
+@ui-sdk/svelte/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/svelte/tree is 41.39 kB, over its 33.80 kB budget by more than 3%.
+@ui-sdk/svelte/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/svelte/trigger-menu is 61.03 kB, over its 51.21 kB budget by more than 3%.
+@ui-sdk/svelte/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/svelte/waterfall is 34.04 kB, over its 27.52 kB budget by more than 3%.
+@ui-sdk/svelte (perf pages) is 128.80 kB, over its 110.37 kB budget by more than 3%.
+@ui-sdk/svelte (perf pages) (lazy) is 21.02 kB, over its 13.09 kB budget by more than 3%.
+@ui-sdk/vue/accordion is 23.25 kB, over its 15.52 kB budget by more than 3%.
+@ui-sdk/vue/alert-dialog is 36.16 kB, over its 30.75 kB budget by more than 3%.
+@ui-sdk/vue/alert-dialog (lazy) is 9.18 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/vue/async-options is 0.82 kB, over its 0.72 kB budget by more than 3%.
+@ui-sdk/vue/autocomplete is 49.38 kB, over its 44.13 kB budget by more than 3%.
+@ui-sdk/vue/autocomplete (lazy) is 27.90 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/vue/avatar is 15.71 kB, over its 10.11 kB budget by more than 3%.
+@ui-sdk/vue/button is 15.27 kB, over its 9.61 kB budget by more than 3%.
+@ui-sdk/vue/calendar is 27.23 kB, over its 20.31 kB budget by more than 3%.
+@ui-sdk/vue/carousel is 35.26 kB, over its 26.27 kB budget by more than 3%.
+@ui-sdk/vue/checkbox is 24.40 kB, over its 16.54 kB budget by more than 3%.
+@ui-sdk/vue/collapsible is 19.71 kB, over its 13.46 kB budget by more than 3%.
+@ui-sdk/vue/color-picker is 34.58 kB, over its 27.38 kB budget by more than 3%.
+@ui-sdk/vue/combobox is 58.41 kB, over its 51.69 kB budget by more than 3%.
+@ui-sdk/vue/combobox (lazy) is 28.01 kB, over its 13.62 kB budget by more than 3%.
+@ui-sdk/vue/command is 38.40 kB, over its 27.28 kB budget by more than 3%.
+@ui-sdk/vue/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/vue/date is 4.45 kB, over its 3.44 kB budget by more than 3%.
+@ui-sdk/vue/date-picker is 46.51 kB, over its 44.02 kB budget by more than 3%.
+@ui-sdk/vue/date-picker (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/vue/date-input is 26.21 kB, over its 18.67 kB budget by more than 3%.
+@ui-sdk/vue/dialog is 36.65 kB, over its 31.18 kB budget by more than 3%.
+@ui-sdk/vue/dialog (lazy) is 23.15 kB, over its 13.50 kB budget by more than 3%.
+@ui-sdk/vue/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/vue/field is 18.91 kB, over its 12.41 kB budget by more than 3%.
+@ui-sdk/vue/file-input is 22.76 kB, over its 16.47 kB budget by more than 3%.
+@ui-sdk/vue/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/vue/image-cropper is 25.07 kB, over its 18.39 kB budget by more than 3%.
+@ui-sdk/vue/input is 18.93 kB, over its 12.50 kB budget by more than 3%.
+@ui-sdk/vue/label is 15.71 kB, over its 9.82 kB budget by more than 3%.
+@ui-sdk/vue/listbox is 34.63 kB, over its 24.40 kB budget by more than 3%.
+@ui-sdk/vue/tree is 34.49 kB, over its 25.67 kB budget by more than 3%.
+@ui-sdk/vue/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/vue/menu is 51.44 kB, over its 42.23 kB budget by more than 3%.
+@ui-sdk/vue/menu (lazy) is 22.63 kB, over its 13.48 kB budget by more than 3%.
+@ui-sdk/vue/menubar is 18.67 kB, over its 12.48 kB budget by more than 3%.
+@ui-sdk/vue/meter is 15.74 kB, over its 9.92 kB budget by more than 3%.
+@ui-sdk/vue/navigation-menu is 34.52 kB, over its 32.89 kB budget by more than 3%.
+@ui-sdk/vue/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/vue/number is 2.55 kB, over its 2.20 kB budget by more than 3%.
+@ui-sdk/vue/number-input is 27.73 kB, over its 21.30 kB budget by more than 3%.
+@ui-sdk/vue/otp-input is 21.50 kB, over its 15.10 kB budget by more than 3%.
+@ui-sdk/vue/overlays is 48.94 kB, over its 40.48 kB budget by more than 3%.
+@ui-sdk/vue/overlays (lazy) is 7.64 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/vue/pagination is 18.49 kB, over its 12.52 kB budget by more than 3%.
+@ui-sdk/vue/password-input is 19.80 kB, over its 13.63 kB budget by more than 3%.
+@ui-sdk/vue/popover is 34.14 kB, over its 32.90 kB budget by more than 3%.
+@ui-sdk/vue/popover (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/vue/primitive is 11.60 kB, over its 6.78 kB budget by more than 3%.
+@ui-sdk/vue/progress is 15.86 kB, over its 10.03 kB budget by more than 3%.
+@ui-sdk/vue/radio is 24.55 kB, over its 16.44 kB budget by more than 3%.
+@ui-sdk/vue/rating is 24.30 kB, over its 16.67 kB budget by more than 3%.
+@ui-sdk/vue/resizable is 27.50 kB, over its 19.98 kB budget by more than 3%.
+@ui-sdk/vue/scroll-area is 23.90 kB, over its 17.52 kB budget by more than 3%.
+@ui-sdk/vue/segmented-control is 26.34 kB, over its 17.45 kB budget by more than 3%.
+@ui-sdk/vue/select is 55.58 kB, over its 48.55 kB budget by more than 3%.
+@ui-sdk/vue/select (lazy) is 27.95 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/vue/separator is 14.50 kB, over its 8.92 kB budget by more than 3%.
+@ui-sdk/vue/shortcuts is 2.91 kB, over its 2.30 kB budget by more than 3%.
+@ui-sdk/vue/slider is 26.07 kB, over its 18.72 kB budget by more than 3%.
+@ui-sdk/vue/switch is 19.22 kB, over its 12.97 kB budget by more than 3%.
+@ui-sdk/vue/tabs is 27.98 kB, over its 18.24 kB budget by more than 3%.
+@ui-sdk/vue/text-match is 1.29 kB, over its 1.10 kB budget by more than 3%.
+@ui-sdk/vue/agent is 24.30 kB, over its 11.62 kB budget by more than 3%.
+@ui-sdk/vue/observe is 4.13 kB, over its 2.52 kB budget by more than 3%.
+@ui-sdk/vue/history is 5.63 kB, over its 4.02 kB budget by more than 3%.
+@ui-sdk/vue/textarea is 16.92 kB, over its 11.56 kB budget by more than 3%.
+@ui-sdk/vue/time-input is 26.22 kB, over its 18.69 kB budget by more than 3%.
+@ui-sdk/vue/timeline is 21.67 kB, over its 13.94 kB budget by more than 3%.
+@ui-sdk/vue/toast is 32.27 kB, over its 23.74 kB budget by more than 3%.
+@ui-sdk/vue/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/vue/toggle is 23.12 kB, over its 15.94 kB budget by more than 3%.
+@ui-sdk/vue/token-input is 27.45 kB, over its 22.11 kB budget by more than 3%.
+@ui-sdk/vue/toolbar is 21.32 kB, over its 14.28 kB budget by more than 3%.
+@ui-sdk/vue/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/vue/trigger-menu is 54.24 kB, over its 44.30 kB budget by more than 3%.
+@ui-sdk/vue/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/vue/waterfall is 26.13 kB, over its 18.75 kB budget by more than 3%.
+@ui-sdk/vue (perf pages) is 121.17 kB, over its 103.27 kB budget by more than 3%.
+@ui-sdk/vue (perf pages) (lazy) is 21.02 kB, over its 13.08 kB budget by more than 3%.
+@ui-sdk/solid/alert-dialog (lazy) is 9.18 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/solid/autocomplete (lazy) is 27.90 kB, over its 13.93 kB budget by more than 3%.
+@ui-sdk/solid/combobox (lazy) is 28.01 kB, over its 13.98 kB budget by more than 3%.
+@ui-sdk/solid/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/solid/date is 4.47 kB, over its 3.96 kB budget by more than 3%.
+@ui-sdk/solid/date-picker (lazy) is 29.13 kB, over its 13.92 kB budget by more than 3%.
+@ui-sdk/solid/dialog (lazy) is 23.14 kB, over its 13.84 kB budget by more than 3%.
+@ui-sdk/solid/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/solid/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/solid/menu (lazy) is 22.63 kB, over its 13.84 kB budget by more than 3%.
+@ui-sdk/solid/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/solid/overlays (lazy) is 7.64 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/solid/pagination is 34.40 kB, over its 29.97 kB budget by more than 3%.
+@ui-sdk/solid/popover (lazy) is 29.14 kB, over its 13.93 kB budget by more than 3%.
+@ui-sdk/solid/select (lazy) is 27.95 kB, over its 13.93 kB budget by more than 3%.
+@ui-sdk/solid/shortcuts is 4.48 kB, over its 3.88 kB budget by more than 3%.
+@ui-sdk/solid/text-match is 1.31 kB, over its 1.14 kB budget by more than 3%.
+@ui-sdk/solid/agent is 24.38 kB, over its 13.40 kB budget by more than 3%.
+@ui-sdk/solid/observe is 4.16 kB, over its 2.69 kB budget by more than 3%.
+@ui-sdk/solid/history is 5.68 kB, over its 4.14 kB budget by more than 3%.
+@ui-sdk/solid/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/solid/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/solid/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/solid/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/solid (perf pages) is 128.35 kB, over its 122.94 kB budget by more than 3%.
+@ui-sdk/solid (perf pages) (lazy) is 21.02 kB, over its 13.41 kB budget by more than 3%.
+@ui-sdk/web/accordion is 24.93 kB, over its 18.38 kB budget by more than 3%.
+@ui-sdk/web/alert-dialog is 37.24 kB, over its 31.72 kB budget by more than 3%.
+@ui-sdk/web/alert-dialog (lazy) is 9.17 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/web/autocomplete is 49.92 kB, over its 44.62 kB budget by more than 3%.
+@ui-sdk/web/autocomplete (lazy) is 27.91 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/web/avatar is 18.70 kB, over its 13.61 kB budget by more than 3%.
+@ui-sdk/web/button is 19.49 kB, over its 14.39 kB budget by more than 3%.
+@ui-sdk/web/calendar is 31.89 kB, over its 25.35 kB budget by more than 3%.
+@ui-sdk/web/carousel is 36.28 kB, over its 28.28 kB budget by more than 3%.
+@ui-sdk/web/checkbox is 25.30 kB, over its 18.54 kB budget by more than 3%.
+@ui-sdk/web/collapsible is 22.71 kB, over its 16.27 kB budget by more than 3%.
+@ui-sdk/web/color-picker is 36.79 kB, over its 30.27 kB budget by more than 3%.
+@ui-sdk/web/combobox is 58.13 kB, over its 51.72 kB budget by more than 3%.
+@ui-sdk/web/combobox (lazy) is 28.01 kB, over its 13.62 kB budget by more than 3%.
+@ui-sdk/web/command is 39.28 kB, over its 29.28 kB budget by more than 3%.
+@ui-sdk/web/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/web/date-picker is 48.42 kB, over its 45.60 kB budget by more than 3%.
+@ui-sdk/web/date-picker (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/web/date-input is 29.95 kB, over its 22.78 kB budget by more than 3%.
+@ui-sdk/web/dialog is 37.99 kB, over its 32.22 kB budget by more than 3%.
+@ui-sdk/web/dialog (lazy) is 23.14 kB, over its 13.50 kB budget by more than 3%.
+@ui-sdk/web/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/web/field is 22.84 kB, over its 16.56 kB budget by more than 3%.
+@ui-sdk/web/label is 18.52 kB, over its 13.27 kB budget by more than 3%.
+@ui-sdk/web/file-input is 26.14 kB, over its 20.26 kB budget by more than 3%.
+@ui-sdk/web/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/web/image-cropper is 27.32 kB, over its 21.51 kB budget by more than 3%.
+@ui-sdk/web/input is 21.91 kB, over its 16.59 kB budget by more than 3%.
+@ui-sdk/web/listbox is 35.74 kB, over its 26.67 kB budget by more than 3%.
+@ui-sdk/web/tree is 35.71 kB, over its 28.33 kB budget by more than 3%.
+@ui-sdk/web/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/web/agent is 24.44 kB, over its 11.80 kB budget by more than 3%.
+@ui-sdk/web/observe is 4.35 kB, over its 2.72 kB budget by more than 3%.
+@ui-sdk/web/history is 5.90 kB, over its 4.23 kB budget by more than 3%.
+@ui-sdk/web/menu is 52.45 kB, over its 43.10 kB budget by more than 3%.
+@ui-sdk/web/menu (lazy) is 22.63 kB, over its 13.48 kB budget by more than 3%.
+@ui-sdk/web/menubar is 22.96 kB, over its 16.97 kB budget by more than 3%.
+@ui-sdk/web/meter is 18.80 kB, over its 13.49 kB budget by more than 3%.
+@ui-sdk/web/navigation-menu is 36.45 kB, over its 34.49 kB budget by more than 3%.
+@ui-sdk/web/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/web/number-input is 28.64 kB, over its 21.97 kB budget by more than 3%.
+@ui-sdk/web/otp-input is 23.79 kB, over its 18.08 kB budget by more than 3%.
+@ui-sdk/web/overlays is 49.51 kB, over its 40.95 kB budget by more than 3%.
+@ui-sdk/web/overlays (lazy) is 7.64 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/web/pagination is 21.32 kB, over its 15.91 kB budget by more than 3%.
+@ui-sdk/web/password-input is 22.19 kB, over its 16.64 kB budget by more than 3%.
+@ui-sdk/web/popover is 35.72 kB, over its 34.02 kB budget by more than 3%.
+@ui-sdk/web/popover (lazy) is 29.13 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/web/preferences is 3.01 kB, over its 2.90 kB budget by more than 3%.
+@ui-sdk/web/progress is 18.92 kB, over its 13.60 kB budget by more than 3%.
+@ui-sdk/web/radio is 27.96 kB, over its 20.09 kB budget by more than 3%.
+@ui-sdk/web/rating is 27.95 kB, over its 20.63 kB budget by more than 3%.
+@ui-sdk/web/resizable is 28.99 kB, over its 22.80 kB budget by more than 3%.
+@ui-sdk/web/scroll-area is 25.86 kB, over its 20.36 kB budget by more than 3%.
+@ui-sdk/web/select is 55.08 kB, over its 48.32 kB budget by more than 3%.
+@ui-sdk/web/select (lazy) is 27.95 kB, over its 13.57 kB budget by more than 3%.
+@ui-sdk/web/segmented-control is 28.25 kB, over its 20.01 kB budget by more than 3%.
+@ui-sdk/web/separator is 17.53 kB, over its 12.49 kB budget by more than 3%.
+@ui-sdk/web/slider is 28.54 kB, over its 21.85 kB budget by more than 3%.
+@ui-sdk/web/switch is 21.43 kB, over its 15.79 kB budget by more than 3%.
+@ui-sdk/web/tabs is 29.50 kB, over its 20.97 kB budget by more than 3%.
+@ui-sdk/web/textarea is 21.11 kB, over its 15.88 kB budget by more than 3%.
+@ui-sdk/web/time-input is 29.97 kB, over its 22.78 kB budget by more than 3%.
+@ui-sdk/web/timeline is 23.34 kB, over its 16.51 kB budget by more than 3%.
+@ui-sdk/web/toast is 34.73 kB, over its 26.11 kB budget by more than 3%.
+@ui-sdk/web/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/web/toggle is 25.55 kB, over its 19.01 kB budget by more than 3%.
+@ui-sdk/web/token-input is 29.87 kB, over its 24.03 kB budget by more than 3%.
+@ui-sdk/web/toolbar is 23.78 kB, over its 17.45 kB budget by more than 3%.
+@ui-sdk/web/tooltip is 33.82 kB, over its 32.81 kB budget by more than 3%.
+@ui-sdk/web/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/web/trigger-menu is 54.97 kB, over its 45.35 kB budget by more than 3%.
+@ui-sdk/web/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/web/waterfall is 29.14 kB, over its 22.31 kB budget by more than 3%.
+@ui-sdk/web (perf pages) is 128.84 kB, over its 105.83 kB budget by more than 3%.
+@ui-sdk/web (perf pages) (lazy) is 21.02 kB, over its 13.08 kB budget by more than 3%.
+@ui-sdk/angular/accordion is 20.56 kB, over its 15.84 kB budget by more than 3%.
+@ui-sdk/angular/agent is 24.44 kB, over its 19.73 kB budget by more than 3%.
+@ui-sdk/angular/alert-dialog is 34.32 kB, over its 32.11 kB budget by more than 3%.
+@ui-sdk/angular/alert-dialog (lazy) is 9.18 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/angular/autocomplete (lazy) is 27.91 kB, over its 14.02 kB budget by more than 3%.
+@ui-sdk/angular/avatar is 13.85 kB, over its 10.38 kB budget by more than 3%.
+@ui-sdk/angular/button is 14.77 kB, over its 11.12 kB budget by more than 3%.
+@ui-sdk/angular/calendar is 27.92 kB, over its 23.08 kB budget by more than 3%.
+@ui-sdk/angular/carousel is 32.54 kB, over its 27.44 kB budget by more than 3%.
+@ui-sdk/angular/checkbox is 21.62 kB, over its 16.85 kB budget by more than 3%.
+@ui-sdk/angular/collapsible is 17.97 kB, over its 13.59 kB budget by more than 3%.
+@ui-sdk/angular/color-picker is 32.99 kB, over its 28.27 kB budget by more than 3%.
+@ui-sdk/angular/combobox (lazy) is 28.01 kB, over its 14.08 kB budget by more than 3%.
+@ui-sdk/angular/command is 36.58 kB, over its 29.25 kB budget by more than 3%.
+@ui-sdk/angular/command (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/angular/date is 4.57 kB, over its 4.04 kB budget by more than 3%.
+@ui-sdk/angular/date-input is 26.35 kB, over its 21.44 kB budget by more than 3%.
+@ui-sdk/angular/date-picker (lazy) is 29.13 kB, over its 14.02 kB budget by more than 3%.
+@ui-sdk/angular/dialog is 34.83 kB, over its 32.64 kB budget by more than 3%.
+@ui-sdk/angular/dialog (lazy) is 23.14 kB, over its 13.94 kB budget by more than 3%.
+@ui-sdk/angular/drawer (lazy) is 22.12 kB, over its 0.50 kB budget by more than 3%.
+@ui-sdk/angular/field is 18.68 kB, over its 14.33 kB budget by more than 3%.
+@ui-sdk/angular/file-input is 22.24 kB, over its 17.84 kB budget by more than 3%.
+@ui-sdk/angular/history is 5.90 kB, over its 5.25 kB budget by more than 3%.
+@ui-sdk/angular/hover-card (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/angular/image-cropper is 22.35 kB, over its 18.36 kB budget by more than 3%.
+@ui-sdk/angular/input is 17.15 kB, over its 13.06 kB budget by more than 3%.
+@ui-sdk/angular/label is 13.57 kB, over its 9.89 kB budget by more than 3%.
+@ui-sdk/angular/listbox is 32.51 kB, over its 26.05 kB budget by more than 3%.
+@ui-sdk/angular/menu is 50.42 kB, over its 46.50 kB budget by more than 3%.
+@ui-sdk/angular/menu (lazy) is 22.62 kB, over its 13.93 kB budget by more than 3%.
+@ui-sdk/angular/menubar is 18.20 kB, over its 13.94 kB budget by more than 3%.
+@ui-sdk/angular/meter is 13.89 kB, over its 10.50 kB budget by more than 3%.
+@ui-sdk/angular/navigation-menu (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/angular/number-input is 24.86 kB, over its 20.53 kB budget by more than 3%.
+@ui-sdk/angular/observe is 4.35 kB, over its 3.75 kB budget by more than 3%.
+@ui-sdk/angular/otp-input is 20.28 kB, over its 16.02 kB budget by more than 3%.
+@ui-sdk/angular/overlays is 47.09 kB, over its 42.28 kB budget by more than 3%.
+@ui-sdk/angular/overlays (lazy) is 7.65 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/angular/pagination is 16.54 kB, over its 12.85 kB budget by more than 3%.
+@ui-sdk/angular/password-input is 17.81 kB, over its 13.97 kB budget by more than 3%.
+@ui-sdk/angular/popover (lazy) is 29.13 kB, over its 14.02 kB budget by more than 3%.
+@ui-sdk/angular/primitive is 10.03 kB, over its 6.32 kB budget by more than 3%.
+@ui-sdk/angular/progress is 14.00 kB, over its 10.61 kB budget by more than 3%.
+@ui-sdk/angular/radio is 24.34 kB, over its 18.54 kB budget by more than 3%.
+@ui-sdk/angular/rating is 24.32 kB, over its 18.85 kB budget by more than 3%.
+@ui-sdk/angular/resizable is 24.74 kB, over its 20.25 kB budget by more than 3%.
+@ui-sdk/angular/scroll-area is 20.69 kB, over its 17.03 kB budget by more than 3%.
+@ui-sdk/angular/segmented-control is 24.64 kB, over its 19.06 kB budget by more than 3%.
+@ui-sdk/angular/select (lazy) is 27.95 kB, over its 14.02 kB budget by more than 3%.
+@ui-sdk/angular/separator is 12.42 kB, over its 9.02 kB budget by more than 3%.
+@ui-sdk/angular/shortcuts is 3.01 kB, over its 2.50 kB budget by more than 3%.
+@ui-sdk/angular/slider is 24.90 kB, over its 20.02 kB budget by more than 3%.
+@ui-sdk/angular/switch is 17.53 kB, over its 13.54 kB budget by more than 3%.
+@ui-sdk/angular/tabs is 25.10 kB, over its 19.57 kB budget by more than 3%.
+@ui-sdk/angular/text-match is 1.42 kB, over its 1.25 kB budget by more than 3%.
+@ui-sdk/angular/textarea is 16.89 kB, over its 13.37 kB budget by more than 3%.
+@ui-sdk/angular/time-input is 26.33 kB, over its 21.44 kB budget by more than 3%.
+@ui-sdk/angular/timeline is 18.71 kB, over its 14.23 kB budget by more than 3%.
+@ui-sdk/angular/toast is 31.04 kB, over its 24.07 kB budget by more than 3%.
+@ui-sdk/angular/toast (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/angular/toggle is 21.18 kB, over its 16.51 kB budget by more than 3%.
+@ui-sdk/angular/token-input is 26.26 kB, over its 22.07 kB budget by more than 3%.
+@ui-sdk/angular/toolbar is 19.42 kB, over its 14.95 kB budget by more than 3%.
+@ui-sdk/angular/tooltip (lazy) has no budget. Run `pnpm size --update`.
+@ui-sdk/angular/tree is 32.20 kB, over its 26.73 kB budget by more than 3%.
+@ui-sdk/angular/tree (lazy) is 0.11 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/angular/trigger-menu is 52.17 kB, over its 47.31 kB budget by more than 3%.
+@ui-sdk/angular/trigger-menu (lazy) is 7.88 kB, over its 0.10 kB budget by more than 3%.
+@ui-sdk/angular/waterfall is 24.71 kB, over its 20.08 kB budget by more than 3%.
+@ui-sdk/angular (perf pages) is 116.50 kB, over its 112.23 kB budget by more than 3%.
+@ui-sdk/angular (perf pages) (lazy) is 26.18 kB, over its 13.50 kB budget by more than 3%.
+exit 0

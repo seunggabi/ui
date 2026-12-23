@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/packages/core
+
+Not implemented: Window's scrollBy() method
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's scrollBy() method
+Not implemented: Window's scrollBy() method
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: HTMLFormElement's requestSubmit() method
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's scrollBy() method
+Not implemented: Window's scrollBy() method
+
+ Test Files  396 passed (396)
+      Tests  5789 passed | 15 skipped (5804)
+   Start at  16:44:08
+   Duration  32.20s (tests 60%, environment 27%, transform 7%, import 4%, setup 2%)
+
+    Isolate  396 workers spawned · ~345ms startup each (spawn + environment, per file)
+             at least ~10.17s faster with isolate: false — reuses workers across files instead of one per file
+
+exit 0

@@ -14,6 +14,7 @@ import { applyAttrs } from "../../foundation/kernel/live"
 import type { PrimitiveContext } from "../../foundation/kernel/primitive-types"
 import { trackKeyboard } from "../../foundation/platform/keyboard"
 import {
+  bindEscapeOwner,
   bindPersistentLayer,
   keepOnTop,
   raiseWhenBusy,
@@ -675,7 +676,14 @@ function toastRegionApiBody(
 
   function bindToast(el: HTMLElement, toastId: string) {
     const item = findItem(store.get().items, toastId)
-    const cleanups = [item?.leaving ? () => {} : animateIn(el)]
+    const cleanups = [
+      item?.leaving ? () => {} : animateIn(el),
+      bindEscapeOwner(el, () =>
+        toaster()
+          .toasts()
+          .some((toast) => toast.id === toastId && toast.dismissible !== false)
+      ),
+    ]
     label(toastId)
     writeDuration(toastId, el)
     let bound = true
@@ -693,7 +701,8 @@ function toastRegionApiBody(
           .filter(
             (animation) =>
               "transitionProperty" in animation &&
-              animation.transitionProperty === "height"
+              animation.transitionProperty === "height" &&
+              animation.playState !== "finished"
           ) ?? []
       if (resizing.length) {
         waiting = true

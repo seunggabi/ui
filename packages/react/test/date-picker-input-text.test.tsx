@@ -9,6 +9,11 @@ Element.prototype.getAnimations ??= () => []
 
 let root: Root | undefined
 
+// The input's text is written two timer hops after a reset, so a fixed delay
+// can wake up between them on a busy runner.
+const afterResetSettles = () =>
+  new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
+
 afterEach(async () => {
   await React.act(async () => root?.unmount())
   root = undefined
@@ -81,7 +86,7 @@ test("a form reset keeps a controlled field's text with its value", async () => 
   expect(april).not.toBe(march)
   await React.act(async () => {
     container.querySelector("form")!.reset()
-    await new Promise((resolve) => setTimeout(resolve, 10))
+    await afterResetSettles()
   })
   expect(input.value).toBe(april)
 })
@@ -112,7 +117,7 @@ test("typing the text a form reset replaced reports it again", async () => {
   await enter("04/01/2026")
   await React.act(async () => {
     container.querySelector("form")!.reset()
-    await new Promise((resolve) => setTimeout(resolve, 10))
+    await afterResetSettles()
   })
   expect(input.value).toBe("03/14/2026")
   await enter("04/01/2026")
@@ -140,3 +145,33 @@ test.each([
     expect(form.checkValidity()).toBe(false)
   }
 )
+
+test("text that wasn't a date stays gone when the value comes back to the one it was typed over", async () => {
+  let pick: (date: string) => void = () => {}
+  function Field() {
+    const [value, setValue] = React.useState<string | null>("2026-10-16")
+    pick = setValue
+    return (
+      <DatePicker
+        locale="en-US"
+        value={value}
+        onValueChange={(next) => setValue(next as string | null)}
+      >
+        <DatePickerInput aria-label="Due" />
+      </DatePicker>
+    )
+  }
+  const container = document.body.appendChild(document.createElement("div"))
+  root = createRoot(container)
+  await React.act(async () => root!.render(<Field />))
+  const input = container.querySelector<HTMLInputElement>("input[type=text]")!
+  await React.act(async () => input.focus())
+  await type(input, "02/31/2026")
+  await React.act(async () => input.blur())
+  expect(input.getAttribute("aria-invalid")).toBe("true")
+  await React.act(async () => pick("2026-10-22"))
+  expect(input.value).toBe("10/22/2026")
+  await React.act(async () => pick("2026-10-16"))
+  expect(input.value).toBe("10/16/2026")
+  expect(input.getAttribute("aria-invalid")).not.toBe("true")
+})

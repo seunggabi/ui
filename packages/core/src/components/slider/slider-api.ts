@@ -200,7 +200,7 @@ function sliderApiBody(
 
   const range = () => rangeOf(store.get())
 
-  const values = () => valuesOf(store.get().value)
+  const values = () => valuesOf(change.latest("value"))
 
   // With edge alignment a thumb's center travels a thumb's size less than the
   // track, so presses map onto that span and land under the pointer.
@@ -262,7 +262,7 @@ function sliderApiBody(
     thumb: number | null = null,
     notify = true
   ) {
-    const value = store.get().value
+    const value = change.latest("value")
     if (sameValue(start, value)) {
       return
     }
@@ -324,19 +324,25 @@ function sliderApiBody(
           pressedThumb
         )
         const rtl = isRTL(control)
-        const at = (x: number, y: number) =>
-          valueAt(fractionAlong({ x, y }, rect, { rtl, vertical }), range())
+        const along = (x: number, y: number) =>
+          fractionAlong({ x, y }, rect, { rtl, vertical })
+        // A drag reads past the track's ends, so a thumb grabbed off its
+        // center still reaches them once its offset is taken off.
+        const past = (x: number, y: number) => {
+          const { min, max } = range()
+          return min + along(x, y) * (max - min)
+        }
         // No text selection, and no native focus that would land elsewhere.
         event.preventDefault()
         const focused = api.internal.begin(
-          at(event.clientX, event.clientY),
+          valueAt(along(event.clientX, event.clientY), range()),
           thumb,
           event
         )
         thumbInput(focused)?.focus(pointerFocus)
         drags.start(control, event, {
           onMove: (sample) =>
-            api.internal.move(at(sample.x, sample.y), sample.event),
+            api.internal.move(past(sample.x, sample.y), sample.event),
           onEnd: (end) => api.internal.end(end),
         })
       },
@@ -512,10 +518,11 @@ function sliderApiBody(
       // a native range never clamps a value to stale bounds. Only what
       // changed, since every write is a mutation the page restyles for.
       syncInput(input: HTMLInputElement, index: number) {
-        const { lower, upper } = thumbBounds(values(), index, range())
+        const rendered = valuesOf(store.get().value)
+        const { lower, upper } = thumbBounds(rendered, index, range())
         const min = String(lower)
         const max = String(upper)
-        const value = String(values()[index] ?? store.get().min)
+        const value = String(rendered[index] ?? store.get().min)
         if (input.min !== min) {
           input.min = min
         }

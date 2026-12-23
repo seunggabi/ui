@@ -67,6 +67,9 @@ const components: Record<string, Component> = {
       toasts: "ToastRegionState",
       // Only changes the words of the polite pending announcement. Button's pending examples show it.
       pendingAnnouncement: "ToastRegionOptions",
+      // Turning a pause off doesn't show in a preview. The page describes both under Duration.
+      pauseOnHover: "ToastRegionOptions",
+      pauseOnWindowBlur: "ToastRegionOptions",
     },
   },
   toaster: {
@@ -681,6 +684,13 @@ const components: Record<string, Component> = {
       "StepperState",
       "StepperItemState",
     ],
+    allowed: {
+      // Next and Previous disable themselves from these, which every example shows.
+      hasNext: "StepperState",
+      hasPrevious: "StepperState",
+      // The examples style each status through data-complete and data-current.
+      status: "StepperItemState",
+    },
   },
   timeline: {
     source: "timeline/timeline.ts",

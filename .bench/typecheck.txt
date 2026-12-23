@@ -1,0 +1,39 @@
+
+> ui-sdk@ typecheck /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> node scripts/check-type-imports.mjs && pnpm -r --workspace-concurrency=4 --no-sort typecheck
+
+Scope: 13 of 14 workspace projects
+apps/docs typecheck$ next typegen && node ../../scripts/tsgo.mjs --noEmit
+apps/playground typecheck$ vue-tsc --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings && node ../../scripts/tsgo.mjs --noEmit -p tsconfig.solid.json && ngc -p tsconfig.angular.json --noEmit
+benchmarks/agent typecheck$ vue-tsc --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings
+examples typecheck$ vue-tsc --noEmit -p tsconfig.vue.json && node ../scripts/tsgo.mjs --noEmit -p tsconfig.react.json && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings && node ../scripts/tsgo.mjs --noEmit -p tsconfig.solid.json
+apps/docs typecheck: Generating route types...
+apps/docs typecheck: ✓ Types generated successfully
+apps/docs typecheck: Done
+packages/angular typecheck$ ngc -p tsconfig.test.json --noEmit
+benchmarks/agent typecheck: 1796918370565 START "/Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/benchmarks/agent"
+benchmarks/agent typecheck: 1796918370576 COMPLETED 943 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+benchmarks/agent typecheck: Done
+packages/core typecheck$ node ../../scripts/tsgo.mjs --noEmit && node ../../scripts/tsgo.mjs --noEmit -p tsconfig.test.json
+packages/angular typecheck: Done
+packages/react typecheck$ node ../../scripts/tsgo.mjs --noEmit && node ../../scripts/tsgo.mjs --noEmit -p tsconfig.test.json
+packages/core typecheck: Done
+packages/solid typecheck$ node ../../scripts/tsgo.mjs --noEmit && node ../../scripts/tsgo.mjs --noEmit -p tsconfig.test.json
+packages/react typecheck: Done
+packages/svelte typecheck$ svelte-check --tsconfig ./tsconfig.json --fail-on-warnings
+packages/solid typecheck: Done
+packages/vue typecheck$ vue-tsc --noEmit && vue-tsc --noEmit -p test/types && vue-tsc --noEmit -p nuxt
+packages/svelte typecheck: 1796918396783 START "/Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/packages/svelte"
+packages/svelte typecheck: 1796918396789 COMPLETED 1379 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+apps/playground typecheck: 1796918396797 START "/Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/apps/playground"
+apps/playground typecheck: 1796918396802 COMPLETED 1527 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+packages/svelte typecheck: Done
+packages/web typecheck$ node ../../scripts/tsgo.mjs --noEmit && node ../../scripts/tsgo.mjs --noEmit -p tsconfig.test.json
+examples typecheck: 1796918400644 START "/Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/examples"
+examples typecheck: 1796918400657 COMPLETED 5590 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+packages/web typecheck: Done
+tests typecheck$ node ../scripts/tsgo.mjs --noEmit
+tests typecheck: Done
+packages/vue typecheck: Done
+examples typecheck: Done
+apps/playground typecheck: Done

@@ -982,6 +982,32 @@
     outline: none;
   }
 
+  /* A popup stays where its part is, so without these it would take the text
+     styles of whatever holds it, like a table header's. */
+  :where(
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="trigger-menu-content"],
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="tooltip-content"],
+    [data-slot="date-picker-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="drawer-content"],
+    [data-slot="navigation-menu-viewport"],
+    [data-slot="navigation-menu-content"][popover]
+  ) {
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+  }
+
   :is(
     [data-slot="select-content"],
     [data-slot="combobox-content"],
@@ -3485,19 +3511,12 @@
     }
   }
 
-  /* Shows only after 150ms and stays at least 300ms, so a quick action never flickers. */
-  :where(
-    button[data-slot],
-    [data-slot][role="menuitem"],
-    [data-slot][role="option"]
-  ) {
-    transition: filter 0s linear 0.3s;
-  }
-
+  /* Shows only after 150ms, so a quick action never flickers. A delay on the
+     element itself would also hold back a hover transition of the author's. */
   [data-slot][data-pending] {
     filter: opacity(0.6);
     cursor: progress;
-    transition-delay: 0.15s;
+    transition: filter 0s linear 0.15s;
   }
 
   /* Touch: inputs at 16px stop iOS from zooming on focus, and small targets get a 44px hit area. */
@@ -3556,6 +3575,7 @@
       button[data-slot],
       [data-slot="navigation-menu-link"],
       [data-slot="segmented-control-item"],
+      [data-slot="token-input-token-remove"],
       :is(label, [data-slot="label"]):has(
         > :is([data-slot="checkbox"], [data-slot="radio"], [data-slot="switch"])
       ),

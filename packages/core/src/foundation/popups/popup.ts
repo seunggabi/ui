@@ -765,6 +765,28 @@ function createPopupLayer<
     surface!.exit(el, closed, mode, from, range)
   })
 
+  // A backdrop open before its popup can show, like a drawer's while its
+  // sheet code loads, still closes it when pressed.
+  function pressBeforeShown(backdrop: HTMLElement) {
+    const type = behavior.outsidePress
+    const press = (event: Event) => {
+      if (
+        self.layer ||
+        self.shown ||
+        !store.get().open ||
+        activeLayers().length
+      ) {
+        return
+      }
+      options.close("outside-press", {
+        event,
+        focus: outsidePressFocus({ type, focusable: false, consumed: true }),
+      })
+    }
+    backdrop.addEventListener(type, press)
+    return () => backdrop.removeEventListener(type, press)
+  }
+
   return {
     // Call from the content slot's `bind`. Content kept mounted binds while
     // closed and shows when the popup opens. It waits to be in the document, which
@@ -934,7 +956,9 @@ function createPopupLayer<
     backdrop(backdrop: HTMLElement) {
       if (held) {
         held.push(keepHidden(backdrop))
-        return () => {}
+      }
+      if (held || !self.shown) {
+        return pressBeforeShown(backdrop)
       }
       return surface?.backdrop(backdrop) ?? (() => {})
     },

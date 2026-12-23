@@ -1,0 +1,13 @@
+
+> ui-sdk@ format /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> prettier --check . --log-level warn
+
+[warn] .bench/base-src.json
+[warn] .bench/baseline.json
+[warn] .bench/final-dist.json
+[warn] .bench/measure.mjs
+[warn] .bench/step2.json
+[warn] .bench/step3.json
+[warn] .bench/why.mjs
+[warn] Code style issues found in 7 files. Run Prettier with --write to fix.
+ ELIFECYCLE  Command failed with exit code 1.

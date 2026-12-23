@@ -1,0 +1,14 @@
+app                    entry    lazy   +entry over button
+base                    0.97    0.05 
+button                 13.92    0.50   12.95 (over base)
+button+avatar          16.48    0.50    2.56
+button+input           18.27    0.50    4.35
+button+tooltip         29.36   15.03   15.44
+button+popover         32.62   30.95   18.69
+button+hover-card      28.23   15.45   14.31
+button+select          51.02   29.32   37.10
+button+dialog          34.63   23.91   20.71
+button+tabs            26.80    0.50   12.88
+button+menu            40.99   30.29   27.07
+button+toast           31.45    0.05   17.53
+page                   73.05   27.99   59.12

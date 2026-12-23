@@ -450,14 +450,18 @@ function showPopup<
       selectFilled(target)
     }
     if (self.openedOnPress) {
-      // The pointer can reach an item before the frame, which focuses it.
+      // The pointer can reach an item before the frame, which focuses it, or
+      // open a nested popup rendered elsewhere, which takes focus.
       requestAnimationFrame(() => {
         const active = activeElement()
-        if (
-          !self.shown ||
-          !active ||
-          !composedContains(self.shown.el, active)
-        ) {
+        const trigger = options.trigger()
+        const inside =
+          !!self.shown &&
+          !!active &&
+          !(trigger && composedContains(trigger, active)) &&
+          (composedContains(self.shown.el, active) ||
+            (!!self.layer && layerContains(self.layer, active)))
+        if (!inside) {
           run()
         }
       })
@@ -1238,6 +1242,7 @@ function showPopup<
     options.onOpenChange?.(false, closed)
     self.bound?.config.onClose?.()
     const order = layerCount()
+    const opened = self.layer?.order ?? order
     // Read before the exit, which unbinds content with nothing to animate at once.
     const setting = options.finalFocus?.() ?? "trigger"
     const exiting = [el, ...(self.shown?.backdrop ? [self.shown.backdrop] : [])]
@@ -1302,7 +1307,13 @@ function showPopup<
       // can arrive after them, so a new `finalFocus` is read once they have.
       if (handingOver) {
         queueMicrotask(() => {
-          if (!openedSince(order)) {
+          // A dialog that opened over this one before the close, like a confirm
+          // whose open hid it, keeps the focus it took.
+          const now = activeElement()
+          const above = now && findLayer(now)
+          const covered =
+            !!above && (above.order ?? 0) > opened && !composedContains(el, now)
+          if (!openedSince(order) && !covered) {
             back(options.finalFocus?.() ?? setting)
           }
           handingOver = false

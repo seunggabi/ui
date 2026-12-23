@@ -208,6 +208,27 @@ test.describe("physics", { tag: "@enhancement" }, () => {
   })
 })
 
+test.describe("focus", { tag: "@enhancement" }, () => {
+  test("focusing a scrolling area inside the drawer leaves it where it is", async ({
+    page,
+    open,
+  }) => {
+    await open("drawer", { snap: "1", scroll: "" })
+    await openDrawer(page)
+    await waitForRest(page)
+    const list = page.getByRole("list", { name: "Activity" })
+    await list.evaluate(async (el) => {
+      el.tabIndex = 0
+      el.focus()
+      for (let frame = 0; frame < 20; frame++) {
+        await new Promise(requestAnimationFrame)
+      }
+    })
+    await expect(list).toBeFocused()
+    expect(await list.evaluate((el) => el.scrollTop)).toBe(0)
+  })
+})
+
 // The pointer driver's own hand-off; on a touch screen `"auto"` would pick scroll snap.
 test.describe("touch", { tag: "@enhancement" }, () => {
   test.use({ hasTouch: true })
@@ -268,6 +289,42 @@ test.describe("touch", { tag: "@enhancement" }, () => {
     expect(await list.evaluate((el) => el.scrollTop)).toBe(0)
     await waitForRest(page)
     await expect(drawerDialog(page)).toHaveAttribute("data-snap-point", "1")
+  })
+})
+
+test.describe("pressing", { tag: "@enhancement" }, () => {
+  test("a mouse press on a control at the bottom of the scroll area leaves the area where it is", async ({
+    page,
+    open,
+  }) => {
+    await open("drawer", { snap: "1", scroll: "" })
+    await openDrawer(page)
+    await waitForRest(page)
+    const list = page.getByRole("list", { name: "Activity" })
+    await list.evaluate((el) => {
+      const items = [...el.querySelectorAll("li")]
+      items.forEach((item) => (item.tabIndex = 0))
+      const edge = items[5].getBoundingClientRect()
+      el.style.flex = "none"
+      el.style.height = `${edge.top + edge.height / 2 - el.getBoundingClientRect().top}px`
+    })
+    await waitForRest(page)
+    const point = await list.evaluate((el) => {
+      const edge = el.querySelectorAll("li")[5].getBoundingClientRect()
+      return {
+        x: edge.left + edge.width / 2,
+        y: el.getBoundingClientRect().bottom - 2,
+      }
+    })
+    await page.mouse.move(point.x, point.y)
+    await page.mouse.down()
+    await list.evaluate(async () => {
+      for (let frame = 0; frame < 20; frame++) {
+        await new Promise(requestAnimationFrame)
+      }
+    })
+    expect(await list.evaluate((el) => el.scrollTop)).toBe(0)
+    await page.mouse.up()
   })
 })
 

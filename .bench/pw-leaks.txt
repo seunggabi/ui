@@ -1,0 +1,83 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 4.6s of this 5.2s build (89%).
+[WebServer] 1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+[WebServer]   - plugin @tailwindcss/vite:generate:build transform (30 calls)
+[WebServer] See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+[WebServer] 
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+
+Running 36 tests using 1 worker
+
+[1/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a menu 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[2/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a menu while it's open 50 times leaves nothing behind
+[3/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a menu after it opens and closes once leaves none of its parts alive
+[4/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a select 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[5/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a select while it's open 50 times leaves nothing behind
+[6/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a select after it opens and closes once leaves none of its parts alive
+[7/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a combobox 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[8/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a combobox while it's open 50 times leaves nothing behind
+[9/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a combobox after it opens and closes once leaves none of its parts alive
+[10/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a popover 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[11/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a popover while it's open 50 times leaves nothing behind
+[12/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a popover after it opens and closes once leaves none of its parts alive
+[13/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a dialog 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[14/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a dialog while it's open 50 times leaves nothing behind
+[15/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a dialog after it opens and closes once leaves none of its parts alive
+[16/36] [react] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a tooltip 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[17/36] [react] › specs/leaks.spec.ts:308:5 › leaks › unmounting a tooltip while it's open 50 times leaves nothing behind
+[18/36] [react] › specs/leaks.spec.ts:350:5 › leaks › unmounting a tooltip after it opens and closes once leaves none of its parts alive
+[19/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a menu 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[20/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a menu while it's open 50 times leaves nothing behind
+[21/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a menu after it opens and closes once leaves none of its parts alive
+[22/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a select 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[23/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a select while it's open 50 times leaves nothing behind
+[24/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a select after it opens and closes once leaves none of its parts alive
+[25/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a combobox 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[26/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a combobox while it's open 50 times leaves nothing behind
+[27/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a combobox after it opens and closes once leaves none of its parts alive
+[28/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a popover 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[29/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a popover while it's open 50 times leaves nothing behind
+[30/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a popover after it opens and closes once leaves none of its parts alive
+[31/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a dialog 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[32/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a dialog while it's open 50 times leaves nothing behind
+[33/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a dialog after it opens and closes once leaves none of its parts alive
+[34/36] [vue] › specs/leaks.spec.ts:267:5 › leaks › opening and closing a tooltip 200 times, then mounting and unmounting it 200 times, leaves nothing behind
+[35/36] [vue] › specs/leaks.spec.ts:308:5 › leaks › unmounting a tooltip while it's open 50 times leaves nothing behind
+[36/36] [vue] › specs/leaks.spec.ts:350:5 › leaks › unmounting a tooltip after it opens and closes once leaves none of its parts alive
+  36 passed (5.2m)
+exit 0

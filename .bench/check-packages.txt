@@ -1,0 +1,68 @@
+
+> ui-sdk@ check:packages /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> node scripts/check-packages.mjs --build
+
+
+> ui-sdk@ build /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> pnpm -r --filter "./packages/**" build
+
+Scope: 7 of 14 workspace projects
+packages/core build$ node ../../scripts/build/build-package.mjs
+packages/core build: Done
+packages/angular build$ node ../../scripts/build/build-angular-package.mjs
+packages/react build$ node ../../scripts/build/build-package.mjs --use-client --server primitive.ts --server render-element.ts
+packages/solid build$ node ../../scripts/build/build-package.mjs --solid
+packages/svelte build$ node ../../scripts/build/build-svelte-package.mjs
+packages/angular build: npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "recursive". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "_-registry-k8s-vercel-security-npm--username". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "catalog". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown env config "trust-policy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/angular build: npm warn Unknown global config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "recursive". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "_-registry-k8s-vercel-security-npm--username". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "catalog". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown env config "trust-policy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/svelte build: npm warn Unknown global config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/react build: Done
+packages/vue build$ node ../../scripts/build/build-package.mjs --nuxt
+packages/solid build: Done
+packages/web build$ node ../../scripts/build/build-package.mjs && node ../../scripts/build/browser.mjs
+packages/svelte build: src -> dist
+packages/svelte build: Done
+packages/angular build: Done
+packages/web build: Done
+packages/vue build: Done
+
+> ui-sdk@ docs:packages /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size
+> node scripts/package-docs.mjs
+
+packages/core/docs: 4 files
+packages/react/docs: 74 files
+packages/vue/docs: 74 files
+packages/svelte/docs: 74 files
+packages/solid/docs: 74 files
+packages/web/docs: 75 files
+packages/web: custom-elements.json and html-custom-data.json, 366 elements
+packages/angular/docs: 74 files
+@ui-sdk/angular: 69 entries, 1 consumer. 0 errors.
+@ui-sdk/core: 68 entries, 1 consumer. 0 errors.
+@ui-sdk/react: 68 entries, 1 consumer. 0 errors.
+@ui-sdk/solid: 69 entries, 1 consumer. 0 errors.
+@ui-sdk/svelte: 69 entries. 0 errors.
+@ui-sdk/vue: 70 entries. 0 errors.
+@ui-sdk/web: 61 entries, 2 consumers. 0 errors.
+
+Every packed entry typechecks, every relative import names a file, and every core, React and Vue entry imports in Node.
+exit 0

@@ -1,0 +1,565 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 10.0s of this 11.8s build (85%).
+[WebServer] 1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+[WebServer]   - plugin @tailwindcss/vite:generate:build transform (30 calls)
+[WebServer] See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+[WebServer] 
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./angular-plugin" without a file extension (vite.config.ts:7:33). Add the file extension
+[WebServer]   - import "./ssr-plugin" without a file extension (vite.config.ts:8:29). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+
+Running 407 tests using 7 workers
+
+[1/407] [vue] › specs/dialog.a11y.spec.ts:27:1 › no axe violations while open
+[2/407] [vue] › specs/dialog.a11y.spec.ts:79:1 › the alert dialog is named by its title and described by its message
+[3/407] [vue] › specs/dialog.a11y.spec.ts:22:1 › no axe violations while closed
+[4/407] [vue] › specs/dialog.a11y.spec.ts:57:1 › no axe violations while the alert dialog is open
+[5/407] [vue] › specs/dialog.a11y.spec.ts:47:1 › no axe violations while open without modality
+[6/407] [vue] › specs/dialog.a11y.spec.ts:34:1 › no axe violations while a nested dialog is open
+[7/407] [vue] › specs/dialog.a11y.spec.ts:67:1 › the dialog is named by its title and described by its description
+[8/407] [vue] › specs/dialog.a11y.spec.ts:92:3 › enhancements › a modal dialog is marked modal for assistive technology, and a non-modal one isn't @enhancement
+[9/407] [vue] › specs/dialog.a11y.spec.ts:104:3 › enhancements › the alert dialog is marked modal for assistive technology @enhancement
+[10/407] [vue] › specs/dialog.a11y.spec.ts:113:3 › enhancements › the trigger of a modal dialog has no aria-expanded, which would read as collapsed @enhancement
+[11/407] [vue] › specs/dialog.a11y.spec.ts:125:3 › enhancements › without a title, the dialog is named after its trigger even though the trigger is inert @enhancement
+[12/407] [vue] › specs/dialog.a11y.spec.ts:137:1 › the trigger of a non-modal dialog says whether it's expanded
+[13/407] [vue] › specs/dialog.a11y.spec.ts:147:1 › the trigger of a dialog that only traps focus says whether it's expanded
+[14/407] [vue] › specs/dialog.a11y.spec.ts:157:1 › aria-describedby is absent when no description is rendered
+[15/407] [vue] › specs/dialog.a11y.spec.ts:170:1 › accessibility tree
+[16/407] [vue] › specs/dialog.a11y.spec.ts:184:1 › alert dialog accessibility tree
+[17/407] [vue] › specs/dialog.a11y.spec.ts:196:1 › checkPattern finds no problems with the dialog pattern
+[18/407] [vue] › specs/dialog.a11y.spec.ts:206:1 › checkPattern finds no problems with the alert dialog pattern
+[19/407] [vue] › specs/dialog.enhancements.spec.ts:38:5 › Escape that closes exactly one thing › Escape while an input method is composing text keeps the dialog open @enhancement
+[20/407] [vue] › specs/dialog.enhancements.spec.ts:51:5 › Escape that closes exactly one thing › Escape closes a non-modal dialog only while focus is inside it @enhancement
+[21/407] [vue] › specs/dialog.enhancements.spec.ts:72:5 › focus that always lands somewhere useful › closing returns focus to the trigger before the exit animation finishes @enhancement
+[22/407] [vue] › specs/dialog.enhancements.spec.ts:97:5 › focus that always lands somewhere useful › closing after the trigger is gone moves focus to the element after where it was @enhancement
+[23/407] [vue] › specs/dialog.enhancements.spec.ts:112:5 › focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex @enhancement
+[24/407] [vue] › specs/dialog.enhancements.spec.ts:132:5 › focus that always lands somewhere useful › a dialog open from the start moves focus inside @enhancement
+[25/407] [vue] › specs/dialog.enhancements.spec.ts:143:5 › focus that always lands somewhere useful › with initial focus on the content, the dialog itself takes focus @enhancement
+[26/407] [vue] › specs/dialog.enhancements.spec.ts:158:5 › the outside is inert, except what must stay live › the page outside is inert while open and restored exactly after @enhancement
+[27/407] [vue] › specs/dialog.enhancements.spec.ts:185:5 › the outside is inert, except what must stay live › a live region outside the dialog keeps announcing while it's open @enhancement
+[28/407] [vue] › specs/dialog.enhancements.spec.ts:198:5 › the outside is inert, except what must stay live › page content moved into the open dialog can be used, and keeps the page's own inert @enhancement
+[29/407] [vue] › specs/dialog.enhancements.spec.ts:243:5 › non-modal dialogs that behave like the APG › Tab leaves a non-modal dialog and the dialog stays open @enhancement
+[30/407] [vue] › specs/dialog.enhancements.spec.ts:260:5 › non-modal dialogs that behave like the APG › a non-modal dialog stays open when the page is clicked @enhancement
+[31/407] [vue] › specs/dialog.enhancements.spec.ts:275:3 › nested and stacked › a dialog opened inside a dialog marks both, for styling @enhancement
+[32/407] [vue] › specs/dialog.enhancements.spec.ts:301:3 › nested and stacked › closing the parent closes the nested dialog with reason parent-close @enhancement
+[33/407] [vue] › specs/dialog.enhancements.spec.ts:319:3 › opening from anywhere › a controller opens the dialog, moves focus in, and resolves with how it closed @enhancement
+[34/407] [vue] › specs/dialog.enhancements.spec.ts:340:3 › opening from anywhere › aborting the signal closes the dialog, and the promise resolves once @enhancement
+[35/407] [vue] › specs/dialog.enhancements.spec.ts:361:3 › opening from anywhere › a pending open() resolves with reason unmount when the dialog leaves the page @enhancement
+[36/407] [vue] › specs/dialog.enhancements.spec.ts:396:3 › opening from anywhere › a form with method dialog closes the dialog and reports the submitter's value @enhancement
+[37/407] [vue] › specs/dialog.enhancements.spec.ts:408:3 › opening from anywhere › a confirm helper resolves true for the action and false otherwise @enhancement
+[38/407] [vue] › specs/dialog.enhancements.spec.ts:433:3 › opening from anywhere › a confirm opened from inside a modal dialog takes focus and stays usable @enhancement
+[39/407] [vue] › specs/dialog.enhancements.spec.ts:456:3 › opening from anywhere › a confirm opened over a modal dialog with nothing focused stays usable @enhancement
+[40/407] [vue] › specs/dialog.enhancements.spec.ts:480:3 › opening from anywhere › a confirm opened as a modal dialog shows, before the page freezes, stays usable @enhancement
+[41/407] [vue] › specs/dialog.enhancements.spec.ts:523:3 › opening from anywhere › closing reports why, for every way a dialog closes @enhancement
+[42/407] [vue] › specs/dialog.enhancements.spec.ts:553:3 › shortcuts › a trigger connected through a controller shows its shortcut in a Shortcut part, and binds it @enhancement
+[43/407] [vue] › specs/dialog.enhancements.spec.ts:573:3 › web components › the open property and attribute open and close the dialog @enhancement
+[44/407] [vue] › specs/dialog.kitchen-sink.spec.ts:6:1 › every kitchen sink variant opens and closes
+[45/407] [vue] › specs/dialog.patterns.spec.ts:42:3 › opening a dialog from a menu item › choosing the item closes the menu and moves focus into the dialog
+[46/407] [vue] › specs/dialog.patterns.spec.ts:52:3 › opening a dialog from a menu item › choosing the item with the keyboard moves focus into the dialog
+[47/407] [vue] › specs/dialog.patterns.spec.ts:69:5 › the page and focus around a dialog opened from a menu item › the page around the dialog is inert, the menu's trigger included @enhancement
+[48/407] [vue] › specs/dialog.patterns.spec.ts:80:5 › the page and focus around a dialog opened from a menu item › closing the dialog returns focus to the menu's trigger @enhancement
+[49/407] [vue] › specs/dialog.patterns.spec.ts:95:5 › the page and focus around a dialog opened from a menu item › a dialog the item opens through its open prop returns focus to the menu's trigger @enhancement
+[50/407] [vue] › specs/dialog.patterns.spec.ts:123:3 › shortcuts › a trigger's shortcut opens the dialog @enhancement
+[51/407] [vue] › specs/dialog.patterns.spec.ts:130:3 › shortcuts › the trigger advertises its shortcut, and shows it to sighted users only @enhancement
+[52/407] [vue] › specs/dialog.patterns.spec.ts:142:3 › shortcuts › a modal dialog pauses the page's shortcuts and keeps its own @enhancement
+[53/407] [vue] › specs/dialog.patterns.spec.ts:159:3 › shortcuts › a dialog's own shortcut doesn't run while the dialog is closed @enhancement
+[54/407] [vue] › specs/dialog.patterns.spec.ts:172:3 › shortcuts › menu and popover triggers take shortcuts too @enhancement
+[55/407] [vue] › specs/dialog.patterns.spec.ts:193:3 › shortcuts › plain keys typed in a text field are text, and modifier shortcuts still run @enhancement
+[56/407] [vue] › specs/dialog.patterns.spec.ts:203:3 › shortcuts › a plain-key shortcut runs outside text fields @enhancement
+[57/407] [vue] › specs/dialog.patterns.spec.ts:211:3 › a dirty form › refuses Escape and outside presses, and reports each attempt @enhancement
+[58/407] [vue] › specs/dialog.patterns.spec.ts:234:3 › a dirty form › a clean form closes on Escape @enhancement
+[59/407] [vue] › specs/dialog.patterns.spec.ts:243:3 › persistent elements › stay usable while a modal dialog is open, and pressing them keeps it open @enhancement
+[60/407] [vue] › specs/dialog.patterns.spec.ts:298:3 › overlays from other code › a modal dialog covers them @enhancement
+[61/407] [vue] › specs/dialog.patterns.spec.ts:305:3 › overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable @enhancement
+[62/407] [vue] › specs/dialog.patterns.spec.ts:319:3 › a menu item that asks first › Escape closes the alert dialog it opened before focus reaches it, and the menu waits for the answer @enhancement
+[63/407] [vue] › specs/dialog.patterns.spec.ts:379:3 › async actions › keep the alert dialog open and pending, then close with reason action @enhancement
+[64/407] [vue] › specs/dialog.patterns.spec.ts:408:3 › async actions › a failed action keeps the alert dialog open and stops pending @enhancement
+[65/407] [vue] › specs/dialog.patterns.spec.ts:433:5 › popups inside a portaled popover › a menu and a dialog inside it render into the popover's container @enhancement
+[66/407] [vue] › specs/dialog.patterns.spec.ts:464:3 › Android's back gesture › closes the topmost dialog with reason back @enhancement
+[67/407] [vue] › specs/dialog.payload.spec.ts:17:1 › opening reports the trigger's payload, and the content shows it
+  1) [vue] › specs/dialog.patterns.spec.ts:319:3 › a menu item that asks first › Escape closes the alert dialog it opened before focus reaches it, and the menu waits for the answer @enhancement 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 1
+
+      Array [
+        "draft:true:trigger-press",
+        "discard:true:imperative",
+    -   "discard:false:escape-key",
+    -   "draft:false:item-press",
+    +   "draft:false:escape-key",
+      ]
+
+      367 |       .toBe("menuitem")
+      368 |     await expect(alert).toHaveCount(0)
+    > 369 |     expect(await changes(page)).toEqual([
+          |                                 ^
+      370 |       "draft:true:trigger-press",
+      371 |       "discard:true:imperative",
+      372 |       "discard:false:escape-key",
+        at /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/tests/specs/dialog.patterns.spec.ts:369:33
+
+    Error Context: test-results/dialog.patterns-a-menu-ite-35f91-e-menu-waits-for-the-answer-vue/error-context.md
+
+
+[68/407] [vue] › specs/dialog.render.spec.ts:15:3 › custom rendering › a title rendered as another heading still names the dialog
+[69/407] [vue] › specs/dialog.render.spec.ts:25:3 › custom rendering › a description rendered as another element still describes the dialog
+[70/407] [vue] › specs/dialog.render.spec.ts:34:3 › custom rendering › a close button rendered as a link follows it, closes the dialog and returns focus
+[71/407] [vue] › specs/dialog.render.spec.ts:47:3 › custom rendering › a backdrop rendered as another element still closes the dialog when pressed
+[72/407] [vue] › specs/dialog.payload.spec.ts:28:1 › pressing another trigger hands the open dialog over with its payload, without reopening it
+[73/407] [vue] › specs/dialog.render.spec.ts:56:3 › custom rendering › render functions receive the part's state
+[74/407] [vue] › specs/dialog.render.spec.ts:69:3 › custom rendering › class names follow the part's state
+[75/407] [vue] › specs/dialog.rtl.spec.ts:12:1 › the dialog opens, traps Tab and closes in a right-to-left layout
+[76/407] [vue] › specs/dialog.rtl.spec.ts:30:1 › pressing the backdrop closes the dialog in a right-to-left layout
+[77/407] [vue] › specs/dialog.spec.ts:79:3 › trigger › advertises a dialog
+[78/407] [vue] › specs/dialog.spec.ts:83:3 › trigger › click opens the dialog
+[79/407] [vue] › specs/dialog.spec.ts:89:5 › trigger › Enter opens the dialog
+[80/407] [vue] › specs/dialog.spec.ts:89:5 › trigger › Space opens the dialog
+[81/407] [vue] › specs/dialog.spec.ts:100:3 › focus › opening moves focus to the first focusable element
+[82/407] [vue] › specs/dialog.spec.ts:107:3 › focus › each time focus moves in, the dialog is named by its title and described by its description
+[83/407] [vue] › specs/dialog.spec.ts:121:3 › focus › Tab moves through the dialog in order
+[84/407] [vue] › specs/dialog.spec.ts:129:3 › focus › Tab from the last element wraps to the first
+[85/407] [vue] › specs/dialog.spec.ts:140:3 › focus › Tab keeps focus inside where the browser's Tab skips the buttons
+[86/407] [vue] › specs/dialog.spec.ts:148:3 › focus › Shift+Tab from the first element wraps to the last
+[87/407] [vue] › specs/dialog.spec.ts:161:5 › focus › Tab from inside an iframe that is the last element wraps around the dialog
+[88/407] [vue] › specs/dialog.spec.ts:161:5 › focus › Shift+Tab from inside an iframe that is the first element wraps around the dialog
+[89/407] [vue] › specs/dialog.spec.ts:185:3 › focus › Shift+Tab from the first element wraps to the checked radio of a group outside a form
+[90/407] [vue] › specs/dialog.spec.ts:200:3 › focus › Tab reaches radios whose group's checked radio is behind the dialog
+[91/407] [vue] › specs/dialog.spec.ts:230:3 › focus › Tab visits a positive tabindex first, like the browser
+[92/407] [vue] › specs/dialog.spec.ts:248:3 › focus › a positive tabindex keeps Tab inside a dialog that leaves the page usable
+[93/407] [vue] › specs/dialog.spec.ts:268:3 › focus › a positive tabindex slotted into a custom element keeps its host's place
+[94/407] [vue] › specs/dialog.spec.ts:287:3 › focus › with a positive tabindex in the dialog, Tab still moves through a shadow root and slots
+[95/407] [vue] › specs/dialog.spec.ts:322:3 › focus › with a positive tabindex in the dialog, Tab from a focused element outside the tab order goes to the next stop
+[96/407] [vue] › specs/dialog.spec.ts:341:3 › focus › Tab from a custom element with a positive tabindex enters its shadow root
+[97/407] [vue] › specs/dialog.spec.ts:364:3 › focus › Tab from a last control inside a shadow root wraps to the first, and Shift+Tab comes back to it
+[98/407] [vue] › specs/dialog.spec.ts:384:3 › focus › Tab wraps past a shadow root that Tab skips, under an inert or tabindex -1 host
+[99/407] [vue] › specs/dialog.spec.ts:407:3 › focus › Tab wraps from the last stop of a shadow root that orders a positive tabindex first
+[100/407] [vue] › specs/dialog.spec.ts:429:3 › focus › opening focuses the first field even when a later one has a positive tabindex
+[101/407] [vue] › specs/dialog.spec.ts:446:3 › focus › Escape closes the dialog and returns focus to the trigger
+[102/407] [vue] › specs/dialog.spec.ts:455:3 › focus › an ancestor hears Escape already handled
+[103/407] [vue] › specs/dialog.spec.ts:472:3 › focus › Escape after a click returns focus to the trigger
+[104/407] [vue] › specs/dialog.spec.ts:482:3 › focus › the close button closes the dialog and returns focus to the trigger
+[105/407] [vue] › specs/dialog.spec.ts:492:3 › focus › a virtual click from a screen reader moves focus into the dialog
+[106/407] [vue] › specs/dialog.spec.ts:499:3 › focus › a touch press focuses the dialog itself, so no on-screen keyboard appears
+[107/407] [vue] › specs/dialog.spec.ts:518:3 › focus › a touch press focuses the element initialFocus names
+[108/407] [vue] › specs/dialog.spec.ts:539:3 › focus › pressing a button inside keeps the dialog open
+[109/407] [vue] › specs/dialog.spec.ts:549:3 › dismissal › pressing the backdrop closes the dialog
+[110/407] [vue] › specs/dialog.spec.ts:556:3 › dismissal › pressing the backdrop returns focus to the trigger
+[111/407] [vue] › specs/dialog.spec.ts:565:3 › dismissal › after pressing the backdrop, Space on the trigger opens it again
+[112/407] [vue] › specs/dialog.spec.ts:576:3 › dismissal › clicking inside the dialog keeps it open
+[113/407] [vue] › specs/dialog.spec.ts:582:3 › dismissal › an outside press doesn't reach the page
+[114/407] [vue] › specs/dialog.spec.ts:597:3 › presses › selecting text in a field and releasing over the backdrop keeps the dialog open
+[115/407] [vue] › specs/dialog.spec.ts:613:3 › presses › pressing the backdrop and releasing inside the dialog keeps it open
+[116/407] [vue] › specs/dialog.spec.ts:631:3 › presses › a right click on the backdrop keeps the dialog open
+[117/407] [vue] › specs/dialog.spec.ts:642:3 › presses › a dialog styled only with ::backdrop closes when the backdrop is pressed
+[118/407] [vue] › specs/dialog.spec.ts:653:3 › presses › with closeOnOutsidePress false, pressing the backdrop keeps the dialog open
+[119/407] [vue] › specs/dialog.spec.ts:666:3 › presses › pressing a nested dialog's backdrop closes only the nested dialog
+[120/407] [vue] › specs/dialog.spec.ts:680:3 › presses › while a dialog a backdrop press closed animates out, the next press there doesn't reach the page
+[121/407] [vue] › specs/dialog.spec.ts:711:3 › presses › while a dialog closed with Escape animates out, a press on its backdrop reaches the page
+[122/407] [vue] › specs/dialog.spec.ts:742:3 › presses › Escape right after opening a nested dialog closes only the nested one
+[123/407] [vue] › specs/dialog.spec.ts:757:3 › modal › Tab never leaves the dialog
+[124/407] [vue] › specs/dialog.spec.ts:771:3 › modal › the page doesn't scroll while the dialog is open
+[125/407] [vue] › specs/dialog.spec.ts:799:3 › modal › the rest of the page is hidden from assistive technology
+[126/407] [vue] › specs/dialog.spec.ts:815:3 › modal › with modal false, the page stays usable
+[127/407] [vue] › specs/dialog.spec.ts:834:3 › nested dialogs › Escape closes only the nested dialog and returns focus to its trigger
+[128/407] [vue] › specs/dialog.spec.ts:843:3 › nested dialogs › the nested dialog's close button closes only it
+[129/407] [vue] › specs/dialog.spec.ts:849:3 › nested dialogs › the outer dialog's open change hears only the outer dialog
+[130/407] [vue] › specs/dialog.spec.ts:863:3 › nested dialogs › Tab stays inside the nested dialog
+[131/407] [vue] › specs/dialog.spec.ts:869:3 › nested dialogs › a second Escape closes the outer dialog
+[132/407] [vue] › specs/dialog.spec.ts:901:3 › a nested dialog mounted open with its parent opens above it
+[133/407] [vue] › specs/dialog.spec.ts:901:3 › a nested dialog mounted open with its parent opens above it, without a trigger
+[134/407] [vue] › specs/dialog.spec.ts:901:3 › a nested dialog mounted open with its parent opens above it, without a trigger, in a container
+[135/407] [vue] › specs/dialog.spec.ts:901:3 › a nested dialog mounted open with its parent opens above it, without a trigger, inside a parent in a container
+[136/407] [vue] › specs/dialog.spec.ts:901:3 › a nested dialog mounted open with its parent opens above it, without a trigger, both in a container
+[137/407] [vue] › specs/dialog.spec.ts:933:3 › alert dialog › opens with focus on the least destructive action
+[138/407] [vue] › specs/dialog.spec.ts:939:3 › alert dialog › is described by its message
+[139/407] [vue] › specs/dialog.spec.ts:946:3 › alert dialog › an outside press keeps it open
+[140/407] [vue] › specs/dialog.spec.ts:954:3 › alert dialog › Escape closes it and returns focus to the trigger
+[141/407] [vue] › specs/dialog.spec.ts:965:3 › alert dialog › Tab cycles between its actions
+[142/407] [vue] › specs/dialog.spec.ts:976:3 › alert dialog › the action reports and closes
+[143/407] [vue] › specs/dialog.spec.ts:986:3 › animation › the dialog and its backdrop animate in from their starting style
+[144/407] [vue] › specs/dialog.spec.ts:1005:3 › animation › an alert dialog animates in from its starting style
+[145/407] [vue] › specs/dialog.spec.ts:1016:3 › animation › reopened while it animates out, it takes focus and hides the page again
+[146/407] [vue] › specs/dialog.spec.ts:1040:3 › animation › the dialog and its backdrop stay mounted while they animate out
+[147/407] [vue] › specs/dialog.spec.ts:1067:3 › animation › the dialog and its backdrop keep data-ending-style until they unmount
+[148/407] [vue] › specs/dialog.spec.ts:1127:3 › animation › exit keyframes keyed on data-closed play before the dialog unmounts
+[149/407] [vue] › specs/dialog.spec.ts:1157:3 › animation › a dialog closed without animation unmounts
+[150/407] [vue] › specs/dialog.spec.ts:1167:3 › top layer › dialogs render into their container
+[151/407] [vue] › specs/dialog.spec.ts:1181:1 › inline content and its backdrop stay where they render
+[152/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (remove)
+[153/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (disable)
+[154/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (hide)
+[155/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (invisible)
+[156/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (shadow)
+[157/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (inert-host)
+[158/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (closed-class)
+[159/407] [vue] › specs/dialog.spec.ts:1213:3 › focus stays in the dialog when its focused element can't keep it (closed-data)
+[160/407] [vue] › specs/dialog.sr.spec.ts:32:1 › announcements while using the dialog with a keyboard @enhancement
+[161/407] [vue] › specs/dialog.sr.spec.ts:66:1 › announcements while using the alert dialog with a keyboard
+[162/407] [vue] › specs/dialog.viewport.spec.ts:35:1 › the viewport goes into the top layer with the dialog in it
+[163/407] [vue] › specs/dialog.viewport.spec.ts:52:1 › the viewport covers the page and scrolls a dialog taller than it, and the page stays where it was
+[164/407] [vue] › specs/dialog.viewport.spec.ts:73:1 › a press on the viewport outside the dialog closes it as an outside press, and focus returns to the trigger
+[165/407] [vue] › specs/dialog.viewport.spec.ts:89:1 › a press inside the dialog keeps it open
+[166/407] [vue] › specs/dialog.viewport.spec.ts:99:1 › with closeOnOutsidePress false, a press on the viewport keeps it open
+[167/407] [vue] › specs/dialog.viewport.spec.ts:111:1 › Tab stays inside the dialog, and Escape closes it
+[168/407] [vue] › specs/dialog.viewport.spec.ts:129:1 › a dialog nested in the content goes into the top layer itself, above the viewport
+[169/407] [vue] › specs/dialog.viewport.spec.ts:146:1 › kept mounted, the viewport stays in the page with its content, hidden, while the dialog is closed
+[170/407] [vue] › specs/dialog.viewport.spec.ts:162:1 › a dialog open from the start shows in its viewport
+[171/407] [vue] › specs/dialog.viewport.spec.ts:171:1 › a dialog open in server HTML hydrates in its viewport without mismatches
+  2) [vue] › specs/dialog.enhancements.spec.ts:523:3 › opening from anywhere › closing reports why, for every way a dialog closes @enhancement 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Edit profile' })
+        - locator resolved to <button data-open="" type="button" aria-haspopup="dialog" id="ui-sdk-v-0-trigger" data-slot="dialog-trigger" aria-controls="ui-sdk-v-0-content">Edit profile</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div data-open="" popover="manual" role="presentation" data-starting-style="" class="dialog-backdrop" data-slot="dialog-backdrop"></div> intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div data-open="" popover="manual" role="presentation" class="dialog-backdrop" data-slot="dialog-backdrop"></div> intercepts pointer events
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div data-open="" popover="manual" role="presentation" class="dialog-backdrop" data-slot="dialog-backdrop"></div> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div data-open="" popover="manual" role="presentation" class="dialog-backdrop" data-slot="dialog-backdrop"></div> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      528 |     await trigger(page).click()
+      529 |     await page.keyboard.press("Escape")
+    > 530 |     await trigger(page).click()
+          |                         ^
+      531 |     await page.mouse.click(5, 5)
+      532 |     await trigger(page).click()
+      533 |     await page.getByRole("button", { name: "Close" }).click()
+        at /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/tests/specs/dialog.enhancements.spec.ts:530:25
+
+    Error Context: test-results/dialog.enhancements-openin-28305-r-every-way-a-dialog-closes-vue/error-context.md
+
+
+[172/407] [vue] › specs/dialog.viewport.spec.ts:203:1 › a sheet in a container, which makes its own viewport there, warns about nothing
+[173/407] [vue] › specs/dialog.viewport.spec.ts:227:1 › an element between the viewport and the dialog stays between them
+[174/407] [vue] › specs/dialog.viewport.spec.ts:188:1 › presented as a sheet, the dialog rises in the viewport the app placed
+[175/407] [vue] › specs/dialog.viewport.spec.ts:240:1 › presented as a sheet behind such an element, the dialog rises in the same viewport
+[176/407] [vue] › specs/dialog.viewport.spec.ts:251:1 › in a container, the viewport moves there with such an element and the dialog still in it
+[177/407] [vue] › specs/hover-card.a11y.spec.ts:17:1 › no axe violations while closed
+[178/407] [vue] › specs/hover-card.a11y.spec.ts:22:1 › no axe violations while open
+[179/407] [vue] › specs/hover-card.a11y.spec.ts:29:1 › the trigger stays a plain link
+[180/407] [vue] › specs/hover-card.a11y.spec.ts:36:1 › accessibility tree
+[181/407] [vue] › specs/hover-card.enhancements.spec.ts:20:3 › enhancements › Tab from the link moves into the open card @enhancement
+[182/407] [vue] › specs/hover-card.enhancements.spec.ts:29:3 › enhancements › Shift+Tab from the card returns to the link @enhancement
+[183/407] [vue] › specs/hover-card.enhancements.spec.ts:39:3 › enhancements › Tab out of the card moves on past the link and closes it @enhancement
+  3) [vue] › specs/dialog.spec.ts:1067:3 › animation › the dialog and its backdrop keep data-ending-style until they unmount 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "removed while exiting",
+    -   "removed while exiting",
+    +   "shown or exiting",
+    +   "shown or exiting",
+      ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      1122 |         })
+      1123 |       )
+    > 1124 |       .toEqual([expected, expected])
+           |        ^
+      1125 |   })
+      1126 |
+      1127 |   test("exit keyframes keyed on data-closed play before the dialog unmounts", async ({
+        at /Users/benjamincanac/GitHub/vercel-labs/ui/.claude/worktrees/bundle-size/tests/specs/dialog.spec.ts:1124:8
+
+    Error Context: test-results/dialog-animation-the-dialo-07823-ng-style-until-they-unmount-vue/error-context.md
+
+
+[184/407] [vue] › specs/hover-card.enhancements.spec.ts:67:3 › enhancements › the card stays open while focus is in it, even when the pointer leaves @enhancement
+[185/407] [vue] › specs/hover-card.kitchen-sink.spec.ts:27:1 › every kitchen sink variant opens
+[186/407] [vue] › specs/hover-card.render.spec.ts:15:3 › custom rendering › content rendered as a section keeps its own role
+[187/407] [vue] › specs/hover-card.render.spec.ts:20:3 › custom rendering › render functions receive the part's state
+[188/407] [vue] › specs/hover-card.enhancements.spec.ts:53:3 › enhancements › Escape inside the card closes it and returns focus to the link @enhancement
+[189/407] [vue] › specs/hover-card.render.spec.ts:33:3 › custom rendering › class names follow the part's state
+[190/407] [vue] › specs/hover-card.rtl.spec.ts:8:1 › with align start, the card lines up with the link's right edge
+[191/407] [vue] › specs/hover-card.spec.ts:34:3 › pointer › resting the pointer on the link opens the card
+[192/407] [vue] › specs/hover-card.spec.ts:39:3 › pointer › the card waits for its delay before opening
+[193/407] [vue] › specs/hover-card.spec.ts:50:3 › pointer › moving the pointer away closes the card after its close delay
+[194/407] [vue] › specs/hover-card.spec.ts:63:3 › pointer › moving the pointer into the card keeps it open
+[195/407] [vue] › specs/hover-card.spec.ts:72:3 › pointer › opening on hover leaves focus where it was
+[196/407] [vue] › specs/hover-card.spec.ts:79:3 › pointer › clicking the link follows it
+[197/407] [vue] › specs/hover-card.spec.ts:86:3 › keyboard › keyboard focus on the link opens the card after the delay
+[198/407] [vue] › specs/hover-card.spec.ts:97:3 › keyboard › keyboard focus on a link the pointer opened keeps the card open when the pointer leaves
+[199/407] [vue] › specs/hover-card.spec.ts:111:3 › keyboard › Escape closes the card and leaves focus on the link
+[200/407] [vue] › specs/hover-card.spec.ts:123:3 › keyboard › Enter follows the link
+[201/407] [vue] › specs/hover-card.spec.ts:132:3 › positioning › the card opens below the link
+[202/407] [vue] › specs/hover-card.spec.ts:141:3 › positioning › the card opens on the requested side
+[203/407] [vue] › specs/hover-card.spec.ts:153:3 › animation › the card animates in from its starting style
+[204/407] [vue] › specs/hover-card.spec.ts:164:3 › animation › the card stays in the page while it animates out
+[205/407] [vue] › specs/hover-card.spec.ts:179:3 › focus, touch and reasons › a click that focuses the link doesn't open the card from focus
+[206/407] [vue] › specs/hover-card.spec.ts:189:3 › focus, touch and reasons › leaving the link before the delay keeps keyboard focus from opening it later
+[207/407] [vue] › specs/hover-card.spec.ts:201:3 › focus, touch and reasons › a tap follows the link without opening the card
+[208/407] [vue] › specs/hover-card.spec.ts:222:3 › focus, touch and reasons › changes report why the card opened and closed
+[209/407] [vue] › specs/hover-card.sr.spec.ts:30:1 › announcements while tabbing into the card and out @enhancement
+[210/407] [vue] › specs/popover.a11y.spec.ts:19:1 › no axe violations while closed
+[211/407] [vue] › specs/popover.a11y.spec.ts:24:1 › no axe violations while open
+[212/407] [vue] › specs/popover.a11y.spec.ts:31:1 › no axe violations while open as a modal
+[213/407] [vue] › specs/popover.a11y.spec.ts:38:1 › the popover is named by its title and described by its description
+[214/407] [vue] › specs/popover.a11y.spec.ts:50:1 › the trigger advertises a dialog
+[215/407] [vue] › specs/popover.a11y.spec.ts:55:1 › only modal popovers are marked modal for assistive technology @enhancement
+[216/407] [vue] › specs/popover.a11y.spec.ts:72:1 › accessibility tree
+[217/407] [vue] › specs/popover.enhancements.spec.ts:14:3 › enhancements › the popup writes --arrow-offset, where the trigger's center falls along its edge @enhancement
+[218/407] [vue] › specs/popover.enhancements.spec.ts:41:3 › enhancements › without a title, the trigger names the popover @enhancement
+[219/407] [vue] › specs/popover.enhancements.spec.ts:50:3 › enhancements › Tab from the trigger of a popover opened by hover moves into it @enhancement
+[220/407] [vue] › specs/popover.enhancements.spec.ts:67:3 › enhancements › a controller opens the popover from anywhere and moves focus in @enhancement
+[221/407] [vue] › specs/popover.enhancements.spec.ts:76:3 › enhancements › with no trigger, Shift+Tab from the first field goes back to where it opened from @enhancement
+[222/407] [vue] › specs/popover.enhancements.spec.ts:93:3 › enhancements › Tab past the last control closes the popover when nothing on the page follows @enhancement
+[223/407] [vue] › specs/popover.enhancements.spec.ts:112:3 › enhancements › a control that turns disabled after Tab reaches it keeps the popover open @enhancement
+[224/407] [vue] › specs/popover.enhancements.spec.ts:128:3 › enhancements › a popover open from the start leaves focus alone @enhancement
+[225/407] [vue] › specs/popover.enhancements.spec.ts:140:3 › enhancements › modal popovers make the rest of the page inert and restore it exactly @enhancement
+[226/407] [vue] › specs/popover.enhancements.spec.ts:163:3 › enhancements › live regions keep announcing while a modal popover makes the page inert @enhancement
+[227/407] [vue] › specs/popover.enhancements.spec.ts:182:3 › enhancements › clicking into an iframe closes the popover @enhancement
+[228/407] [vue] › specs/popover.enhancements.spec.ts:207:3 › enhancements › an infinite exit animation still unmounts @enhancement
+[229/407] [vue] › specs/popover.enhancements.spec.ts:226:3 › shortcuts › a trigger's shortcut opens and closes the popover @enhancement
+[230/407] [vue] › specs/popover.enhancements.spec.ts:236:3 › shortcuts › the trigger advertises its shortcut, and its Shortcut part shows the keys to sighted users only @enhancement
+[231/407] [vue] › specs/popover.enhancements.spec.ts:248:3 › shortcuts › a Shortcut part shows its own keys @enhancement
+[232/407] [vue] › specs/popover.enhancements.spec.ts:255:3 › shortcuts › a trigger connected through a controller shows and binds its own shortcut @enhancement
+[233/407] [vue] › specs/popover.enhancements.spec.ts:271:3 › web components › a title added after the popover connects names it @enhancement
+[234/407] [vue] › specs/popover.enhancements.spec.ts:288:3 › web components › changing an attribute updates the part @enhancement
+[235/407] [vue] › specs/popover.kitchen-sink.spec.ts:5:1 › every kitchen sink variant opens
+[236/407] [vue] › specs/popover.payload.spec.ts:16:1 › opening reports the trigger's payload, and the content shows it
+[237/407] [vue] › specs/popover.payload.spec.ts:25:1 › a screen reader's click on another trigger hands the open popover over with its payload, without reopening it
+[238/407] [vue] › specs/popover.payload.spec.ts:41:1 › pressing another trigger while the popover is open shows that trigger's payload
+[239/407] [vue] › specs/popover.payload.spec.ts:50:1 › pressing another trigger with the pointer hands the open popover over without reopening it
+[240/407] [vue] › specs/popover.payload.spec.ts:65:1 › a controller opening the open popover with another payload replaces it, without reopening it
+[241/407] [vue] › specs/popover.payload.spec.ts:80:1 › focus moving to another trigger without a press still closes the open popover
+[242/407] [vue] › specs/popover.render.spec.ts:15:3 › custom rendering › a title rendered as another heading still names the popover
+[243/407] [vue] › specs/popover.render.spec.ts:25:3 › custom rendering › a close button rendered as a link follows it, closes the popover and returns focus
+[244/407] [vue] › specs/popover.render.spec.ts:38:3 › custom rendering › render functions receive the part's state
+[245/407] [vue] › specs/popover.render.spec.ts:51:3 › custom rendering › class names follow the part's state
+[246/407] [vue] › specs/popover.rtl.spec.ts:10:1 › with align start, the popover lines up with the trigger's right edge
+[247/407] [vue] › specs/popover.rtl.spec.ts:23:1 › the arrow still points at the middle of the trigger
+[248/407] [vue] › specs/popover.spec.ts:47:3 › trigger › reflects the open state
+[249/407] [vue] › specs/popover.spec.ts:53:3 › trigger › click opens the popover
+[250/407] [vue] › specs/popover.spec.ts:58:3 › trigger › click on the open trigger closes the popover
+[251/407] [vue] › specs/popover.spec.ts:67:5 › trigger › Enter opens the popover
+[252/407] [vue] › specs/popover.spec.ts:67:5 › trigger › Space opens the popover
+[253/407] [vue] › specs/popover.spec.ts:76:3 › trigger › the popover closes when its trigger stops rendering, and stays closed when it's back
+[254/407] [vue] › specs/popover.spec.ts:100:3 › trigger › points to the popover it controls while open
+[255/407] [vue] › specs/popover.spec.ts:108:3 › focus › opening moves focus to the first focusable element
+[256/407] [vue] › specs/popover.spec.ts:115:3 › focus › each time focus moves in, the popover is named by its title and described by its description
+[257/407] [vue] › specs/popover.spec.ts:129:3 › focus › Tab moves through the popover in order
+[258/407] [vue] › specs/popover.spec.ts:137:3 › focus › Shift+Tab from the first element returns focus to the trigger
+[259/407] [vue] › specs/popover.spec.ts:151:3 › focus › Tab from the last element moves focus to the element after the trigger
+[260/407] [vue] › specs/popover.spec.ts:166:3 › focus › focus leaving the popover closes it
+[261/407] [vue] › specs/popover.spec.ts:181:3 › focus › Escape closes the popover and returns focus to the trigger
+[262/407] [vue] › specs/popover.spec.ts:190:3 › focus › an ancestor hears Escape already handled
+[263/407] [vue] › specs/popover.spec.ts:207:3 › focus › Escape after a click returns focus to the trigger
+[264/407] [vue] › specs/popover.spec.ts:217:3 › focus › the close button closes the popover and returns focus to the trigger
+[265/407] [vue] › specs/popover.spec.ts:227:3 › focus › with initial focus none, opening leaves focus on the trigger
+[266/407] [vue] › specs/popover.spec.ts:239:3 › focus › a virtual click from a screen reader moves focus into the popover
+[267/407] [vue] › specs/popover.spec.ts:246:3 › focus › a touch press focuses the popover itself, so no on-screen keyboard appears
+[268/407] [vue] › specs/popover.spec.ts:265:3 › focus › closing after the trigger is gone moves focus to the element after where it was @enhancement
+[269/407] [vue] › specs/popover.spec.ts:279:3 › focus › pressing a button inside keeps the popover open
+[270/407] [vue] › specs/popover.spec.ts:288:3 › dismissal › clicking outside closes the popover
+[271/407] [vue] › specs/popover.spec.ts:295:3 › dismissal › clicking inside the popover keeps it open
+[272/407] [vue] › specs/popover.spec.ts:301:3 › dismissal › a press on empty space inside leaves focus where the browser put it
+[273/407] [vue] › specs/popover.spec.ts:323:3 › dismissal › an outside press reaches what it hits
+[274/407] [vue] › specs/popover.spec.ts:342:3 › dismissal › a press on empty space returns focus to the trigger
+[275/407] [vue] › specs/popover.spec.ts:355:3 › dismissal › Escape while an input method is composing text leaves the popover open @enhancement
+[276/407] [vue] › specs/popover.spec.ts:368:3 › dismissal › pressing a scrollbar outside the popover leaves it open
+[277/407] [vue] › specs/popover.spec.ts:382:3 › dismissal › pressing a button in a shadow root inside keeps the popover open
+[278/407] [vue] › specs/popover.spec.ts:394:3 › dismissal › Tab into a button in a shadow root inside keeps the popover open
+[279/407] [vue] › specs/popover.spec.ts:406:3 › dismissal › Escape on a button in a shadow root inside returns focus to the trigger
+[280/407] [vue] › specs/popover.spec.ts:417:3 › dismissal › switching windows leaves the popover open
+[281/407] [vue] › specs/popover.spec.ts:440:3 › not dismissible › Escape reports an attempt and keeps it open @enhancement
+[282/407] [vue] › specs/popover.spec.ts:446:3 › not dismissible › an outside press reports an attempt and keeps it open @enhancement
+[283/407] [vue] › specs/popover.spec.ts:454:3 › not dismissible › the trigger and the close button still close it @enhancement
+[284/407] [vue] › specs/popover.spec.ts:470:3 › Android's back gesture › Back closes the popover and returns focus to the trigger @enhancement
+[285/407] [vue] › specs/popover.spec.ts:481:3 › Android's back gesture › a popover closed another way leaves Back to the page @enhancement
+[286/407] [vue] › specs/popover.spec.ts:497:5 › Android's back gesture › Back reports an attempt and keeps a popover that isn't dismissible open; with a user activation to spend, it keeps Back too @enhancement
+[287/407] [vue] › specs/popover.spec.ts:497:5 › Android's back gesture › Back reports an attempt and keeps a popover that isn't dismissible open; without one, the next Back goes to the page @enhancement
+[288/407] [vue] › specs/popover.spec.ts:518:5 › modal › with modal true, Tab stays inside the popover
+[289/407] [vue] › specs/popover.spec.ts:518:5 › modal › with modal trap-focus, Tab stays inside the popover
+[290/407] [vue] › specs/popover.spec.ts:538:3 › modal › with modal true, an outside press only closes the popover
+[291/407] [vue] › specs/popover.spec.ts:556:3 › modal › with modal true, the page doesn't scroll while open
+[292/407] [vue] › specs/popover.spec.ts:583:3 › hover › resting the pointer on the trigger opens the popover
+[293/407] [vue] › specs/popover.spec.ts:590:3 › hover › moving the pointer into the popover keeps it open
+[294/407] [vue] › specs/popover.spec.ts:603:3 › hover › moving the pointer away closes the popover
+[295/407] [vue] › specs/popover.spec.ts:613:3 › hover › opening on hover leaves focus where it was
+[296/407] [vue] › specs/popover.spec.ts:628:3 › hover › keyboard focus on the trigger doesn't open the popover
+[297/407] [vue] › specs/popover.spec.ts:636:3 › hover › Escape on a popover opened by hover leaves focus where it was
+[298/407] [vue] › specs/popover.spec.ts:653:3 › hover › pressing the trigger still opens the popover
+[299/407] [vue] › specs/popover.spec.ts:668:3 › positioning › the popover opens below the trigger
+[300/407] [vue] › specs/popover.spec.ts:676:3 › positioning › the popover sits on whole pixels beside a trigger that doesn't
+[301/407] [vue] › specs/popover.spec.ts:692:3 › positioning › the popover flips above the trigger when there is no room below
+[302/407] [vue] › specs/popover.spec.ts:704:3 › positioning › a popover above its trigger stays against it as its content grows
+[303/407] [vue] › specs/popover.spec.ts:739:3 › positioning › the popover opens on the requested side
+[304/407] [vue] › specs/popover.spec.ts:747:3 › positioning › the popover follows its trigger when the page scrolls
+[305/407] [vue] › specs/popover.spec.ts:764:3 › positioning › the popover exposes the space it has as CSS variables
+[306/407] [vue] › specs/popover.spec.ts:782:3 › positioning › the arrow points at the middle of the trigger
+[307/407] [vue] › specs/popover.spec.ts:795:3 › positioning › the arrow outside the popover isn't clipped, and page styles still apply
+[308/407] [vue] › specs/popover.spec.ts:830:3 › nested popovers › using a nested popover keeps both open
+[309/407] [vue] › specs/popover.spec.ts:839:3 › nested popovers › Escape closes only the nested popover and returns focus to its trigger
+[310/407] [vue] › specs/popover.spec.ts:850:3 › nested popovers › clicking outside closes every popover
+[311/407] [vue] › specs/popover.spec.ts:866:3 › using a nested popover without a trigger keeps both open
+[312/407] [vue] › specs/popover.spec.ts:866:3 › using a nested popover without a trigger in a container keeps both open
+[313/407] [vue] › specs/popover.spec.ts:866:3 › using a nested popover without a trigger rendered by a component, in a container keeps both open
+[314/407] [vue] › specs/popover.spec.ts:887:5 › a menu inside the popover › with modal false, using the menu keeps the popover open
+[315/407] [vue] › specs/popover.spec.ts:887:5 › a menu inside the popover › with modal true, using the menu keeps the popover open
+[316/407] [vue] › specs/popover.spec.ts:904:3 › a menu inside the popover › Escape closes only the menu
+[317/407] [vue] › specs/popover.spec.ts:918:3 › a menu inside the popover › clicking outside closes the menu and the popover
+[318/407] [vue] › specs/popover.spec.ts:933:3 › animation › the popup animates in from its starting style
+[319/407] [vue] › specs/popover.spec.ts:949:3 › animation › the popup transitions in alongside an entrance keyframe animation
+[320/407] [vue] › specs/popover.spec.ts:969:3 › animation › the popup stays mounted while it animates out
+[321/407] [vue] › specs/popover.spec.ts:984:3 › animation › a class that sets display doesn't show the popup again as its exit animation ends
+[322/407] [vue] › specs/popover.spec.ts:1002:3 › animation › exit keyframes keyed on data-closed play before the popup unmounts
+[323/407] [vue] › specs/popover.spec.ts:1027:3 › animation › a popover reopened while its data-closed keyframes play shows open
+[324/407] [vue] › specs/popover.spec.ts:1046:3 › animation › a popover closed without animation reports closed
+[325/407] [vue] › specs/popover.spec.ts:1059:3 › animation › a press on a popover animating out reaches what's beneath it @enhancement
+[326/407] [vue] › specs/popover.spec.ts:1103:3 › animation › rapid toggling ends in a consistent state
+[327/407] [vue] › specs/popover.spec.ts:1115:3 › top layer › popovers render into their container
+[328/407] [vue] › specs/popover.spec.ts:1128:3 › top layer › without top layer support, popovers portal to the body
+[329/407] [vue] › specs/popover.spec.ts:1161:1 › inline content stays where it renders, and the page places it
+[330/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (remove)
+[331/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (disable)
+[332/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (hide)
+[333/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (invisible)
+[334/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (shadow)
+[335/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (inert-host)
+[336/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (closed-class)
+[337/407] [vue] › specs/popover.spec.ts:1190:3 › focus stays in the popover when its focused element can't keep it (closed-data)
+[338/407] [vue] › specs/popover.spec.ts:1200:1 › a popover shown as a sheet renders no arrow, which would point at nothing
+[339/407] [vue] › specs/popover.spec.ts:1214:3 › a field that focuses as the content mounts › doesn't scroll the page
+[340/407] [vue] › specs/popover.spec.ts:1233:3 › a field that focuses as the content mounts › doesn't scroll the box around its container
+[341/407] [vue] › specs/popover.sr.spec.ts:49:1 › announcements while using the popover with a keyboard
+[342/407] [vue] › specs/tooltip.a11y.spec.ts:28:1 › no axe violations while closed
+[343/407] [vue] › specs/tooltip.a11y.spec.ts:33:1 › no axe violations while open
+[344/407] [vue] › specs/tooltip.a11y.spec.ts:40:1 › an open tooltip is a tooltip that describes its trigger @enhancement
+[345/407] [vue] › specs/tooltip.a11y.spec.ts:51:1 › the trigger is described before the tooltip opens, so a screen reader hears it on focus @enhancement
+[346/407] [vue] › specs/tooltip.a11y.spec.ts:61:1 › an icon button without a name of its own is named by its tooltip
+[347/407] [vue] › specs/tooltip.a11y.spec.ts:74:1 › a trigger with a name of its own is described, not renamed @enhancement
+[348/407] [vue] › specs/tooltip.a11y.spec.ts:86:1 › type label makes the tooltip name its trigger @enhancement
+[349/407] [vue] › specs/tooltip.a11y.spec.ts:97:1 › a tooltip that names its trigger leaves its shortcut's keys out of the name, open or closed @enhancement
+[350/407] [vue] › specs/tooltip.a11y.spec.ts:113:1 › an icon button its tooltip names, shared with a popover, doesn't warn about a missing name @enhancement
+[351/407] [vue] › specs/tooltip.a11y.spec.ts:137:1 › the trigger announces the shortcut its tooltip shows @enhancement
+[352/407] [vue] › specs/tooltip.a11y.spec.ts:157:1 › accessibility tree @enhancement
+[353/407] [vue] › specs/tooltip.counts.spec.ts:9:5 › work per focus move across many tooltip triggers › tabbing between triggers shows each tooltip and does no work that grows with the trigger count (n=10)
+[354/407] [vue] › specs/tooltip.counts.spec.ts:9:5 › work per focus move across many tooltip triggers › tabbing between triggers shows each tooltip and does no work that grows with the trigger count (n=500)
+[355/407] [vue] › specs/tooltip.enhancements.spec.ts:28:3 › enhancements › focus returning to the trigger after its popover closes doesn't reopen the tooltip @enhancement
+[356/407] [vue] › specs/tooltip.enhancements.spec.ts:43:3 › enhancements › tooltips open at once after another one, without a provider @enhancement
+[357/407] [vue] › specs/tooltip.enhancements.spec.ts:56:3 › enhancements › focus coming back with the window doesn't reopen the tooltip @enhancement
+[358/407] [vue] › specs/tooltip.enhancements.spec.ts:74:3 › enhancements › a controller opens the tooltip without moving focus @enhancement
+[359/407] [vue] › specs/tooltip.enhancements.spec.ts:83:3 › enhancements › a trigger that's a disabled button warns in development @enhancement
+[360/407] [vue] › specs/tooltip.enhancements.spec.ts:100:3 › shortcuts › a trigger connected through a controller shows its tooltip's shortcut in a Shortcut part @enhancement
+[361/407] [vue] › specs/tooltip.enhancements.spec.ts:123:3 › toggleable › pressing a toggleable trigger opens and closes the tooltip @enhancement
+[362/407] [vue] › specs/tooltip.enhancements.spec.ts:135:3 › toggleable › pressing outside closes a toggleable tooltip @enhancement
+[363/407] [vue] › specs/tooltip.enhancements.spec.ts:142:3 › toggleable › Enter toggles the tooltip from the keyboard and keeps focus on the trigger @enhancement
+[364/407] [vue] › specs/tooltip.enhancements.spec.ts:153:3 › toggleable › a press announces the tooltip's text to screen readers @enhancement
+[365/407] [vue] › specs/tooltip.enhancements.spec.ts:162:3 › toggleable › a tap opens a toggleable tooltip on a touch screen @enhancement
+[366/407] [vue] › specs/tooltip.kitchen-sink.spec.ts:38:1 › every kitchen sink variant opens
+[367/407] [vue] › specs/tooltip.render.spec.ts:15:3 › custom rendering › a trigger rendered as a link shows its tooltip and Enter follows the link
+[368/407] [vue] › specs/tooltip.render.spec.ts:30:3 › custom rendering › render functions receive the part's state
+[369/407] [vue] › specs/tooltip.render.spec.ts:43:3 › custom rendering › class names follow the part's state
+[370/407] [vue] › specs/tooltip.rtl.spec.ts:11:1 › with align start, the tooltip lines up with the trigger's right edge
+[371/407] [vue] › specs/tooltip.rtl.spec.ts:25:1 › the arrow still points at the middle of the trigger
+[372/407] [vue] › specs/tooltip.spec.ts:61:3 › pointer › resting the pointer on the trigger opens the tooltip
+[373/407] [vue] › specs/tooltip.spec.ts:68:3 › pointer › the tooltip waits for its delay before opening
+[374/407] [vue] › specs/tooltip.spec.ts:79:3 › pointer › leaving the trigger before the delay keeps the tooltip closed
+[375/407] [vue] › specs/tooltip.spec.ts:90:3 › pointer › moving the pointer away closes the tooltip
+[376/407] [vue] › specs/tooltip.spec.ts:97:3 › pointer › the pointer can move onto the tooltip without closing it
+[377/407] [vue] › specs/tooltip.spec.ts:108:3 › pointer › opening on hover leaves focus where it was
+[378/407] [vue] › specs/tooltip.spec.ts:115:3 › pointer › pressing the trigger closes the tooltip and runs the button
+[379/407] [vue] › specs/tooltip.spec.ts:127:3 › pointer › after a press, the tooltip stays closed until the pointer comes back
+[380/407] [vue] › specs/tooltip.spec.ts:145:3 › keyboard › keyboard focus on the trigger opens the tooltip
+[381/407] [vue] › specs/tooltip.spec.ts:154:3 › keyboard › focus leaving the trigger closes the tooltip
+[382/407] [vue] › specs/tooltip.spec.ts:165:3 › keyboard › Escape closes the tooltip and leaves focus on the trigger
+[383/407] [vue] › specs/tooltip.spec.ts:177:3 › keyboard › Escape closes a tooltip opened by hover
+[384/407] [vue] › specs/tooltip.spec.ts:184:3 › keyboard › Tab through the toolbar shows each tooltip in turn
+[385/407] [vue] › specs/tooltip.spec.ts:195:3 › keyboard › a click that focuses the trigger doesn't open the tooltip from focus
+[386/407] [vue] › specs/tooltip.spec.ts:207:3 › several tooltips › only one tooltip is open at a time
+[387/407] [vue] › specs/tooltip.spec.ts:215:3 › several tooltips › once the pointer has been away a while, the delay applies again
+[388/407] [vue] › specs/tooltip.spec.ts:232:3 › nested triggers › the outer tooltip shows again when the pointer leaves the inner trigger for the outer one
+[389/407] [vue] › specs/tooltip.spec.ts:254:3 › positioning › the tooltip opens above the trigger
+[390/407] [vue] › specs/tooltip.spec.ts:262:3 › positioning › the tooltip flips below the trigger when there is no room above
+[391/407] [vue] › specs/tooltip.spec.ts:274:3 › positioning › the tooltip opens on the requested side
+[392/407] [vue] › specs/tooltip.spec.ts:283:3 › positioning › the arrow points at the middle of the trigger
+[393/407] [vue] › specs/tooltip.spec.ts:298:3 › a tooltip on a popover trigger › hovering shows the tooltip, and pressing opens the popover instead
+[394/407] [vue] › specs/tooltip.spec.ts:310:3 › a tooltip on a popover trigger › Escape closes the tooltip and leaves the popover open
+[395/407] [vue] › specs/tooltip.spec.ts:330:3 › disabled buttons › browsers send hover events to a disabled button
+[396/407] [vue] › specs/tooltip.spec.ts:361:3 › disabled buttons › an aria-disabled trigger shows its tooltip on hover and focus and ignores presses
+[397/407] [vue] › specs/tooltip.spec.ts:385:3 › animation › the tooltip animates in from its starting style
+[398/407] [vue] › specs/tooltip.spec.ts:396:3 › animation › the tooltip stays in the page while it animates out
+[399/407] [vue] › specs/tooltip.spec.ts:411:3 › hidden while closed › a class that sets display on the content doesn't show it while closed
+[400/407] [vue] › specs/tooltip.spec.ts:423:3 › hidden while closed › a class that sets display doesn't show the content again as its exit animation ends
+[401/407] [vue] › specs/tooltip.spec.ts:441:3 › options and dismissal › Escape closes only a tooltip that keyboard focus opened inside a popover
+[402/407] [vue] › specs/tooltip.spec.ts:457:3 › options and dismissal › the pointer can leave the trigger sideways on its way to the tooltip
+[403/407] [vue] › specs/tooltip.spec.ts:471:3 › options and dismissal › with closeOnPress false, pressing the trigger keeps the tooltip open
+[404/407] [vue] › specs/tooltip.spec.ts:484:3 › options and dismissal › disabled tooltips never open
+[405/407] [vue] › specs/tooltip.spec.ts:493:3 › options and dismissal › a tooltip disabled while open closes once the pointer leaves
+[406/407] [vue] › specs/tooltip.spec.ts:507:3 › options and dismissal › a tap on a plain tooltip's trigger only presses it
+[407/407] [vue] › specs/tooltip.sr.spec.ts:30:1 › announcements while tabbing through triggers with tooltips @enhancement
+  3 failed
+    [vue] › specs/dialog.enhancements.spec.ts:523:3 › opening from anywhere › closing reports why, for every way a dialog closes @enhancement 
+    [vue] › specs/dialog.patterns.spec.ts:319:3 › a menu item that asks first › Escape closes the alert dialog it opened before focus reaches it, and the menu waits for the answer @enhancement 
+    [vue] › specs/dialog.spec.ts:1067:3 › animation › the dialog and its backdrop keep data-ending-style until they unmount 
+  9 skipped
+  395 passed (2.1m)
+exit 1
