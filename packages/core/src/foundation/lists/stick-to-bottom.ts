@@ -287,13 +287,27 @@ function createStickToBottom(options: StickToBottomOptions = {}) {
       el.addEventListener("wheel", intent, { passive: true })
       el.addEventListener("touchmove", intent, { passive: true })
       el.addEventListener("keydown", intent)
-      // A press on the scrollbar, and focus moving to a row, scroll too.
+      // A press on the scrollbar, and focus moving to a row, scroll too. So
+      // do custom scrollbars beside the scroller, like Scroll Area's.
       const input = () => {
         inputAt = performance.now()
       }
-      const press = () => {
-        pressed = true
-        input()
+      const beside = (target: EventTarget | null) => {
+        const bar =
+          target instanceof Element &&
+          target.closest('[role="scrollbar"],[aria-hidden="true"]')
+        return !!bar && !bar.contains(el) && !!el.parentElement?.contains(bar)
+      }
+      const press = (event: Event) => {
+        if (el.contains(event.target as Node | null) || beside(event.target)) {
+          pressed = true
+          input()
+        }
+      }
+      const wheel = (event: Event) => {
+        if (beside(event.target)) {
+          input()
+        }
       }
       const lift = () => {
         if (pressed) {
@@ -302,7 +316,8 @@ function createStickToBottom(options: StickToBottomOptions = {}) {
         }
       }
       const doc = el.ownerDocument
-      el.addEventListener("pointerdown", press)
+      doc.addEventListener("pointerdown", press, true)
+      doc.addEventListener("wheel", wheel, { capture: true, passive: true })
       el.addEventListener("focusin", input)
       doc.addEventListener("pointerup", lift, true)
       doc.addEventListener("pointercancel", lift, true)
@@ -318,7 +333,8 @@ function createStickToBottom(options: StickToBottomOptions = {}) {
         el.removeEventListener("wheel", intent)
         el.removeEventListener("touchmove", intent)
         el.removeEventListener("keydown", intent)
-        el.removeEventListener("pointerdown", press)
+        doc.removeEventListener("pointerdown", press, true)
+        doc.removeEventListener("wheel", wheel, true)
         el.removeEventListener("focusin", input)
         doc.removeEventListener("pointerup", lift, true)
         doc.removeEventListener("pointercancel", lift, true)
