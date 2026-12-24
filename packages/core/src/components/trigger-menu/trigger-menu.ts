@@ -456,7 +456,7 @@ type TriggerMenuItemState = {
 type TriggerMenuEmptyState = {
   /** Whether items are loading. */
   loading: boolean
-  /** Whether no item matches. */
+  /** Whether no item matches. False while items load and after a load fails. */
   empty: boolean
   /** The text after the trigger. */
   query: string
