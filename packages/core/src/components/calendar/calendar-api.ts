@@ -882,7 +882,14 @@ function selectSlot<S extends State, A extends Pick<CalendarApi, "internal">>(
         }
       }
       write()
-      return store.subscribe(write)
+      // Options can render after the month they show, like the first month the client picks.
+      const observer = new MutationObserver(write)
+      observer.observe(select, { childList: true, subtree: true })
+      const unsubscribe = store.subscribe(write)
+      return () => {
+        observer.disconnect()
+        unsubscribe()
+      }
     },
   })
 }

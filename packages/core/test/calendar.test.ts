@@ -1232,6 +1232,22 @@ describe("calendar", () => {
     expect([years[0].value, years.at(-1)!.value]).toEqual([1980, 2000])
   })
 
+  test("a select whose options render after the client picks the month shows that month", async () => {
+    vi.useFakeTimers({ now: new Date(2026, 9, 16, 12), toFake: ["Date"] })
+    const instance = calendar({ id: "l" }) as PrimitiveInstance
+    const select = document.createElement("select")
+    document.body.append(select)
+    cleanups.push(bind(instance.part("month-select"), select))
+    cleanups.push(bind(instance.part("root"), document.createElement("div")))
+    for (const option of (
+      partState(instance.part("month-select")) as CalendarSelectState
+    ).options) {
+      select.append(new Option(option.label, String(option.value)))
+    }
+    await tick()
+    expect(select.value).toBe("10")
+  })
+
   test("the year select labels a year below 100 as that year", () => {
     const instance = calendar({
       id: "e",
