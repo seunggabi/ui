@@ -142,7 +142,7 @@ import type {
   AvatarLoadingStatus,
   AvatarLoadingStatusChangeReason,
 } from "@ui-sdk/core/avatar"
-import type { GaugeOptions } from "@ui-sdk/core/renderer"
+import type { GaugeOptions, ReadonlyListData } from "@ui-sdk/core/renderer"
 import type { MeterOptions } from "@ui-sdk/core/meter"
 import type {
   PopoverController,
@@ -187,7 +187,7 @@ import type {
   ComboboxQueryChangeReason,
   ComboboxValueChangeReason,
 } from "@ui-sdk/core/combobox"
-import type { ListData, ListHighlightDetails } from "@ui-sdk/core/select"
+import type { ListHighlightDetails } from "@ui-sdk/core/select"
 import type {
   AutocompleteController,
   AutocompleteDismissReason,
@@ -197,7 +197,7 @@ import type {
 } from "@ui-sdk/core/autocomplete"
 import type {
   CommandController,
-  CommandData,
+  CommandDataItem,
   CommandOptions,
   CommandPagesChangeReason,
   CommandQueryChangeReason,
@@ -1074,7 +1074,7 @@ interface UiListboxElement
   /** The selected value. A string names an item by its key, comma-separated with `multiple`. */
   value: unknown
   /** The items as data. Renders them for you. */
-  items?: ListData<unknown>
+  items?: ReadonlyListData<unknown>
   api: ListboxController<unknown, boolean>
   controller?: ListboxController<any, any>
 }
@@ -1658,7 +1658,7 @@ interface UiSelectElement
   /** The text in the search field. */
   query: string
   /** The items as data. Renders the content for you. */
-  items?: ListData<unknown>
+  items?: ReadonlyListData<unknown>
   api: SelectController<unknown, boolean>
   controller?: SelectController<any, any>
 }
@@ -1716,7 +1716,7 @@ interface UiComboboxElement
   /** The input's text. */
   query: string
   /** The items as data. Renders the list for you. */
-  items?: ListData<unknown>
+  items?: ReadonlyListData<unknown>
   api: ComboboxController<unknown, boolean>
   controller?: ComboboxController<any, any>
 }
@@ -1756,7 +1756,7 @@ interface UiAutocompleteElement
   /** The text. */
   value: string
   /** The suggestions as data. Renders the list for you. */
-  items?: ListData<string>
+  items?: ReadonlyListData<string>
   api: AutocompleteController
   controller?: AutocompleteController
 }
@@ -1808,7 +1808,7 @@ interface UiCommandElement
   /** The stack of open pages. */
   pages: string[]
   /** The commands as data. Renders the list for you. */
-  items?: CommandData
+  items?: ReadonlyListData<string, CommandDataItem>
   api: CommandController
   controller?: CommandController
 }
