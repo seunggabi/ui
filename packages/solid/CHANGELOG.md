@@ -1,5 +1,13 @@
 # @ui-sdk/solid
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- 65d5c6a: A row that a list shows in another place no longer keeps what its old place rendered in memory when one of its parts shows and hides.
+- 29feb8b: Closing a Combobox or Autocomplete that presents as a sheet no longer throws in development on Solid 2.0.5 and later, and its input is back in the page.
+- Updated @ui-sdk/core to 0.1.0-beta.27
+
 ## 0.1.0-beta.26
 
 ### Minor Changes

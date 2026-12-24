@@ -1,5 +1,12 @@
 # @ui-sdk/react
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- ca388f5: A component made with `usePrimitive` no longer keeps the options of its first render in memory once it renders with others.
+- Updated @ui-sdk/core to 0.1.0-beta.27
+
 ## 0.1.0-beta.26
 
 ### Minor Changes

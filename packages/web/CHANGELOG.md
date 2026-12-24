@@ -1,5 +1,12 @@
 # @ui-sdk/web
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- 4525e28: A disabled `<ui-field>` now disables the whole Select, Combobox or Autocomplete inside it, not only its control, so its list stays closed, and a select or combobox submits and requires nothing.
+- Updated @ui-sdk/core to 0.1.0-beta.27
+
 ## 0.1.0-beta.26
 
 ### Minor Changes

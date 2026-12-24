@@ -1,5 +1,77 @@
 # @ui-sdk/core
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- c1d53d0: An agent can't change a component with `display: contents` whose controls are all inert when another child shows, like a label beside them or a layout wrapper around them. Its parts with a box of their own decide whether it's inert, and its children only when it has none.
+- e5b74ee: An agent step that names something the page doesn't have no longer looks through what an open modal covers, and its error reads only the first two other pages of a pagination.
+- b3b35eb: `act` with `setOpen` by the label of a Button that also triggers a Tooltip now opens the Tooltip instead of failing on the Button.
+- 5dd8ecc: With `web.css`, a button or trigger with `aria-disabled="true"`, like a tooltip trigger that explains why it's unavailable, looks disabled.
+- 295d8c8: Calendar and Date Picker day cells show the number alone in Chinese, Japanese and Korean, without the 日 or 일 after it.
+- 7c4f328: With `web.css`, a web component calendar that hides outside days keeps the first days of the month under the right weekday.
+- e75450d: With `web.css`, a focused Carousel slide shows its focus outline inside the viewport.
+- b8e504b: A Combobox whose input is inside the popup places the popup against the trigger, so the popup no longer follows its own input down the page.
+- 10b4205: A command run right after a controlled change, in the same tick, now builds on the value that change asked for instead of the one still rendered. A controlled Image Cropper's `setCrop` then `flip` keeps the new crop, a controlled checkbox toggled twice ends unchecked, and a popup's `open()` then `toggle()` closes. Getters like `getValue()` still report the rendered value. `createChange` returns `change.latest(key)` for primitives of your own, and `createSelection` takes a `latest` option.
+- 209c894: Escape while panning an image cropper in frame mode only cancels the pan, so a dialog around it stays open, as it already did for a drag in box mode.
+- fe2260e: `parseDate` reads more dates the way their locale writes them: Portuguese weekdays like "sexta-feira", Persian and Hebrew month forms, a Japanese weekday after the day, Buddhist years with "BE" in German, and Zulu short dates typed with dots.
+- 26b2ad5: Date Picker's Clear gets `data-disabled` with the picker, and with `web.css` it and an eye dropper the browser can't run look disabled.
+- 95b6ee1: A date picker's input no longer brings back text that wasn't a date when its value returns to the date it was typed over.
+- 3a3f3b8: With `web.css`, a range Date Picker's inputs keep their height, with the buttons inside the last one, and only the input the buttons sit in makes room for them.
+- e59daea: A dialog the app closes just after another opened over it no longer sends focus back to the page behind the open one.
+- 4525e28: A disabled `<ui-field>` now disables the whole Select, Combobox or Autocomplete inside it, not only its control, so its list stays closed, and a select or combobox submits and requires nothing.
+- 8ac2d71: A press on a drawer's backdrop closes it while its sheet code is still loading, like Escape does.
+- 7e8ffea: Focusing a scrolling area inside a drawer no longer scrolls it.
+- 574b679: A drag inside a popup opened from a Drawer, like selecting text in a Popover or a Menu, no longer moves or closes the Drawer.
+- fb9f5f8: A Field no longer takes a control inside a Popover, Dialog, Drawer or Hover Card opened within it. A search box in a popover beside the field's input keeps its own id and label.
+- 8e4728f: A held touch press no longer clicks on iOS Safari, which sends the click a few milliseconds after the release.
+- 0380495: With `web.css`, an Image Cropper's zoom looks like a slider, and Rotate and Flip look like buttons.
+- a6b6eb1: An Image Cropper lets a touch scroll the page where there is nothing to drag: outside a box's crop, and anywhere while it is disabled or its image hasn't loaded.
+- 85bb6e6: The item the pointer highlights in a Listbox, Select, Combobox or Command no longer scrolls the list under the pointer. Arrow keys still scroll to the item they move to.
+- ca4c719: Arrow keys and typeahead in a list skip options the page hides, like one with `hidden` or inside a hidden element.
+- b17cfa8: Select, Combobox, Autocomplete and Command call `onLoadMore` again when a search comes back to text that already loaded a page, like typing another word and then the first one again.
+- 9a5296d: A menu keeps its highlight when it flips or resizes under a pointer that hasn't moved.
+- 5efeee1: With `web.css`, a vertical Menubar stands its triggers in a column.
+- ff7013d: With `web.css`, a disabled Navigation Menu trigger looks disabled and no longer fills on hover.
+- 0460304: With `web.css`, the current page's number reads in a solid Pagination link.
+- 81e9b5f: A tap on another trigger of a popover with `openOnHover` moves the open popover to it, as it does without `openOnHover`, instead of closing it.
+- ce0a1fe: An open popup moves to a new `anchor` in the next frame, like it does for a new `side`.
+- 9992975: A popup opened by a press leaves focus in a nested popup rendered elsewhere that took it first.
+- 00724ff: Dialog, Popover and Menu triggers after the first no longer hydrate with the first one's id when a hydration yields between them.
+- 245ae74: A popup whose content leaves the page mid-exit calls `onOpenChangeComplete(false)` a microtask later, outside the framework's cleanup, so it can set state in Solid.
+- fcdda32: A controlled Autocomplete, Combobox, Command or Select query field goes back to its owner's text when the owner keeps it, or when the change is canceled, instead of showing what was typed.
+- 59e659b: With `web.css`, a Resizable panel collapsed to nothing takes no room.
+- cb749d2: A popup open inside a resizable panel, like a menu, keeps the presses where it covers a handle.
+- b791360: A separator between composed groups in an autocomplete, combobox or select stays shown while filtering hides nothing, like a query every group still matches or `filter: false`.
+- cff1c19: A popup rendered into a shadow root, like through `container`, now stays hidden while closed and drops the browser's popover border, padding and background, as it does in the document.
+- 13a1a2e: A scroll-snap Drawer or sheet Dialog pulled hard past its largest snap point springs back in iOS Safari instead of staying up to 24px above it.
+- dc89f76: A mouse or pen press on a control near the edge of a drawer's scroll area no longer scrolls it out from under the pointer.
+- bbb99a7: A Drawer or sheet that can't be dismissed now gives a little under a swipe down and calls `onDismissAttempt` in Chrome and other browsers that don't bounce past the top of a scroll.
+- 7e3fddb: `createSpans` `update` keeps a span within `minSize` and `maxSize`, and reports a change of length as `resize`.
+- 0d27765: Stepper steps hydrate with the status the server gave them when hydration yields between steps, instead of a mismatch that made React render the stepper again.
+- 38741e8: A Stepper's steps also keep their `completed` and `disabled` props through a render that yields between them, and steps that left the page before any step was on it are forgotten once one is.
+- d178e5b: Time Input takes a pasted time as the locale writes it, like `7:05 PM`, not only `19:05`.
+- 839a2a8: With `web.css`, a toast's close button stays on the title's line beside a longer action.
+- 616d49c: The Toast docs and the `duration` option say that a duration of 0 or less closes the toast as soon as it shows.
+- b6b77f1: A focused toast keeps its Escape from a page shortcut on Escape, also when React hydrates the whole document and the shortcut registered first.
+- 833039a: Toast exports `ToastPromiseMessages` and `ToastPromiseMessage`, the types of the messages `toast.promise()` takes, so a function that passes them on can name them and keep the resolved value's type.
+- 56ce168: `toast()` on the server no longer keeps the toast. No region there could show it, so the shared queue grew with every request and later requests saw earlier toasts.
+- da57316: A toast no longer freezes the page when its height transition has already finished but the browser still lists it.
+- d37d015: On a touch screen, a token input's remove button keeps its larger hit area around itself, so a tap elsewhere in the field no longer removes a token.
+- c6dc704: Arrow keys in a toolbar skip buttons the page hides, like Tabs and Menu do.
+- 021e998: A tooltip's first open no longer restyles the whole page: its trigger writes the popover reset ahead of time, as Popover, Hover Card and Dialog triggers do.
+- 9cc3e32: With `web.css` on touch screens, the bottom of a radio, of its label or of a vertical tab selects that one, not the next.
+- 18c369a: A pointer drag with `createTransfer` into a list that renders only the items in view drops where the pointer is, not past the last rendered item.
+- 2073232: With `web.css`, a Tree item's checkbox shows checked, unchecked and mixed, and Pagination's First and Last look like Previous and Next.
+- 60264ab: A disabled Tree item whose label is a link no longer opens it, by click or by Enter.
+- e5f3960: With `web.css`, a pending Tree item dims its row once, and the rows nested in it stay as they are.
+- d9ac957: Escape on a popup's trigger closes the popup before the trigger's ancestors hear it, so they see it as handled. Tooltip and Hover Card closed only after the key reached the page.
+- 6fc8236: A Trigger Menu's `choose(value)` chooses only a suggestion the open menu shows for the current query, the way Enter does, not one the query filtered out, one past `maxVisible` or one that left the list. An agent's `choose` also needs the suggestion's rendered, visible element, like a Command's `run`, so its `data-agent-confirm` and other marks are read before it runs.
+- d85944b: `scrollToIndex` keeps its row where it aimed as the rows around it measure, so a jump to the end of a list whose rows are bigger than their estimate reaches the last row.
+- 3c4d798: A horizontal `createVirtualizer` list now works right to left. It renders the rows in view as it scrolls, `scrollToIndex` scrolls toward the end, a row above the fold that resizes keeps the rows in view still, and find in page lays its match over the row.
+- fbb2219: Waterfall rows rendered before their spans arrive show and hide as their ancestors expand and collapse.
+- e9fcc6d: `web.css` popups no longer take the font weight, letter spacing, text alignment, text transform or wrapping of the element that holds them, like a table header.
+
 ## 0.1.0-beta.26
 
 ### Minor Changes
