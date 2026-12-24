@@ -87,6 +87,17 @@ describe("value", () => {
     ])
   })
 
+  test("what a drop's folder limit cut is rejected as too many files", () => {
+    const onReject = vi.fn()
+    const input = fileInput({ id: "f", multiple: true, onReject, ...quiet })
+    const folder = new File([], "photos")
+    input.api.internal.receive([png, pdf], "drop", undefined, [folder])
+    expect(input.api.getValue()).toEqual([png, pdf])
+    expect(onReject.mock.calls[0][0]).toEqual([
+      { file: folder, reasons: ["too-many-files"] },
+    ])
+  })
+
   test("without multiple, a rejected file keeps the one it has", () => {
     const onValueChange = vi.fn()
     const onReject = vi.fn()

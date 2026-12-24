@@ -60,11 +60,13 @@ function bindDropzone(
   const targetsDocument = () => props().target === "document"
   const disabled = () => isDisabled(store.get())
 
-  function take(files: File[] | Promise<File[]>, event: DragEvent) {
-    if (Array.isArray(files)) {
-      api.internal.receive(files, "drop", event)
+  function take(dropped: ReturnType<typeof droppedFiles>, event: DragEvent) {
+    if (Array.isArray(dropped)) {
+      api.internal.receive(dropped, "drop", event)
     } else {
-      files.then((read) => api.internal.receive(read, "drop", event))
+      dropped.then(({ files, cut }) =>
+        api.internal.receive(files, "drop", event, cut)
+      )
     }
   }
 

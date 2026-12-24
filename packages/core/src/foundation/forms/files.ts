@@ -26,7 +26,10 @@ type FileRejectionReason =
   | "file-too-large"
   /** It's smaller than `minSize`. */
   | "file-too-small"
-  /** More files came than `maxFiles` allows, or more than one without `multiple`. */
+  /**
+   * More files came than `maxFiles` allows, or more than one without
+   * `multiple`, or a drop with a folder held more than the 1,000 files it reads.
+   */
   | "too-many-files"
 
 /**
@@ -34,7 +37,10 @@ type FileRejectionReason =
  * @stable
  */
 type FileRejection<F extends FileLike = File> = {
-  /** The file that failed. It never joins the value. */
+  /**
+   * The file that failed. It never joins the value. For a dropped folder with
+   * too many files it's the folder, and the files read from it still join.
+   */
   file: F
   /**
    * Every reason, in the order they're checked: type, size, your `validate`,

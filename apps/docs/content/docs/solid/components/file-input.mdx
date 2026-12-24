@@ -203,7 +203,7 @@ While a drop zone is mounted, dropping a file outside every zone doesn't navigat
 
 ## Folders
 
-`directory` picks a whole folder and turns on `multiple`. Dropped folders are read recursively, up to 1,000 files, skipping system files such as `.DS_Store`. `relativePath(file)` returns the path inside the folder.
+`directory` picks a whole folder and turns on `multiple`. Dropped folders are read recursively, up to 1,000 files, skipping system files such as `.DS_Store`. When a drop with a folder holds more, each dropped file or folder that was left out or read in part is rejected with `too-many-files`. `relativePath(file)` returns the path inside the folder.
 
 ```tsx
 <FileInput directory>

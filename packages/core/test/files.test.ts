@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from "vitest"
 import {
+  droppedFiles,
   readEntries,
   type DroppedEntry,
 } from "../src/components/file-input/file-drop"
@@ -222,12 +223,12 @@ describe("folders", () => {
     const children = Array.from({ length: 250 }, (_, index) =>
       fileEntry(`/photos/${index}.jpg`)
     )
-    const files = await readEntries([folder("/photos", children)])
+    const { files } = await readEntries([folder("/photos", children)])
     expect(files).toHaveLength(250)
   })
 
   test("walks nested folders and remembers each file's path", async () => {
-    const files = await readEntries([
+    const { files } = await readEntries([
       folder("/docs", [
         fileEntry("/docs/a.md"),
         folder("/docs/sub", [fileEntry("/docs/sub/b.md")]),
@@ -241,9 +242,52 @@ describe("folders", () => {
       fileEntry("/f/.DS_Store"),
       ...Array.from({ length: 50 }, (_, i) => fileEntry(`/f/${i}`)),
     ]
-    const files = await readEntries([folder("/f", children, 10)], 20)
+    const { files } = await readEntries([folder("/f", children, 10)], 20)
     expect(files).toHaveLength(20)
     expect(files.some((f) => f.name === ".DS_Store")).toBe(false)
+  })
+
+  test("names the entries the limit cut or left out", async () => {
+    const twenty = Array.from({ length: 20 }, (_, i) => fileEntry(`/f/${i}`))
+    const exact = folder("/f", [...twenty, fileEntry("/f/.DS_Store")], 10)
+    expect((await readEntries([exact], 20)).cut).toEqual([])
+
+    const whole = folder("/a", [fileEntry("/a/0")])
+    const big = folder("/f", [...twenty, fileEntry("/f/20")], 10)
+    const after = fileEntry("/a.txt")
+    const system = fileEntry("/.DS_Store")
+    const empty = folder("/empty", [])
+    const { files, cut } = await readEntries(
+      [whole, big, system, empty, after],
+      20
+    )
+    expect(files).toHaveLength(20)
+    expect(cut).toEqual([big, after])
+  })
+
+  test("a drop gives the files of the entries the limit cut", async () => {
+    const item = (name: string, entry: DroppedEntry | null) => ({
+      kind: "file",
+      getAsFile: () => new File([], name),
+      webkitGetAsEntry: () => entry,
+    })
+    const children = Array.from({ length: 1001 }, (_, i) =>
+      fileEntry(`/f/${i}`)
+    )
+    const dropped = await droppedFiles({
+      items: [
+        item("scripted.txt", null),
+        item("f", folder("/f", children)),
+        item("a.txt", fileEntry("/a.txt")),
+      ],
+      files: [],
+    } as unknown as DataTransfer)
+    if (Array.isArray(dropped)) {
+      throw new Error("A drop with a folder is read asynchronously.")
+    }
+    expect(dropped.files).toHaveLength(1001)
+    expect(dropped.files[0].name).toBe("scripted.txt")
+    expect(dropped.cut.map((file) => file.name)).toEqual(["f", "a.txt"])
   })
 
   test("a folder that fails to read keeps what was read", async () => {
@@ -255,7 +299,7 @@ describe("folders", () => {
         readEntries: (_, reject) => reject(new Error("gone")),
       }),
     }
-    const files = await readEntries([
+    const { files } = await readEntries([
       fileEntry("/a.txt"),
       broken,
       fileEntry("/b.txt"),

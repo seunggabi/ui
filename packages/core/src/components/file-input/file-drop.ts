@@ -94,19 +94,23 @@ type DroppedEntry = {
  * Reads files from dropped entries, walking into folders, up to `limit`
  * files. A folder's reader returns its entries in batches (100 at a time in
  * Chromium), so it's read until it returns none. Each file remembers its path
- * inside the folder, for `relativePath()`.
+ * inside the folder, for `relativePath()`. `cut` holds the given entries that
+ * were left out or read in part because of the limit.
  */
 async function readEntries(
   entries: readonly DroppedEntry[],
   limit = folderFileLimit
 ) {
   const files: File[] = []
+  const cut: DroppedEntry[] = []
+  let full = false
   const visit = async (entry: DroppedEntry) => {
-    if (files.length >= limit) {
-      return
-    }
     if (entry.isFile && entry.file) {
       if (systemFiles.has(entry.fullPath.split("/").pop()!)) {
+        return
+      }
+      if (files.length >= limit) {
+        full = true
         return
       }
       const file = await new Promise<File>((resolve, reject) =>
@@ -120,11 +124,11 @@ async function readEntries(
     if (!reader) {
       return
     }
-    for (;;) {
+    while (!full) {
       const batch = await new Promise<DroppedEntry[]>((resolve, reject) =>
         reader.readEntries(resolve, reject)
       )
-      if (!batch.length || files.length >= limit) {
+      if (!batch.length) {
         return
       }
       for (const child of batch) {
@@ -133,15 +137,21 @@ async function readEntries(
     }
   }
   for (const entry of entries) {
+    full = false
     await visit(entry).catch(() => {})
+    if (full) {
+      cut.push(entry)
+    }
   }
-  return files
+  return { files, cut }
 }
 
 /**
  * The files a drop carries. Without folders, that's the files themselves,
- * right away. With folders, a promise of every file inside them. Entries are
- * only readable during the drop event, so call this from its listener.
+ * right away. With folders, a promise of every file inside them, and in
+ * `cut` the dropped files and folders the folder limit left out or read in
+ * part. Entries are only readable during the drop event, so call this from
+ * its listener.
  */
 function droppedFiles(dataTransfer: DataTransfer) {
   const items = Array.from(dataTransfer.items ?? []).filter(
@@ -154,14 +164,18 @@ function droppedFiles(dataTransfer: DataTransfer) {
   if (!entries.some((entry) => entry?.isDirectory)) {
     return Array.from(dataTransfer.files)
   }
-  // Entries of plain files read like the rest. Items without one, which
-  // scripted drops have, are taken as they are.
-  const loose = items.flatMap((item, index) =>
-    entries[index] ? [] : [item.getAsFile()]
-  )
+  // Items are only readable during the drop too. One without an entry, which
+  // scripted drops have, is taken as it is.
+  const dropped = items.map((item) => item.getAsFile())
+  const isFile = (file: File | null | undefined): file is File => !!file
   return readEntries(
     entries.filter((entry): entry is DroppedEntry => !!entry)
-  ).then((files) => [...loose.filter((file): file is File => !!file), ...files])
+  ).then(({ files, cut }) => ({
+    files: [...dropped.filter((_, index) => !entries[index]), ...files].filter(
+      isFile
+    ),
+    cut: cut.map((entry) => dropped[entries.indexOf(entry)]).filter(isFile),
+  }))
 }
 
 const claimed = new WeakSet<Event>()

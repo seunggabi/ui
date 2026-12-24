@@ -274,7 +274,8 @@ function fileInputApiBody(
   function receive(
     files: readonly File[],
     reason: FileInputValueChangeReason,
-    event?: Event
+    event?: Event,
+    cut: readonly File[] = noFiles
   ) {
     const state = store.get()
     if (isDisabled(state)) {
@@ -282,6 +283,9 @@ function fileInputApiBody(
     }
     const value = change.latest("value")
     const { accepted, rejected } = validateFiles(files, rules(value))
+    for (const file of cut) {
+      rejected.push({ file, reasons: ["too-many-files"] })
+    }
     if (!state.multiple && !accepted.length) {
       return commit(value, reason, event, { rejected })
     }
