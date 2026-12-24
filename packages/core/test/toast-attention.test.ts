@@ -179,6 +179,26 @@ test("a newer toast in a region with no shortcut leaves another region's shortcu
   expect(document.activeElement).toBe(older.root)
 })
 
+test("a key two regions write differently, like F6 and f6, moves focus to the newest toast", async () => {
+  const first = mountRegion({ id: "first" })
+  const second = mountRegion({ id: "second", shortcut: "f6" })
+  second.show("Saved")
+  const newest = first.show("Deleted")
+  await settle()
+  pressKey("F6")
+  expect(document.activeElement).toBe(newest.root)
+})
+
+test("a key only one region takes moves focus to it, though a region it shares another key with has a newer toast", async () => {
+  const first = mountRegion({ id: "first", shortcut: "F6 F8" })
+  const second = mountRegion({ id: "second" })
+  const older = first.show("Saved")
+  second.show("Deleted")
+  await settle()
+  pressKey("F8")
+  expect(document.activeElement).toBe(older.root)
+})
+
 test("keyboard focus coming back from a popup expands the stack", async () => {
   const { show, expanded } = mountRegion()
   const { close } = show("Saved")

@@ -1,7 +1,10 @@
 // The shortcut that moves focus into a toast region. Regions on one page can
-// share it, like the default F6. Its keys then go to the region focus is in,
-// or else to the one showing the newest toast.
-import { activeElement } from "../../foundation/platform/platform"
+// share a key, like the default F6. That key then goes to the region focus is
+// in, or else to the one showing the newest toast.
+import {
+  activeElement,
+  matchedShortcut,
+} from "../../foundation/platform/platform"
 import { registerShortcut } from "../../foundation/shortcuts/shortcuts"
 
 type ShortcutRegion = {
@@ -14,43 +17,46 @@ type ShortcutRegion = {
 
 const regions = new Set<ShortcutRegion>()
 
-function takesShortcut(region: ShortcutRegion) {
-  const newest = region.newest()
-  if (newest === undefined) {
-    return false
-  }
-  const doc = region.el.ownerDocument
+function regionFor(event: KeyboardEvent, pressed: ShortcutRegion) {
+  const doc = pressed.el.ownerDocument
   const active = activeElement(doc)
-  if (region.el.contains(active)) {
-    return true
-  }
-  for (const other of regions) {
-    // A region off the page hears no keys, so it keeps them from no other.
-    const shares =
-      other !== region &&
-      other.keys === region.keys &&
-      other.el.isConnected &&
-      other.el.ownerDocument === doc
-    const theirs = shares ? other.newest() : undefined
+  let best = pressed
+  let newest = pressed.newest() ?? -1
+  for (const region of regions) {
+    const order = region.newest()
+    // A region off the page hears no keys, so it takes them from no other.
     if (
-      theirs !== undefined &&
-      (theirs > newest || other.el.contains(active))
+      order === undefined ||
+      !region.el.isConnected ||
+      region.el.ownerDocument !== doc ||
+      !matchedShortcut(event, region.keys)
     ) {
-      return false
+      continue
+    }
+    if (region.el.contains(active)) {
+      return region
+    }
+    if (order > newest) {
+      best = region
+      newest = order
     }
   }
-  return true
+  return best
 }
 
 function registerToastShortcut(region: ShortcutRegion) {
   regions.add(region)
-  const unregister = registerShortcut(region.keys, () => region.focus(), {
-    layer: region.el,
-    // A function key, like F6, types nothing, so it works from text fields too.
-    allowInInput: /^F\d+$/i.test(region.keys) || "modifier",
-    when: () => takesShortcut(region),
-    description: "Move focus to notifications",
-  })
+  const unregister = registerShortcut(
+    region.keys,
+    (event) => regionFor(event, region).focus(),
+    {
+      layer: region.el,
+      // A function key, like F6, types nothing, so it works from text fields too.
+      allowInInput: /^F\d+$/i.test(region.keys) || "modifier",
+      when: () => region.newest() !== undefined,
+      description: "Move focus to notifications",
+    }
+  )
   return () => {
     regions.delete(region)
     unregister()
