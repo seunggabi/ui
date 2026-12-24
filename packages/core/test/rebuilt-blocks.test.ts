@@ -507,6 +507,20 @@ describe("createStickToBottom", () => {
     expect(el.scrollTop).toBe(400)
   })
 
+  test("a scroll up nobody made, as when content shrinks and grows back in one frame, keeps following", () => {
+    const el = scroller(100, () => 500)
+    const log = createStickToBottom()
+    cleanups.push(log.connect(el))
+    el.scrollTop = 300
+    el.dispatchEvent(new Event("scroll"))
+    expect(log.get().following).toBe(true)
+    expect(el.scrollTop).toBe(400)
+    el.dispatchEvent(new PointerEvent("pointerdown"))
+    el.scrollTop = 300
+    el.dispatchEvent(new Event("scroll"))
+    expect(log.get().following).toBe(false)
+  })
+
   test("a key a field or a widget inside uses keeps following, and one for the scroller lets go", () => {
     const el = scroller(100, () => 500)
     const field = el.appendChild(document.createElement("input"))
